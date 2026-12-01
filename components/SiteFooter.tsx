@@ -110,8 +110,11 @@ export default function SiteFooter() {
 
         {/* Fine Print */}
         <div className="mt-16 pt-8 border-t border-[var(--gold-border)] flex flex-col sm:flex-row justify-between items-center gap-4 text-[15px] text-[var(--text-dim)] font-normal footer-reveal">
-          <div>
-            © {new Date().getFullYear()} Heritage Design Center. All rights reserved.
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6">
+            <span>© {new Date().getFullYear()} Heritage Design Center. All rights reserved.</span>
+            <Link href="/privacy" className="hover:text-[var(--gold)] underline underline-offset-4 transition-colors duration-200">
+              Privacy Policy
+            </Link>
           </div>
           <div className="tracking-wider uppercase text-[14px] font-medium text-[var(--gold)]">
             Design. Supply. Delivered right.

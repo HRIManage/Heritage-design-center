@@ -3287,3 +3287,78 @@ html { -webkit-overflow-scrolling: touch; }
 }
 
 
+
+/* ---------- Privacy policy page ---------- */
+.privacy-hero { background: var(--bg-dark); }
+.privacy-hero .page-hero-inner { padding-bottom: clamp(56px, 7vw, 88px); }
+.privacy-section {
+  background: var(--bg);
+  padding: clamp(64px, 8vw, 112px) var(--pad);
+}
+.privacy-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+.privacy-toc {
+  position: sticky;
+  top: 180px;
+  border-left: 1px solid var(--gold-border);
+  padding-left: 24px;
+}
+.privacy-toc .eyebrow { display: block; margin-bottom: 16px; }
+.privacy-toc ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.privacy-toc a {
+  color: var(--text-dim);
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+.privacy-toc a:hover { color: var(--gold-deep); }
+.privacy-body { max-width: 760px; }
+.privacy-block {
+  padding-bottom: 40px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--gold-border);
+  scroll-margin-top: 170px;
+}
+.privacy-block:last-of-type { border-bottom: none; }
+.privacy-block h2 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+.privacy-block p,
+.privacy-block li,
+.privacy-contact {
+  color: var(--text-dim);
+  font-size: 17px;
+  line-height: 1.8;
+  font-weight: 300;
+}
+.privacy-block p { margin: 0 0 16px; }
+.privacy-block strong { color: var(--text-mid); font-weight: 500; }
+.privacy-block ul { margin: 0 0 16px; padding-left: 22px; list-style: disc; }
+.privacy-block li { margin-bottom: 8px; }
+.privacy-block li::marker { color: var(--gold); }
+.privacy-block a,
+.privacy-back a {
+  color: var(--gold-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.privacy-block a:hover,
+.privacy-back a:hover { color: var(--text); }
+.privacy-contact { font-style: normal; }
+.privacy-back { font-size: 15px; letter-spacing: 0.08em; }
+@media (max-width: 960px) {
+  .privacy-inner { grid-template-columns: 1fr; }
+  .privacy-toc { position: static; }
+}
