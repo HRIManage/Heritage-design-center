@@ -21,7 +21,7 @@ const projects = [
   {
     type: "kitchen" as const,
     title: "Transitional White Kitchen",
-    src: "/project-university-place.png",
+    src: "/project-university-place.jpg",
   },
   {
     type: "kitchen" as const,
@@ -31,7 +31,7 @@ const projects = [
   {
     type: "bath" as const,
     title: "Dark Marble Retreat",
-    src: "/gallery-luxury-bath.png",
+    src: "/gallery-luxury-bath.jpg",
   },
   {
     type: "kitchen" as const,
@@ -124,7 +124,7 @@ export default function GalleryPage() {
   const heroSubtitle = cmsLanding?.bodyText
     ? portableTextToPlainText(cmsLanding.bodyText).slice(0, 220)
     : "";
-  const heroBackground = "/Gemini_Generated_Image_qci0g7qci0g7qci0.png";
+  const heroBackground = "/Gemini_Generated_Image_qci0g7qci0g7qci0.jpg";
 
   return (
     <>

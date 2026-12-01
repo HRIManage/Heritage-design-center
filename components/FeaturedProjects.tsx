@@ -11,7 +11,7 @@ const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27
 
 const projects = [
   {
-    src: "/project-university-place.png",
+    src: "/project-university-place.jpg",
     title: "Transitional Kitchen",
     cat: "Kitchen",
   },
@@ -21,7 +21,7 @@ const projects = [
     cat: "Kitchen",
   },
   {
-    src: "/gallery-luxury-bath.png",
+    src: "/gallery-luxury-bath.jpg",
     title: "Dark Marble Bath",
     cat: "Bath",
   },
@@ -99,7 +99,7 @@ export default function FeaturedProjects() {
             className="fp-card relative group md:col-span-2 md:row-span-1 h-[250px] md:h-[320px] rounded-lg overflow-hidden border border-[var(--gold-border)] bg-black"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={projects[0].src} alt={projects[0].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} />
+            <img src={projects[0].src} alt={projects[0].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} loading="lazy" decoding="async" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity duration-500 opacity-70 group-hover:opacity-85" />
             <div className="absolute bottom-5 left-5 right-5">
               <span className="inline-block px-2 py-0.5 mb-1.5 text-[9px] tracking-[0.2em] uppercase text-[var(--gold)] border border-[var(--gold-border)] bg-black/50 backdrop-blur-sm">{projects[0].cat}</span>
@@ -128,7 +128,7 @@ export default function FeaturedProjects() {
             className="fp-card relative group md:col-span-1 md:row-span-2 h-[300px] md:h-auto rounded-lg overflow-hidden border border-[var(--gold-border)] bg-black"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={projects[1].src} alt={projects[1].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} />
+            <img src={projects[1].src} alt={projects[1].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} loading="lazy" decoding="async" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity duration-500 opacity-70 group-hover:opacity-85" />
             <div className="absolute bottom-5 left-5 right-5">
               <span className="inline-block px-2 py-0.5 mb-1.5 text-[9px] tracking-[0.2em] uppercase text-[var(--gold)] border border-[var(--gold-border)] bg-black/50 backdrop-blur-sm">{projects[1].cat}</span>
@@ -145,7 +145,7 @@ export default function FeaturedProjects() {
             className="fp-card relative group md:col-span-1 md:row-span-2 h-[300px] md:h-auto rounded-lg overflow-hidden border border-[var(--gold-border)] bg-black"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={projects[2].src} alt={projects[2].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} />
+            <img src={projects[2].src} alt={projects[2].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} loading="lazy" decoding="async" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity duration-500 opacity-70 group-hover:opacity-85" />
             <div className="absolute bottom-5 left-5 right-5">
               <span className="inline-block px-2 py-0.5 mb-1.5 text-[9px] tracking-[0.2em] uppercase text-[var(--gold)] border border-[var(--gold-border)] bg-black/50 backdrop-blur-sm">{projects[2].cat}</span>
@@ -162,7 +162,7 @@ export default function FeaturedProjects() {
             className="fp-card relative group md:col-span-2 md:row-span-1 h-[230px] md:h-[240px] rounded-lg overflow-hidden border border-[var(--gold-border)] bg-black"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={projects[3].src} alt={projects[3].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} />
+            <img src={projects[3].src} alt={projects[3].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} loading="lazy" decoding="async" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity duration-500 opacity-70 group-hover:opacity-85" />
             <div className="absolute bottom-5 left-5 right-5">
               <span className="inline-block px-2 py-0.5 mb-1.5 text-[9px] tracking-[0.2em] uppercase text-[var(--gold)] border border-[var(--gold-border)] bg-black/50 backdrop-blur-sm">{projects[3].cat}</span>
@@ -179,7 +179,7 @@ export default function FeaturedProjects() {
             className="fp-card relative group md:col-span-1 md:row-span-1 h-[170px] md:h-[180px] rounded-lg overflow-hidden border border-[var(--gold-border)] bg-black"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={projects[4].src} alt={projects[4].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} />
+            <img src={projects[4].src} alt={projects[4].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} loading="lazy" decoding="async" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity duration-500 opacity-70 group-hover:opacity-85" />
             <div className="absolute bottom-5 left-5 right-5">
               <span className="inline-block px-2 py-0.5 mb-1.5 text-[9px] tracking-[0.2em] uppercase text-[var(--gold)] border border-[var(--gold-border)] bg-black/50 backdrop-blur-sm">{projects[4].cat}</span>
@@ -196,7 +196,7 @@ export default function FeaturedProjects() {
             className="fp-card relative group md:col-span-1 md:row-span-1 h-[170px] md:h-[180px] rounded-lg overflow-hidden border border-[var(--gold-border)] bg-black"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={projects[5].src} alt={projects[5].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} />
+            <img src={projects[5].src} alt={projects[5].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} loading="lazy" decoding="async" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity duration-500 opacity-70 group-hover:opacity-85" />
             <div className="absolute bottom-5 left-5 right-5">
               <span className="inline-block px-2 py-0.5 mb-1.5 text-[9px] tracking-[0.2em] uppercase text-[var(--gold)] border border-[var(--gold-border)] bg-black/50 backdrop-blur-sm">{projects[5].cat}</span>

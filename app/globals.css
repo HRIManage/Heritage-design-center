@@ -865,7 +865,7 @@ a.pill.brand:hover {
 }
 .audience-col:hover::before { opacity: 0.68; transform: scale(1.03); }
 .audience-col.ac-home::before {
-  background-image: url('/project-university-place.png');
+  background-image: url('/project-university-place.jpg');
 }
 .audience-col.ac-trade::before {
   background-image: url('/gallery-quartz-backsplash.jpg');

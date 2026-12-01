@@ -12,7 +12,7 @@ const cards = [
   {
     category: "Cabinetry",
     description: "From stock to fully custom: plywood construction, soft-close hardware, and hundreds of door styles.",
-    image: "/project-university-place.png",
+    image: "/project-university-place.jpg",
     bg: "#1c1812",
     light: true,
     href: "/collections",
@@ -28,7 +28,7 @@ const cards = [
   {
     category: "Tile & Stone",
     description: "Floor, wall, backsplash, and shower tile in every style from classic subway to bold statement.",
-    image: "/tile-blue.jpg.png",
+    image: "/tile-blue.jpg",
     bg: "#0d1a2e",
     light: true,
     href: "/collections",
@@ -36,7 +36,7 @@ const cards = [
   {
     category: "Bath Collection",
     description: "Vanities, tubs, showers, and fixtures for a complete bathroom renovation.",
-    image: "/gallery-luxury-bath.png",
+    image: "/gallery-luxury-bath.jpg",
     bg: "#2c1f16",
     light: true,
     href: "/collections",
@@ -52,7 +52,7 @@ const cards = [
   {
     category: "Design Services",
     description: "Expert guidance from concept to installation. Our designers handle every detail.",
-    image: "/design.jpn.png",
+    image: "/design.jpg",
     bg: "#1a1f18",
     light: true,
     href: "/showroom",
@@ -234,6 +234,8 @@ export default function CollectionsScroll() {
                 src={card.image}
                 alt={card.category}
                 draggable={false}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover opacity-60 group-hover:opacity-75 group-hover:scale-[1.04] transition-all duration-700 ease-out"
               />
               {/* Top fade — covers text area */}
@@ -283,7 +285,7 @@ export default function CollectionsScroll() {
                 const logoBrands = brands.filter((b) => b.logo !== null);
                 return [...logoBrands, ...logoBrands, ...logoBrands].map((b, i) => (
                   <div key={i} className="brand-logo-wrap">
-                    <img src={b.logo!} alt={b.label} className="brand-logo-img" draggable={false} />
+                    <img src={b.logo!} alt={b.label} className="brand-logo-img" draggable={false} loading="lazy" decoding="async" />
                   </div>
                 ));
               })()}

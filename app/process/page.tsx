@@ -208,7 +208,7 @@ export default function ProcessPage() {
   const heroSubtitle = cmsLanding?.bodyText
     ? portableTextToPlainText(cmsLanding.bodyText).slice(0, 240)
     : "";
-  const heroBackground = cmsLanding?.hero?.image?.src || "/Design%20Review%20Meeting.png";
+  const heroBackground = cmsLanding?.hero?.image?.src || "/Design%20Review%20Meeting.jpg";
 
   return (
     <>

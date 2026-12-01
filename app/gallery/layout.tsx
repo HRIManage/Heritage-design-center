@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd, baseOpenGraph, breadcrumbJsonLd, ogImage } from "@/src/seo";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -6,28 +7,27 @@ export const metadata: Metadata = {
     "Browse past kitchen and bath projects designed and supplied by Heritage Design Center in Lacey, WA. Real results for real homeowners across Western Washington.",
   alternates: { canonical: "https://heritagedesignctr.com/gallery" },
   openGraph: {
+    ...baseOpenGraph,
     title: "Gallery · Heritage Design Center",
     description:
       "Past kitchen and bath projects designed and supplied by Heritage Design Center. Serving all of Western Washington.",
     url: "https://heritagedesignctr.com/gallery",
-    images: [
-      {
-        url: "/project-university-place.png",
-        width: 1200,
-        height: 630,
-        alt: "Kitchen and bath gallery projects by Heritage Design Center",
-      },
-    ],
+    images: [ogImage("gallery.jpg", "Kitchen and bath gallery projects by Heritage Design Center")],
   },
   twitter: {
     card: "summary_large_image",
     title: "Gallery · Heritage Design Center",
     description:
       "Browse real kitchen and bath projects designed and supplied by Heritage Design Center.",
-    images: ["/project-university-place.png"],
+    images: ["/og/gallery.jpg"],
   },
 };
 
 export default function GalleryLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <JsonLd graph={[breadcrumbJsonLd("Gallery", "/gallery")]} />
+      {children}
+    </>
+  );
 }

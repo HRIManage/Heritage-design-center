@@ -17,10 +17,10 @@ gsap.registerPlugin(ScrollTrigger);
 const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27daf62b7";
 
 const photoSlots = [
-  { id: 1, label: "Showroom Floor", wide: false, src: "/project-heritage-woods.png", alt: "Heritage showroom floor display" },
+  { id: 1, label: "Showroom Floor", wide: false, src: "/project-heritage-woods.jpg", alt: "Heritage showroom floor display" },
   { id: 2, label: "Cabinetry Wall", wide: false, src: "/gallery-whistler-frost.jpg", alt: "Cabinetry wall with sample finishes" },
   { id: 3, label: "Stone Library", wide: false, src: "/gallery-quartz-backsplash.jpg", alt: "Stone and countertop material selections" },
-  { id: 4, label: "Design Studio", wide: true, src: "/project-university-place.png", alt: "Design studio consultation area" },
+  { id: 4, label: "Design Studio", wide: true, src: "/project-university-place.jpg", alt: "Design studio consultation area" },
   { id: 5, label: "Tile Display", wide: false, src: "/gallery-bath-view2.jpg", alt: "Tile and bath display wall" },
   { id: 6, label: "Hardware Collection", wide: false, src: "/gallery-metropolitan-walnut.jpg", alt: "Cabinet hardware and fixture collection" },
 ];
@@ -108,7 +108,7 @@ export default function ShowroomPage() {
   const heroSubtitle = cmsLanding?.bodyText
     ? portableTextToPlainText(cmsLanding.bodyText).slice(0, 240)
     : "";
-  const heroBackground = cmsLanding?.hero?.image?.src || "/hero-bathroom-custom.png";
+  const heroBackground = cmsLanding?.hero?.image?.src || "/hero-bathroom-custom.jpg";
 
   return (
     <>

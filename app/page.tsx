@@ -8,6 +8,7 @@ import FeaturedProjects from "@/components/FeaturedProjects";
 import ShowroomExp from "@/components/ShowroomExp";
 import LeadCapture from "@/components/LeadCapture";
 import SiteFooter from "@/components/SiteFooter";
+import { JsonLd, websiteJsonLd, localBusinessJsonLd } from "@/src/seo";
 import SanityLandingContent from "@/components/SanityLandingContent";
 import { fetchSanity } from "@/src/sanity/client";
 import { getLandingPageParams, landingPageBySlugQuery } from "@/src/sanity/queries";
@@ -50,6 +51,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd graph={[websiteJsonLd, localBusinessJsonLd]} />
       <NavBar />
 
       <HeroSection

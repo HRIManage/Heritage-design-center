@@ -23,7 +23,7 @@ const categories = [
     titleItalic: "a Lifetime.",
     intro: "The cabinet is the backbone of any kitchen or bath design. We carry four trusted cabinet lines, each at a different price point and lead time, so every project has an option that fits without compromise.",
     body: "All of our cabinet lines ship with plywood box construction, soft-close hinges and slides, and dovetail drawer boxes as standard. Door styles range from classic five-piece shaker to flat-panel slab to raised panel traditional, in hundreds of painted and stained finishes.",
-    image: "/project-university-place.png",
+    image: "/project-university-place.jpg",
     imageAlt: "Showplace transitional cabinetry",
     brands: [
       { label: "KCD Cabinetry", href: "https://www.kcdus.com/", note: "Stock to semi-custom" },
@@ -96,7 +96,7 @@ const categories = [
     titleItalic: "Define a Space.",
     intro: "Hardware is what the hand touches every time someone uses the space, and the easiest way to shift a design from good to exceptional. We carry the full Top Knobs catalog and Jeffrey Alexander's decorative hardware collection, giving you thousands of options across every finish and style.",
     body: "Our showroom has a dedicated hardware display wall showing pulls, knobs, and faucets across every available finish, side by side, so you can see exactly how each reads against your chosen cabinetry and stone. We do not upsell. We help you find the right piece for the right project.",
-    image: "/43.png",
+    image: "/43.jpg",
     imageAlt: "Cabinet hardware and fixtures",
     brands: [
       { label: "Top Knobs", href: "https://www.topknobs.com/", note: "3,000+ SKUs, 15+ finishes" },
@@ -119,7 +119,7 @@ const categories = [
     titleItalic: "Designed Right.",
     intro: "A well-designed bathroom functions as both a practical space and a private retreat. We design bath spaces from the ground up: shower layout, tile selection, vanity, plumbing fixtures, and every finish in between.",
     body: "Our bath design process follows the same four-step model as kitchens. We create the layout, specify every material, and supply the full package. Shower systems, soaking tubs, vanities, tile surrounds. All of it coordinated by our team so your contractor receives one complete, ready-to-install spec.",
-    image: "/gallery-luxury-bath.png",
+    image: "/gallery-luxury-bath.jpg",
     imageAlt: "Dark marble bath design",
     brands: [],
     pills: ["Shower Systems", "Freestanding Tubs", "Vanities", "Surround Tile", "Heated Floors", "Frameless Glass"],
