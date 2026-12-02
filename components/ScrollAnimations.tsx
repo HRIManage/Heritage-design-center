@@ -5,6 +5,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
+// Many reveal targets only exist on some pages; don't spam the console when one is absent.
+gsap.config({ nullTargetWarn: false });
 
 /**
  * ScrollAnimations — global scroll-reveal pass for elements that aren't
@@ -17,6 +19,8 @@ gsap.registerPlugin(ScrollTrigger);
 export default function ScrollAnimations() {
   useEffect(() => {
     if (ScrollTrigger.isTouch === 1) return;
+    // Respect the visitor's "reduce motion" setting: content simply shows without reveal effects.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let ctx: ReturnType<typeof gsap.context>;
 
@@ -47,8 +51,9 @@ export default function ScrollAnimations() {
         // ── Showcase sections ─────────────────────────────────────────
         document.querySelectorAll<HTMLElement>(".showcase").forEach((el, i) => {
           const dir = i % 2 === 0 ? -40 : 40;
-          gsap.fromTo(
-            el.querySelector(".showcase-img"),
+          const img = el.querySelector(".showcase-img");
+          if (img) gsap.fromTo(
+            img,
             { x: dir, opacity: 0, scale: 1.04 },
             { x: 0, opacity: 1, scale: 1, duration: 1.15, ease: "power3.out",
               scrollTrigger: { trigger: el, start: "top 82%", once: true } }
@@ -90,8 +95,9 @@ export default function ScrollAnimations() {
             { x: 0, opacity: 1, stagger: 0.12, duration: 1, ease: "power3.out",
               scrollTrigger: { trigger: visit, start: "top 80%", once: true } }
           );
-          gsap.fromTo(
-            visit.querySelector(".visit-map"),
+          const map = visit.querySelector(".visit-map");
+          if (map) gsap.fromTo(
+            map,
             { x: 28, opacity: 0 },
             { x: 0, opacity: 1, duration: 1, ease: "power3.out",
               scrollTrigger: { trigger: visit, start: "top 80%", once: true } }
@@ -99,7 +105,7 @@ export default function ScrollAnimations() {
         }
 
         // ── Brand marquee eyebrow ─────────────────────────────────────
-        gsap.fromTo(
+        if (document.querySelector(".marquee-section .eyebrow")) gsap.fromTo(
           ".marquee-section .eyebrow",
           { y: 28, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.8, ease: "power3.out",
@@ -107,7 +113,7 @@ export default function ScrollAnimations() {
         );
 
         // ── CTA / lead-capture section ────────────────────────────────
-        gsap.fromTo(
+        if (document.querySelector(".lc-section")) gsap.fromTo(
           ".cta-eyebrow, .cta-headline, .cta-sub, .cta-card",
           { y: 36, opacity: 0 },
           { y: 0, opacity: 1, stagger: 0.14, duration: 1, ease: "power3.out",

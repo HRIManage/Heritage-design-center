@@ -20,6 +20,9 @@ export default function NavBar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
     const nav = navRef.current;
@@ -39,9 +42,19 @@ export default function NavBar() {
     if (menuOpen) {
       document.body.style.overflow = "hidden";
       menu.classList.add("open");
-    } else {
-      document.body.style.overflow = "";
-      menu.classList.remove("open");
+      closeBtnRef.current?.focus();
+      wasOpen.current = true;
+      // Close the menu with the Escape key
+      const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
+      window.addEventListener("keydown", onKey);
+      return () => window.removeEventListener("keydown", onKey);
+    }
+    document.body.style.overflow = "";
+    menu.classList.remove("open");
+    // Return keyboard focus to the menu button after closing
+    if (wasOpen.current) {
+      wasOpen.current = false;
+      hamburgerRef.current?.focus();
     }
   }, [menuOpen]);
 
@@ -49,7 +62,7 @@ export default function NavBar() {
 
   return (
     <>
-      <nav ref={navRef} className={`nav${scrolled ? " scrolled" : ""}`} style={{ opacity: 0 }}>
+      <nav ref={navRef} className={`nav${scrolled ? " scrolled" : ""}`} style={{ opacity: 0 }} aria-label="Main">
         <Link href="/" className="nav-logo" aria-label="Heritage Design Center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/logo.png" alt="Heritage Design Center" height={74} style={{ height: 118, width: "auto", filter: "drop-shadow(0 2px 12px rgba(201,168,76,0.25))" }} />
@@ -63,17 +76,30 @@ export default function NavBar() {
           Book a Consultation
         </a>
         <button
+          ref={hamburgerRef}
           className={`hamburger${menuOpen ? " open" : ""}`}
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Menu"
           aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
         >
           <span /><span /><span />
         </button>
       </nav>
 
-      <div ref={menuRef} className="mobile-menu">
+      {/* inert + aria-hidden keep the hidden menu out of keyboard/screen-reader reach while closed */}
+      <div
+        ref={menuRef}
+        id="mobile-menu"
+        className="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+      >
         <button
+          ref={closeBtnRef}
           className="mobile-menu-close"
           onClick={close}
           aria-label="Close menu"

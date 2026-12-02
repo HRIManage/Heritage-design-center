@@ -9,9 +9,12 @@ npm install        # install dependencies
 npm run dev        # dev server at http://localhost:3000 (Next.js + Turbopack)
 npm run build      # production build — run this to catch TypeScript/build errors
 npm run start      # serve the production build
+npm test           # fast TypeScript type-check (same as npm run typecheck)
 ```
 
-There is no test runner, linter, or type-check script configured. `npm run build` is the only automated gate — it type-checks the whole project (`strict: true` in tsconfig). Verify features manually in the browser.
+There is no unit-test runner or linter. `npm test` type-checks the project (`strict: true`); `npm run build` is the full gate. Verify features manually in the browser.
+
+Accessibility conventions: each page wraps its content (between `<NavBar />` and `<SiteFooter />`) in `<main id="main-content">` — the skip link in `app/layout.tsx` targets it. The closed mobile menu is `inert`. Global reveal animations and Lenis smooth scroll are skipped when the visitor prefers reduced motion, so content must be visible without them.
 
 ## Environment
 

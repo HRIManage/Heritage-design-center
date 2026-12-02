@@ -129,6 +129,7 @@ export default function GalleryPage() {
   return (
     <>
       <NavBar />
+      <main id="main-content">
 
       {/* Hero */}
       <section className="page-hero">
@@ -217,6 +218,7 @@ export default function GalleryPage() {
         </div>
       </section>
 
+      </main>
       <SiteFooter />
     </>
   );

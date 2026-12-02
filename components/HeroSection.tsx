@@ -85,7 +85,7 @@ export default function HeroSection({
           <a className="btn btn-solid pulse-shimmer-btn" href={GET_STARTED_URL} target="_blank" rel="noopener noreferrer">
             Get Started
           </a>
-          <a className="btn btn-ghost" href="tel:3605573441">
+          <a className="btn btn-ghost" href="tel:+13605573441">
             Call Us (360) 557-3441
           </a>
         </div>

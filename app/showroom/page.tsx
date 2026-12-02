@@ -62,8 +62,9 @@ export default function ShowroomPage() {
               delay: i * 0.07 }
           );
         });
-        gsap.fromTo(
-          photosRef.current.querySelector(".showroom-video-slot"),
+        const videoSlot = photosRef.current.querySelector(".showroom-video-slot");
+        if (videoSlot) gsap.fromTo(
+          videoSlot,
           { y: 24, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.8, ease: "power3.out",
             scrollTrigger: { trigger: photosRef.current, start: "top 70%" }, delay: 0.5 }
@@ -113,6 +114,7 @@ export default function ShowroomPage() {
   return (
     <>
       <NavBar />
+      <main id="main-content">
 
       {/* Hero */}
       <section className="page-hero">
@@ -276,9 +278,9 @@ export default function ShowroomPage() {
             <div className="showroom-info-item">
               <span className="si-label">Contact</span>
               <p>
-                <a href="tel:3605573441">(360) 557-3441</a><br /><br />
+                <a href="tel:+13605573441">(360) 557-3441</a><br /><br />
                 <a href="mailto:showroom@heritagedesignctr.com">
-                  showroom@heritagedesignctr.com
+                  showroom@<wbr />heritagedesignctr.com
                 </a>
               </p>
             </div>
@@ -320,6 +322,7 @@ export default function ShowroomPage() {
         </div>
       </section>
 
+      </main>
       <SiteFooter />
     </>
   );

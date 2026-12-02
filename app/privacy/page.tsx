@@ -140,7 +140,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
           Heritage Design Center<br />
           8695 Martin Way E #101<br />
           Lacey, WA 98516<br />
-          <a href="tel:3605573441">(360) 557-3441</a><br />
+          <a href="tel:+13605573441">(360) 557-3441</a><br />
           <a href="mailto:showroom@heritagedesignctr.com">showroom@heritagedesignctr.com</a>
         </address>
       </>
@@ -152,6 +152,7 @@ export default function PrivacyPage() {
   return (
     <>
       <NavBar />
+      <main id="main-content">
 
       <section className="page-hero privacy-hero">
         <div className="page-hero-overlay" aria-hidden="true" />
@@ -190,6 +191,7 @@ export default function PrivacyPage() {
         </div>
       </section>
 
+      </main>
       <SiteFooter />
     </>
   );

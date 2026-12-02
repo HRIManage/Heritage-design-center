@@ -53,6 +53,7 @@ export default async function Home() {
     <>
       <JsonLd graph={[websiteJsonLd, localBusinessJsonLd]} />
       <NavBar />
+      <main id="main-content">
 
       <HeroSection
         titleOverride={heroTitle}
@@ -77,6 +78,7 @@ export default async function Home() {
 
       <LeadCapture />
 
+      </main>
       <SiteFooter />
     </>
   );

@@ -214,6 +214,7 @@ export default function CollectionsPage() {
   return (
     <>
       <NavBar />
+      <main id="main-content">
 
       {/* ── Hero ── */}
       <section className="page-hero">
@@ -398,6 +399,7 @@ export default function CollectionsPage() {
         </div>
       </section>
 
+      </main>
       <SiteFooter />
     </>
   );

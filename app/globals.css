@@ -3362,3 +3362,25 @@ html { -webkit-overflow-scrolling: touch; }
   .privacy-inner { grid-template-columns: 1fr; }
   .privacy-toc { position: static; }
 }
+
+/* ---------- Accessibility helpers (invisible unless keyboard-focused) ---------- */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 12px 20px;
+  background: var(--gold);
+  color: #1a1208;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* ---------- Mobile overflow fixes (keep cards inside the screen) ---------- */
+.audience-two-col > *,
+.showroom-info-grid > * { min-width: 0; }
+.audience-two-col-item,
+.showroom-info-item { overflow-wrap: anywhere; }

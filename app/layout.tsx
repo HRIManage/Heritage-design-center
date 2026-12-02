@@ -101,6 +101,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${cormorant.variable} ${jost.variable}`}>
       <body>
+        <a href="#main-content" className="skip-link">Skip to main content</a>
         <SmoothScroll />
         <PromoBar />
         <ScrollAnimations />

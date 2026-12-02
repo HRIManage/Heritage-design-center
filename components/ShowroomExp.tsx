@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27daf62b7";
-const PHONE_URL = "tel:3605573441";
+const PHONE_URL = "tel:+13605573441";
 
 const SLIDER_IMAGES = [
   "/gallery-whistler-frost.jpg",

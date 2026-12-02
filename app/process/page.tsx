@@ -213,6 +213,7 @@ export default function ProcessPage() {
   return (
     <>
       <NavBar />
+      <main id="main-content">
 
       {/* ── Hero ── */}
       <section className="page-hero">
@@ -434,6 +435,7 @@ export default function ProcessPage() {
         </div>
       </section>
 
+      </main>
       <SiteFooter />
     </>
   );

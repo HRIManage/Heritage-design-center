@@ -85,7 +85,7 @@ export default function SiteFooter() {
               </a>
             </p>
             <div className="flex flex-col gap-2 font-medium text-[17px]">
-              <a href="tel:3605573441" className="text-[var(--text-dim)] hover:text-[var(--gold)] transition-colors duration-200">
+              <a href="tel:+13605573441" className="text-[var(--text-dim)] hover:text-[var(--gold)] transition-colors duration-200">
                 (360) 557-3441
               </a>
               <a href="mailto:showroom@heritagedesignctr.com" className="text-[var(--text-dim)] hover:text-[var(--gold)] transition-colors duration-200 break-all">
