@@ -34,7 +34,7 @@ export default function ShowroomPage() {
 
   useEffect(() => {
     if (ScrollTrigger.isTouch === 1) {
-      gsap.set(".h-item, .a-item, .showroom-photo-slot, .showroom-video-slot, .showroom-info-item", { opacity: 1, y: 0 });
+      gsap.set(".h-item, .a-item, .showroom-photo-slot, .showroom-info-item", { opacity: 1, y: 0 });
       return;
     }
     const ctx = gsap.context(() => {
@@ -62,13 +62,6 @@ export default function ShowroomPage() {
               delay: i * 0.07 }
           );
         });
-        const videoSlot = photosRef.current.querySelector(".showroom-video-slot");
-        if (videoSlot) gsap.fromTo(
-          videoSlot,
-          { y: 24, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.8, ease: "power3.out",
-            scrollTrigger: { trigger: photosRef.current, start: "top 70%" }, delay: 0.5 }
-        );
       }
       if (infoRef.current) {
         infoRef.current.querySelectorAll(".showroom-info-item").forEach((item, i) => {
@@ -204,7 +197,7 @@ export default function ShowroomPage() {
         </div>
       </section>
 
-      {/* Photo & Video placeholders */}
+      {/* Showroom photos */}
       <section style={{ background: "var(--bg-surface)", padding: "clamp(80px, 10vw, 128px) var(--pad)", borderBottom: "1px solid var(--gold-border)" }}>
         <div style={{ maxWidth: "var(--max)", margin: "0 auto" }}>
           <div className="section-eyebrow-row">
@@ -230,15 +223,6 @@ export default function ShowroomPage() {
             ))}
           </div>
 
-          {/* Video placeholder */}
-          <div className="showroom-video-slot">
-            <div className="play-ring">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
-                <polygon points="5 3 19 12 5 21 5 3" fill="currentColor" strokeLinejoin="round" />
-              </svg>
-            </div>
-            <span className="eyebrow">Showroom Tour · Video Coming Soon</span>
-          </div>
         </div>
       </section>
 

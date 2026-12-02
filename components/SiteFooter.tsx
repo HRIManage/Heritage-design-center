@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SOCIAL_LINKS } from "@/src/seo";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -90,6 +91,32 @@ export default function SiteFooter() {
               </a>
               <a href="mailto:showroom@heritagedesignctr.com" className="text-[var(--text-dim)] hover:text-[var(--gold)] transition-colors duration-200 break-all">
                 showroom@heritagedesignctr.com
+              </a>
+            </div>
+            <div className="flex items-center gap-4 mt-6">
+              <a
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Heritage Design Center on Facebook"
+                className="w-10 h-10 flex items-center justify-center border border-[var(--gold-border-strong)] text-[var(--gold-deep)] hover:bg-[var(--gold)] hover:text-white transition-colors duration-200"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z" />
+                </svg>
+              </a>
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Heritage Design Center on Instagram"
+                className="w-10 h-10 flex items-center justify-center border border-[var(--gold-border-strong)] text-[var(--gold-deep)] hover:bg-[var(--gold)] hover:text-white transition-colors duration-200"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+                  <circle cx="12" cy="12" r="3.8" />
+                  <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
+                </svg>
               </a>
             </div>
           </div>

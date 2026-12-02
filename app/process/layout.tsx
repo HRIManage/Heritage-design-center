@@ -5,13 +5,13 @@ export const metadata: Metadata = {
   title: "Our Process",
   description:
     "From free consultation to material delivery — Heritage Design Center handles every step of your kitchen or bath project in Lacey, WA. See exactly what to expect.",
-  alternates: { canonical: "https://heritagedesignctr.com/process" },
+  alternates: { canonical: "https://www.heritagedesignctr.com/process" },
   openGraph: {
     ...baseOpenGraph,
     title: "Our Process · Heritage Design Center",
     description:
       "From free consultation to material delivery — see how we handle every step of your kitchen or bath project.",
-    url: "https://heritagedesignctr.com/process",
+    url: "https://www.heritagedesignctr.com/process",
     images: [ogImage("process.jpg", "Heritage Design Center kitchen and bath design process")],
   },
   twitter: {

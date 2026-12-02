@@ -1,7 +1,7 @@
 // Single source of truth for site-wide SEO details and structured data.
 // Edit business details here and every page picks them up.
 
-export const SITE_URL = "https://heritagedesignctr.com";
+export const SITE_URL = "https://www.heritagedesignctr.com";
 export const SITE_NAME = "Heritage Design Center";
 // Other names Google may show if it can't use the main name.
 export const SITE_ALTERNATE_NAMES = [
@@ -9,6 +9,12 @@ export const SITE_ALTERNATE_NAMES = [
   "Heritage Design Ctr",
 ];
 export const LOGO_URL = `${SITE_URL}/assets/logo.png`;
+
+// Official social profiles (shown in the footer and given to Google as "sameAs").
+export const SOCIAL_LINKS = {
+  facebook: "https://www.facebook.com/profile.php?id=61596543436948",
+  instagram: "https://www.instagram.com/heritagedesignctr/",
+};
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -68,6 +74,7 @@ export const localBusinessJsonLd = {
     },
   ],
   hasMap: "https://maps.google.com/?q=8695+Martin+Way+E+STE+101,+Lacey,+WA+98516",
+  sameAs: [SOCIAL_LINKS.facebook, SOCIAL_LINKS.instagram],
 };
 
 /** WebSite entity — homepage only. This is what Google uses for the site name. */

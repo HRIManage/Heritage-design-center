@@ -5,13 +5,13 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "How Heritage Design Center collects, uses, and protects the information you share with us through our website, consultation booking, and contact forms.",
-  alternates: { canonical: "https://heritagedesignctr.com/privacy" },
+  alternates: { canonical: "https://www.heritagedesignctr.com/privacy" },
   openGraph: {
     ...baseOpenGraph,
     title: "Privacy Policy · Heritage Design Center",
     description:
       "How Heritage Design Center collects, uses, and protects the information you share with us.",
-    url: "https://heritagedesignctr.com/privacy",
+    url: "https://www.heritagedesignctr.com/privacy",
     images: [ogImage("home.jpg", "Heritage Design Center showroom — Lacey, WA")],
   },
 };
