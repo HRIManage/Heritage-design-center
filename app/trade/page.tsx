@@ -79,10 +79,9 @@ const benefits = [
 ];
 
 const whoFor = [
-  "General contractors",
-  "Remodeling contractors",
+  "Builders",
+  "Contractors",
   "Custom home builders",
-  "Kitchen & bath installers",
 ];
 
 export default function TradePage() {
