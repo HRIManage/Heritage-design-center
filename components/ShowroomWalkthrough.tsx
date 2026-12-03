@@ -19,65 +19,47 @@ const STOPS = [
   { src: "/showroom-flooring.jpg", name: "Flooring Samples", note: "Wayne Parc Reserve and Everlife flooring on display.", pos: "center" },
 ];
 
-// How much page scroll each page turn gets, as a share of the screen height.
-const STEP_VH = 0.75;
-// Share of each step the photo rests before the page starts to turn.
+// How much page scroll each photo gets, as a share of the screen height.
+const STEP_VH = 0.45;
+// Share of each step the photo rests in the centre before the strip moves on.
 const HOLD = 0.3;
+// How quickly the strip catches up with the scroll position (lower = silkier).
+const GLIDE = 0.085;
 
 const pad = (n: number) => String(n).padStart(2, "0");
-const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export default function ShowroomWalkthrough() {
   const [current, setCurrent] = useState(0);
-  const [loaded, setLoaded] = useState<Set<number>>(() => new Set([0, 1]));
+  const [loaded, setLoaded] = useState<Set<number>>(() => new Set([0, 1, 2]));
   const scrollRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLOListElement>(null);
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const imgRefs = useRef<(HTMLImageElement | null)[]>([]);
   const shadeRefs = useRef<(HTMLDivElement | null)[]>([]);
   const barRef = useRef<HTMLSpanElement>(null);
 
-  // Each scroll step turns the photo over like a page in a book, revealing the next one.
+  // Scrolling slides the photo strip sideways: the next photo glides in from the right
+  // while the current one moves off to the left, like a gallery you drag, but on scroll.
   useEffect(() => {
     const wrap = scrollRef.current;
-    if (!wrap) return;
+    const stage = stageRef.current;
+    if (!wrap || !stage) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const last = STOPS.length - 1;
     let frame = 0;
+    let shown = -1; // position currently drawn (in stops)
+    let target = 0; // position the scroll asks for
 
-    const update = () => {
-      frame = 0;
+    const readTarget = () => {
       const rect = wrap.getBoundingClientRect();
       const range = wrap.offsetHeight - window.innerHeight;
       const progress = range > 0 ? Math.min(1, Math.max(0, -rect.top / range)) : 0;
       const pos = progress * last;
       const i = Math.min(last, Math.floor(pos));
       const raw = i === last ? 0 : Math.min(1, Math.max(0, (pos - i - HOLD) / (1 - HOLD)));
-      const t = reduce ? (raw > 0.5 ? 1 : 0) : ease(raw);
-
-      slideRefs.current.forEach((el, k) => {
-        if (!el) return;
-        const shade = shadeRefs.current[k];
-        if (k === i) {
-          // The page being turned: hinged on its left edge.
-          el.style.visibility = t >= 1 ? "hidden" : "visible";
-          el.style.zIndex = "1";
-          el.style.transform = `rotateY(${-t * 180}deg)`;
-          if (shade) shade.style.opacity = String(Math.min(0.75, t * 1.4));
-        } else if (k === i + 1) {
-          // The next page, waiting underneath.
-          el.style.visibility = "visible";
-          el.style.zIndex = "0";
-          el.style.transform = `scale(${1.04 - 0.04 * t})`;
-          if (shade) shade.style.opacity = String(0.55 * (1 - t));
-        } else {
-          el.style.visibility = "hidden";
-          el.style.transform = "none";
-        }
-      });
-
-      const showing = t > 0.5 ? i + 1 : i;
-      setCurrent((prev) => (prev === showing ? prev : showing));
-      if (barRef.current) barRef.current.style.transform = `scaleX(${(pos + 1) / STOPS.length})`;
+      target = i + (reduce ? (raw > 0.5 ? 1 : 0) : ease(raw));
 
       // Start loading photos once the section is close.
       if (rect.top < window.innerHeight * 2) {
@@ -91,13 +73,53 @@ export default function ShowroomWalkthrough() {
       }
     };
 
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
+    const draw = (pos: number) => {
+      const w = stage.clientWidth;
+      const slideW = w * (w < 600 ? 0.84 : 0.76);
+      const gap = Math.max(10, w * 0.018);
+      const left = (w - slideW) / 2;
+      slideRefs.current.forEach((el, k) => {
+        if (!el) return;
+        const d = k - pos;
+        const far = Math.abs(d) > 1.6;
+        el.style.visibility = far ? "hidden" : "visible";
+        if (far) return;
+        const near = Math.min(1, Math.abs(d));
+        el.style.width = `${slideW}px`;
+        el.style.transform = `translate3d(${left + d * (slideW + gap)}px,0,0)`;
+        // Photos off to the side sit a little shorter, then open to full height in the centre.
+        el.style.clipPath = `inset(${near * 7}% 0 ${near * 7}% 0 round 6px)`;
+        const img = imgRefs.current[k];
+        if (img) img.style.transform = `translate3d(${-d * slideW * 0.14}px,0,0)`;
+        const shade = shadeRefs.current[k];
+        if (shade) shade.style.opacity = String(near * 0.55);
+      });
+      const showing = Math.min(last, Math.max(0, Math.round(pos)));
+      setCurrent((prev) => (prev === showing ? prev : showing));
+      if (barRef.current) barRef.current.style.transform = `scaleX(${(pos + 1) / STOPS.length})`;
+    };
+
+    const tick = () => {
+      frame = 0;
+      const next = shown < 0 || reduce ? target : shown + (target - shown) * GLIDE;
+      shown = Math.abs(target - next) < 0.0005 ? target : next;
+      draw(shown);
+      if (shown !== target) frame = requestAnimationFrame(tick);
+    };
+
+    const onScroll = () => {
+      readTarget();
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const onResize = () => { draw(shown < 0 ? target : shown); };
+
+    readTarget();
+    tick();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);
@@ -140,18 +162,24 @@ export default function ShowroomWalkthrough() {
     >
       <div className="wt-pin">
         <div className="wt" role="region" aria-roledescription="carousel" aria-label="Showroom walkthrough" onKeyDown={onKey}>
-          <div className="wt-stage is-book">
+          <div className="wt-stage is-slider" ref={stageRef}>
             {STOPS.map((s, i) => (
               <div
                 key={s.src}
                 ref={(el) => { slideRefs.current[i] = el; }}
                 className="wt-slide"
                 aria-hidden={i !== current}
-                style={{ visibility: i <= 1 ? "visible" : "hidden", zIndex: i === 0 ? 1 : 0 }}
+                style={{ visibility: i <= 1 ? "visible" : "hidden" }}
               >
                 {loaded.has(i) && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={s.src} alt={`${s.name} in the Heritage Design Center showroom`} decoding="async" style={{ objectPosition: s.pos }} />
+                  <img
+                    ref={(el) => { imgRefs.current[i] = el; }}
+                    src={s.src}
+                    alt={`${s.name} in the Heritage Design Center showroom`}
+                    decoding="async"
+                    style={{ objectPosition: s.pos }}
+                  />
                 )}
                 <div className="wt-shade" ref={(el) => { shadeRefs.current[i] = el; }} aria-hidden="true" />
               </div>
@@ -159,8 +187,8 @@ export default function ShowroomWalkthrough() {
 
             <div className="wt-caption" aria-live="polite">
               <span className="wt-count">Stop {pad(current + 1)} <span>/ {pad(STOPS.length)}</span></span>
-              <span className="wt-name">{stop.name}</span>
-              <span className="wt-note">{stop.note}</span>
+              <span className="wt-name" key={`n${current}`}>{stop.name}</span>
+              <span className="wt-note" key={`t${current}`}>{stop.note}</span>
             </div>
 
             <span className={`wt-hint${current === STOPS.length - 1 ? " is-hidden" : ""}`} aria-hidden="true">Scroll</span>
