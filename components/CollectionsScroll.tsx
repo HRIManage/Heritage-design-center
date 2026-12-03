@@ -21,8 +21,8 @@ const cards = [
     category: "Countertops",
     description: "Quartz, marble, quartzite, granite, and butcher block from the industry's most trusted names.",
     image: "/showroom-quartz-samples.jpg",
-    bg: "#f0ebe3",
-    light: false,
+    bg: "#211d19",
+    light: true,
     href: "/collections",
   },
   {
@@ -214,15 +214,15 @@ export default function CollectionsScroll() {
             {/* Shimmer sweep on hover */}
             <div className="cscroll-shimmer" aria-hidden="true" />
 
-            {/* Dark tint on hover — improves text contrast */}
+            {/* Dark overlay on hover/focus so the description is easy to read */}
             <div
-              className="absolute inset-0 z-[9] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-              style={{ background: "rgba(0,0,0,0.32)" }}
+              className="absolute inset-0 z-[9] pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-500"
+              style={{ background: "linear-gradient(to bottom, rgba(10,9,8,0.82) 0%, rgba(10,9,8,0.6) 55%, rgba(10,9,8,0.7) 100%)" }}
             />
 
             {/* Description — hidden by default, revealed on hover */}
             <p
-              className="relative z-10 m-0 p-6 pb-0 font-body text-[15px] md:text-[17px] leading-[1.6] max-w-[280px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              className="relative z-10 m-0 p-6 pb-0 font-body text-[15px] md:text-[17px] leading-[1.6] max-w-[280px] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-500"
               style={{ color: card.light ? "rgba(250,250,248,0.95)" : "rgba(255,255,255,0.95)", fontWeight: 400 }}
             >
               {card.description}
@@ -236,17 +236,12 @@ export default function CollectionsScroll() {
                 draggable={false}
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover opacity-60 group-hover:opacity-75 group-hover:scale-[1.04] transition-all duration-700 ease-out"
+                className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out"
               />
-              {/* Top fade — covers text area */}
+              {/* Soft shadow at the bottom only, so the photo stays clear */}
               <div
                 className="absolute inset-0"
-                style={{ background: `linear-gradient(to bottom, ${card.bg} 0%, transparent 60%)` }}
-              />
-              {/* Bottom fade — covers label area */}
-              <div
-                className="absolute inset-0"
-                style={{ background: `linear-gradient(to top, ${card.bg} 0%, transparent 38%)` }}
+                style={{ background: "linear-gradient(to top, rgba(10,9,8,0.35) 0%, transparent 30%)" }}
               />
             </div>
 

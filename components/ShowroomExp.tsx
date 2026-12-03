@@ -9,15 +9,6 @@ gsap.registerPlugin(ScrollTrigger);
 const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27daf62b7";
 const PHONE_URL = "tel:+13605573441";
 
-// Tight mosaic of showroom details (layout set per item in CSS via the `area` class).
-const MOSAIC = [
-  { src: "/showroom-showplace-kitchen.jpg", alt: "Showplace Cabinetry kitchen display with a waterfall island", area: "m-a", pos: "center" },
-  { src: "/showroom-door-samples.jpg", alt: "Showplace Cabinetry door style and finish samples", area: "m-b", pos: "center top" },
-  { src: "/showroom-hardware-wall.jpg", alt: "Jeffrey Alexander cabinet hardware display wall", area: "m-c", pos: "center" },
-  { src: "/showroom-quartz-samples.jpg", alt: "Quartz countertop sample towers", area: "m-d", pos: "center 30%" },
-  { src: "/showroom-reception.jpg", alt: "Heritage Design Center reception and lounge", area: "m-e", pos: "30% center" },
-];
-
 // Full-screen rooms that stack on top of each other as you scroll.
 const ROOMS = [
   { src: "/hero-showroom.jpg", label: "Showroom Floor", alt: "Lectus and Showplace kitchen displays on the Heritage showroom floor", pos: "center" },
@@ -63,18 +54,6 @@ export default function ShowroomExp() {
         { y: 0, opacity: 1, duration: 1, ease: "power3.out", stagger: 0.12,
           scrollTrigger: { trigger: el, start: "top 75%", once: true } });
 
-      el.querySelectorAll(".ss-tile").forEach((tile, i) => {
-        gsap.fromTo(tile,
-          { clipPath: "inset(12% 0 0 0)", opacity: 0 },
-          { clipPath: "inset(0% 0 0 0)", opacity: 1, duration: 1.1, ease: "power3.out", delay: (i % 3) * 0.08,
-            scrollTrigger: { trigger: tile, start: "top 88%", once: true } });
-        const img = tile.querySelector("img");
-        if (img) {
-          gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: "none",
-            scrollTrigger: { trigger: tile, start: "top bottom", end: "bottom top", scrub: true } });
-        }
-      });
-
       // First room grows from an inset card to full-bleed as it scrolls in.
       const first = el.querySelector(".ss-room[data-index='0'] .ss-room-frame");
       if (first) {
@@ -119,16 +98,6 @@ export default function ShowroomExp() {
             </li>
           ))}
         </ul>
-      </div>
-
-      {/* Mosaic */}
-      <div className="ss-mosaic">
-        {MOSAIC.map(({ src, alt, area, pos }) => (
-          <figure key={src} className={`ss-tile ${area}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt={alt} loading="lazy" decoding="async" style={{ objectPosition: pos }} />
-          </figure>
-        ))}
       </div>
 
       {/* Stacking rooms */}
