@@ -11,6 +11,8 @@ const STOPS = [
   { src: "/showroom-walnut-bar.jpg", name: "Walnut Bar", note: "Walnut cabinetry with wine storage and brass fixtures.", pos: "center" },
   { src: "/showroom-rustic-oak.jpg", name: "Rustic Oak Kitchen", note: "Character oak with under-cabinet and toe-kick lighting.", pos: "center" },
   { src: "/showroom-vanity.jpg", name: "Bath Vanity", note: "A double vanity with a tall center tower and brass faucets.", pos: "center" },
+  { src: "/showroom-showers.jpg", name: "Shower Displays", note: "Two walk-in showers side by side: brushed gold fixtures on stacked tile, and matte black on stone-look panels.", pos: "center 60%" },
+  { src: "/showroom-shower-panels.jpg", name: "Shower Wall Panels", note: "Marble-look wall panels in Calacatta Golden Mist, Glacier Statuary, Quebec Onyx and more, shown around a tub and shower.", pos: "center 45%" },
   { src: "/showroom-quartz-samples.jpg", name: "Countertop Library", note: "Quartz samples from Caesarstone, Daltile ONE Quartz, Infinity StoneWorks and Cambria.", pos: "center 35%" },
   { src: "/showroom-door-samples.jpg", name: "Cabinet Door Wall", note: "Showplace door styles and finishes to compare in your hand.", pos: "center" },
   { src: "/showroom-hardware-wall.jpg", name: "Hardware Wall", note: "Jeffrey Alexander pulls and knobs in every finish.", pos: "center 30%" },

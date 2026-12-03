@@ -74,8 +74,8 @@ const categories = [
     titleItalic: "Character.",
     intro: "Tile is the layer of your design that adds the most visual texture and personality. From handmade Zellige to large-format stone slab, our tile library covers every application: backsplash, floor, shower, and feature wall.",
     body: "We partner with MSI Surfaces, one of the most comprehensive tile and stone distributors in North America. Their catalog covers glazed ceramic, porcelain, natural stone, mosaic, and specialty formats. Samples of our most-specified collections are available to view in the showroom.",
-    image: "/gallery-quartz-backsplash.jpg",
-    imageAlt: "Tile and stone selection",
+    image: "/showroom-shower-panels.jpg",
+    imageAlt: "Marble-look wall panel samples and a tub surround in the Heritage showroom",
     brands: [
       { label: "MSI Surfaces", href: "https://www.msisurfaces.com/", note: "Ceramic, porcelain, natural stone, mosaic" },
     ],
@@ -119,8 +119,8 @@ const categories = [
     titleItalic: "Designed Right.",
     intro: "A well-designed bathroom functions as both a practical space and a private retreat. We design bath spaces from the ground up: shower layout, tile selection, vanity, plumbing fixtures, and every finish in between.",
     body: "Our bath design process follows the same four-step model as kitchens. We create the layout, specify every material, and supply the full package. Shower systems, soaking tubs, vanities, tile surrounds. All of it coordinated by our team so your contractor receives one complete, ready-to-install spec.",
-    image: "/showroom-vanity.jpg",
-    imageAlt: "Double bath vanity with brass fixtures in the Heritage showroom",
+    image: "/showroom-showers.jpg",
+    imageAlt: "Walk-in shower displays with gold and matte black fixtures in the Heritage showroom",
     brands: [],
     pills: ["Shower Systems", "Freestanding Tubs", "Vanities", "Surround Tile", "Heated Floors", "Frameless Glass"],
     specs: [

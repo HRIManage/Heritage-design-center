@@ -15,7 +15,8 @@ const ROOMS = [
   { src: "/showroom-lectus-kitchen.jpg", label: "Lectus Kitchen", alt: "Lectus Cabinetry kitchen display with sage upper cabinets", pos: "center 60%" },
   { src: "/showroom-walnut-bar.jpg", label: "Walnut Bar", alt: "Walnut bar cabinetry display with wine storage", pos: "center 55%" },
   { src: "/showroom-rustic-oak.jpg", label: "Rustic Oak Kitchen", alt: "Rustic oak cabinetry display with under-cabinet lighting", pos: "center 55%" },
-  { src: "/showroom-vanity.jpg", label: "Bath Vanity", alt: "Double bath vanity with brass fixtures", pos: "center 60%" },
+  { src: "/showroom-vanity-side.jpg", label: "Bath Vanity", alt: "Oak double bath vanity with brass fixtures and gold mirrors", pos: "center 55%" },
+  { src: "/showroom-showers.jpg", label: "Shower Displays", alt: "Two glass walk-in shower displays, one with gold fixtures and one with matte black", pos: "center 62%" },
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");

@@ -36,7 +36,7 @@ const cards = [
   {
     category: "Bath Collection",
     description: "Vanities, tubs, showers, and fixtures for a complete bathroom renovation.",
-    image: "/showroom-vanity.jpg",
+    image: "/showroom-showers.jpg",
     bg: "#2c1f16",
     light: true,
     href: "/collections",
