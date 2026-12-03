@@ -1,15 +1,13 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27daf62b7";
-const TRADE_URL = "https://10daykitchens.hbportal.co/public/69f50cd056cf56fd0dd4c172/1-form";
-const homeCardStyle = { "--audience-image": "url('/project-university-place.png')" } as CSSProperties;
-const tradeCardStyle = { "--audience-image": "url('/gallery-quartz-backsplash.jpg')" } as CSSProperties;
 
 export default function AudienceSplit() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -17,200 +15,259 @@ export default function AudienceSplit() {
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
-    if (ScrollTrigger.isTouch === 1) {
-      gsap.set(el.querySelectorAll(".audience-col"), { opacity: 1, y: 0 });
+    const items = el.querySelectorAll(".aud-reveal");
+    if (ScrollTrigger.isTouch === 1 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set(items, { opacity: 1, y: 0 });
       return;
     }
     const ctx = gsap.context(() => {
-      el.querySelectorAll(".audience-col").forEach((col, i) => {
-        gsap.fromTo(col,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1, y: 0, duration: 1, ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 78%", once: true }, delay: i * 0.18,
-          }
-        );
-      });
+      gsap.fromTo(items,
+        { opacity: 0, y: 28 },
+        {
+          opacity: 1, y: 0, duration: 1, ease: "power3.out", stagger: 0.15,
+          scrollTrigger: { trigger: el, start: "top 78%", once: true },
+        }
+      );
     }, el);
     return () => ctx.revert();
   }, []);
 
   return (
-    <section className="audience" ref={sectionRef} style={{ background: "transparent" }}>
+    <section className="aud" id="who-we-serve" ref={sectionRef} aria-labelledby="aud-heading">
       <style>{`
-        .audience {
-          border-top: none !important;
-          border-bottom: none !important;
-          background: transparent !important;
-          display: grid !important;
-          grid-template-columns: 1fr 1fr !important;
-          gap: 28px !important;
-          max-width: var(--max) !important;
-          margin: 0 auto !important;
-          padding: clamp(72px, 9vw, 108px) var(--pad) !important;
+        .aud {
+          max-width: var(--max);
+          margin: 0 auto;
+          padding: clamp(40px, 4.4vw, 64px) var(--pad);
         }
-        .audience-col {
-          position: relative !important;
-          overflow: hidden !important;
-          isolation: isolate !important;
-          border-radius: 18px !important;
-          border: 1px solid var(--gold-border-strong) !important;
-          background: linear-gradient(180deg, rgba(23,20,16,0.84), rgba(13,12,10,0.92)) !important;
-          box-shadow: 0 20px 60px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.08) !important;
-          min-height: 560px !important;
-          padding: clamp(44px, 5vw, 58px) clamp(30px, 4vw, 44px) !important;
-          transition: transform 420ms var(--ease), box-shadow 420ms var(--ease), border-color 420ms var(--ease) !important;
+        .aud-head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 16px 40px;
+          margin-bottom: clamp(24px, 2.6vw, 32px);
         }
-        .audience-col::before {
+        .aud-head .eyebrow { display: block; margin-bottom: 12px; }
+        .aud-head h2 {
+          font-family: var(--font-display);
+          font-size: clamp(32px, 3.4vw, 46px);
+          font-weight: 400;
+          line-height: 1.05;
+          margin: 0;
+          color: var(--text);
+        }
+        .aud-head h2 em { font-style: italic; color: var(--gold); }
+        .aud-head p {
+          margin: 0;
+          max-width: 40ch;
+          color: var(--text-dim);
+          font-size: 16px;
+          line-height: 1.6;
+          font-weight: 300;
+        }
+        .aud-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: clamp(16px, 2vw, 24px);
+        }
+        .aud-card {
+          display: flex;
+          flex-direction: column;
+          border-radius: 12px;
+          overflow: hidden;
+          border: 1px solid var(--gold-border);
+          box-shadow: 0 18px 50px rgba(15, 14, 13, 0.10);
+          transition: transform 420ms var(--ease), box-shadow 420ms var(--ease), border-color 420ms var(--ease);
+        }
+        .aud-card:hover {
+          transform: translateY(-6px);
+          border-color: var(--gold-border-strong);
+          box-shadow: 0 28px 70px rgba(15, 14, 13, 0.18);
+        }
+        .aud-card.is-home { background: #f3eee5; color: var(--text); }
+        .aud-card.is-trade { background: #171411; color: var(--white); }
+        .aud-photo {
+          position: relative;
+          aspect-ratio: 3 / 1;
+          overflow: hidden;
+          background: #2a2520;
+        }
+        .aud-photo img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 1.1s var(--ease);
+        }
+        .aud-card:hover .aud-photo img { transform: scale(1.05); }
+        .aud-photo::after {
           content: "";
           position: absolute;
           inset: 0;
-          background-image: var(--audience-image);
-          background-size: cover;
-          background-position: center;
-          opacity: 0.24;
-          transform: scale(1.02);
-          transition: opacity 450ms var(--ease), transform 900ms var(--ease);
-          z-index: -2;
+          background: linear-gradient(to top, rgba(15, 14, 13, 0.72) 0%, rgba(15, 14, 13, 0) 55%);
+          pointer-events: none;
         }
-        .audience-col::after {
-          content: "";
+        .aud-kicker {
           position: absolute;
-          inset: 0;
-          background: radial-gradient(circle at 82% 14%, rgba(201, 168, 76, 0.22), transparent 42%), linear-gradient(180deg, rgba(10,9,8,0.35), rgba(10,9,8,0.9));
-          z-index: -1;
-        }
-        .audience-col:hover {
-          transform: translateY(-6px) !important;
-          border-color: rgba(201,168,76,0.72) !important;
-          box-shadow: 0 26px 74px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.12) !important;
-        }
-        .audience-col:hover::before {
-          opacity: 0.36;
-          transform: scale(1.06);
-        }
-        .audience .divider {
-          display: none !important;
-        }
-        .audience-kicker {
+          top: 18px;
+          left: 18px;
+          z-index: 1;
+          padding: 8px 14px;
+          border-radius: 999px;
+          background: rgba(15, 14, 13, 0.55);
+          border: 1px solid rgba(250, 250, 248, 0.25);
+          color: var(--white);
           font-size: 11px;
           letter-spacing: 0.2em;
           text-transform: uppercase;
-          color: var(--white-faint);
+          font-weight: 500;
+          backdrop-filter: blur(6px);
+        }
+        .aud-num {
+          position: absolute;
+          left: clamp(24px, 3vw, 40px);
+          bottom: 6px;
+          z-index: 1;
+          font-family: var(--font-display);
+          font-style: italic;
+          font-size: clamp(48px, 4.4vw, 64px);
+          line-height: 1;
+          color: var(--gold);
+          text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+        }
+        .aud-body {
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+          padding: clamp(20px, 2.2vw, 28px) clamp(20px, 2.2vw, 32px) clamp(22px, 2.4vw, 30px);
+        }
+        .aud-body h3 {
+          font-family: var(--font-display);
+          font-size: clamp(26px, 2.2vw, 32px);
           font-weight: 400;
-          margin-bottom: 20px;
+          line-height: 1.08;
+          margin: 0 0 10px;
         }
-        .audience-col .num {
-          font-size: clamp(72px, 7vw, 102px) !important;
-          margin-bottom: 18px !important;
-          color: rgba(201,168,76,0.92) !important;
-          text-shadow: 0 0 30px rgba(201,168,76,0.15);
+        .aud-body p {
+          font-size: 15px;
+          line-height: 1.65;
+          font-weight: 300;
+          margin: 0 0 16px;
+          max-width: 60ch;
         }
-        .audience-col h2 {
-          color: var(--white) !important;
-          font-size: clamp(34px, 3.1vw, 46px) !important;
-          margin-bottom: 16px !important;
-          line-height: 1.05 !important;
-        }
-        .audience-col p {
-          color: var(--white-dim) !important;
-          font-size: 17px !important;
-          line-height: 1.78 !important;
-          margin-bottom: 28px !important;
-          max-width: 46ch !important;
-        }
-        .audience-tags {
+        .is-home .aud-body h3 { color: var(--text); }
+        .is-trade .aud-body h3 { color: var(--white); }
+        .is-home .aud-body p { color: var(--text-dim); }
+        .is-trade .aud-body p { color: var(--white-dim); }
+        .aud-list {
+          list-style: none;
+          padding: 0;
+          margin: 0 0 20px;
           display: flex;
           flex-wrap: wrap;
-          gap: 10px;
-          margin-bottom: 30px;
+          gap: 6px;
         }
-        .audience-tag {
-          border: 1px solid rgba(255,255,255,0.22);
-          color: var(--white);
-          background: rgba(255,255,255,0.06);
+        .aud-list li {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 10px;
           border-radius: 999px;
-          padding: 9px 12px;
-          font-size: 11px;
-          letter-spacing: 0.13em;
+          font-size: 10px;
+          letter-spacing: 0.08em;
           text-transform: uppercase;
           font-weight: 500;
-          backdrop-filter: blur(3px);
         }
-        .audience-btn {
+        .is-home .aud-list li { border: 1px solid rgba(15, 14, 13, 0.14); }
+        .is-trade .aud-list li { border: 1px solid rgba(250, 250, 248, 0.16); }
+        .aud-list .tick {
+          color: var(--gold);
+          font-family: var(--font-display);
+          font-style: italic;
+          font-size: 15px;
+          letter-spacing: 0;
+        }
+        .aud-btn {
           margin-top: auto;
           width: fit-content;
-          min-height: 48px;
+          min-height: 46px;
         }
-        .audience-top-bar {
-          width: 76px;
-          height: 1px;
-          background: linear-gradient(to right, var(--gold), rgba(201,168,76,0.08));
-          margin-bottom: 20px;
+        .is-trade .aud-btn.btn-outline-gold { color: var(--gold); }
+        .is-trade .aud-btn.btn-outline-gold:hover { color: #0f0e0d; }
+        @media (max-width: 860px) {
+          .aud-grid { grid-template-columns: 1fr; }
         }
-        @media (max-width: 768px) {
-          .audience {
-            grid-template-columns: 1fr !important;
-            gap: 24px !important;
-            padding: 48px var(--pad) !important;
-          }
-          .audience-col {
-            padding: 40px 24px !important;
-            min-height: auto !important;
-          }
-          .audience-col .num {
-            font-size: clamp(64px, 18vw, 88px) !important;
-          }
-          .audience-col h2 {
-            font-size: clamp(30px, 9vw, 40px) !important;
-          }
-          .audience-btn {
-            width: 100%;
-            justify-content: center;
-          }
+        @media (max-width: 600px) {
+          .aud { padding: 56px var(--pad); }
+          .aud-btn { width: 100%; justify-content: center; }
+          .aud-photo { aspect-ratio: 16 / 9; }
+          .aud-list li { font-size: 11px; letter-spacing: 0.1em; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .aud-card, .aud-photo img { transition: none; }
+          .aud-card:hover { transform: none; }
+          .aud-card:hover .aud-photo img { transform: none; }
         }
       `}</style>
 
-      {/* Homeowners */}
-      <div className="audience-col ac-home" style={homeCardStyle}>
-        <div className="audience-top-bar" />
-        <div className="audience-kicker">Residential</div>
-        <div className="num">01</div>
-        <h2>Homeowners &amp;<br />Renovators</h2>
-        <p>
-          Whether you&apos;re tackling it yourself or working with a contractor, we handle every design decision and source every material so your project starts with a clear plan and the right products in hand.
-        </p>
-        <div className="audience-tags">
-          {["Free Consultation", "Design Included", "All Materials Sourced"].map((tag) => (
-            <span key={tag} className="audience-tag">{tag}</span>
-          ))}
+      <div className="aud-head aud-reveal">
+        <div>
+          <span className="eyebrow">Who We Serve</span>
+          <h2 id="aud-heading">Homeowners <em>&amp; the Trade.</em></h2>
         </div>
-        <a className="btn btn-solid audience-btn pulse-shimmer-btn" href={SCHEDULE_URL} target="_blank" rel="noopener noreferrer">
-          Book a Free Consultation
-        </a>
+        <p>One showroom, two ways to work with us. Start your own project, or bring your clients in.</p>
       </div>
 
-      <div className="divider" />
+      <div className="aud-grid">
+        {/* Homeowners */}
+        <article className="aud-card is-home aud-reveal">
+          <div className="aud-photo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/showroom-lectus-kitchen.jpg" alt="Lectus Cabinetry kitchen display in the Heritage showroom" loading="lazy" decoding="async" style={{ objectPosition: "35% center" }} />
+            <span className="aud-kicker">Residential</span>
+            <span className="aud-num" aria-hidden="true">01</span>
+          </div>
+          <div className="aud-body">
+            <h3>Homeowners &amp; Renovators</h3>
+            <p>
+              Whether you&apos;re tackling it yourself or working with a contractor, we handle every design decision and source every material so your project starts with a clear plan and the right products in hand.
+            </p>
+            <ul className="aud-list">
+              {["Free Consultation", "Design Included", "All Materials Sourced"].map((item) => (
+                <li key={item}><span className="tick" aria-hidden="true">✓</span>{item}</li>
+              ))}
+            </ul>
+            <a className="btn btn-solid aud-btn pulse-shimmer-btn" href={SCHEDULE_URL} target="_blank" rel="noopener noreferrer">
+              Book a Free Consultation
+            </a>
+          </div>
+        </article>
 
-      {/* Builders */}
-      <div className="audience-col ac-trade" style={tradeCardStyle}>
-        <div className="audience-top-bar" />
-        <div className="audience-kicker">Trade Partner</div>
-        <div className="num">02</div>
-        <h2>Builders &amp;<br />Contractors</h2>
-        <p>
-          Bring your clients to our showroom. We handle the design, specification, and material supply. You stay focused on the build. Trade pricing, reliable lead times, and a team that speaks your language.
-        </p>
-        <div className="audience-tags">
-          {["Trade Pricing", "Fast Lead Times", "Dedicated Rep"].map((tag) => (
-            <span key={tag} className="audience-tag">{tag}</span>
-          ))}
-        </div>
-        <a className="btn btn-outline-gold audience-btn" href={TRADE_URL} target="_blank" rel="noopener noreferrer">
-          Partner with Us
-        </a>
+        {/* Builders */}
+        <article className="aud-card is-trade aud-reveal">
+          <div className="aud-photo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/showroom-door-samples.jpg" alt="Showplace Cabinetry door style and finish samples in the Heritage showroom" loading="lazy" decoding="async" style={{ objectPosition: "center top" }} />
+            <span className="aud-kicker">Trade Partner</span>
+            <span className="aud-num" aria-hidden="true">02</span>
+          </div>
+          <div className="aud-body">
+            <h3>Builders &amp; Contractors</h3>
+            <p>
+              Bring your clients to our showroom. We handle the design, specification, and material supply. You stay focused on the build. Trade pricing, reliable lead times, and a team that speaks your language.
+            </p>
+            <ul className="aud-list">
+              {["Trade Pricing", "Fast Lead Times", "Dedicated Rep"].map((item) => (
+                <li key={item}><span className="tick" aria-hidden="true">✓</span>{item}</li>
+              ))}
+            </ul>
+            <Link className="btn btn-outline-gold aud-btn" href="/trade">
+              Partner with Us
+            </Link>
+          </div>
+        </article>
       </div>
-
     </section>
   );
 }

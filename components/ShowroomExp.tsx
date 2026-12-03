@@ -1,153 +1,123 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27daf62b7";
-const PHONE_URL = "tel:3605573441";
+const PHONE_URL = "tel:+13605573441";
 
-const SLIDER_IMAGES = [
-  "/gallery-whistler-frost.jpg",
-  "/project-forest-kitchen.jpg",
-  "/gallery-metropolitan-walnut.jpg",
-  "/gallery-quartz-backsplash.jpg",
-  "/project-coastal-calm.jpg",
-  "/gallery-butcher-block.jpg",
-  "/gallery-luxury-bath.png",
-  "/gallery-essential-white-bath.jpg",
-  "/hero-bathroom-custom.png",
-  "/gallery-bath-view2.jpg",
-  "/gallery-oslo-white-bath.jpg",
-  "/project-midnight-blue.jpg",
+// Full-screen rooms that stack on top of each other as you scroll.
+const ROOMS = [
+  { src: "/hero-showroom.jpg", label: "Showroom Floor", alt: "Lectus and Showplace kitchen displays on the Heritage showroom floor", pos: "center" },
+  { src: "/showroom-lectus-kitchen.jpg", label: "Lectus Kitchen", alt: "Lectus Cabinetry kitchen display with sage upper cabinets", pos: "center 60%" },
+  { src: "/showroom-walnut-bar.jpg", label: "Walnut Bar", alt: "Walnut bar cabinetry display with wine storage", pos: "center 55%" },
+  { src: "/showroom-rustic-oak.jpg", label: "Rustic Oak Kitchen", alt: "Rustic oak cabinetry display with under-cabinet lighting", pos: "center 55%" },
+  { src: "/showroom-vanity.jpg", label: "Bath Vanity", alt: "Double bath vanity with brass fixtures", pos: "center 60%" },
 ];
+
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function ShowroomExp() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [current, setCurrent] = useState(0);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const touchStartX = useRef(0);
+  const stackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
 
-  const go = useCallback((n: number) => {
-    setCurrent((n + SLIDER_IMAGES.length) % SLIDER_IMAGES.length);
-  }, []);
-
-  const resetTimer = useCallback(() => {
-    if (timerRef.current) clearInterval(timerRef.current);
-    timerRef.current = setInterval(() => {
-      setCurrent((c) => (c + 1) % SLIDER_IMAGES.length);
-    }, 5000);
-  }, []);
-
+  // Track which room is on screen for the progress pill.
   useEffect(() => {
-    timerRef.current = setInterval(() => {
-      setCurrent((c) => (c + 1) % SLIDER_IMAGES.length);
-    }, 5000);
-    return () => { if (timerRef.current) clearInterval(timerRef.current); };
+    const stack = stackRef.current;
+    if (!stack) return;
+    const panels = Array.from(stack.querySelectorAll<HTMLElement>(".ss-room"));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.index));
+        });
+      },
+      { rootMargin: "-45% 0px -45% 0px" }
+    );
+    panels.forEach((p) => io.observe(p));
+    return () => io.disconnect();
   }, []);
 
-  const handlePrev = () => {
-    setCurrent((c) => (c - 1 + SLIDER_IMAGES.length) % SLIDER_IMAGES.length);
-    resetTimer();
-  };
-  const handleNext = () => {
-    setCurrent((c) => (c + 1) % SLIDER_IMAGES.length);
-    resetTimer();
-  };
-  const handleDot = (i: number) => {
-    setCurrent(i);
-    resetTimer();
-  };
-
+  // Reveal + scroll effects (desktop pointer devices only; touch and reduced-motion see everything static).
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
-    if (ScrollTrigger.isTouch === 1) {
-      gsap.set(el.querySelectorAll(".showroom-copy, .showroom-slider-wrap"), { opacity: 1, x: 0, clipPath: "none" });
-      return;
-    }
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (ScrollTrigger.isTouch === 1 || reduce) return;
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el.querySelector(".showroom-copy"),
-        { x: -30, opacity: 0 },
-        { x: 0, opacity: 1, duration: 1, ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 78%", once: true } }
-      );
-      gsap.fromTo(
-        el.querySelector(".showroom-slider-wrap"),
-        { clipPath: "inset(0 100% 0 0)", opacity: 0 },
-        { clipPath: "inset(0 0% 0 0)", opacity: 1, duration: 1.2, ease: "power4.inOut",
-          scrollTrigger: { trigger: el, start: "top 78%", once: true }, delay: 0.2 }
-      );
+      gsap.fromTo(el.querySelectorAll(".ss-reveal"),
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1, ease: "power3.out", stagger: 0.12,
+          scrollTrigger: { trigger: el, start: "top 75%", once: true } });
+
+      // First room grows from an inset card to full-bleed as it scrolls in.
+      const first = el.querySelector(".ss-room[data-index='0'] .ss-room-frame");
+      if (first) {
+        gsap.fromTo(first,
+          { clipPath: "inset(6% 7% 6% 7% round 14px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none",
+            scrollTrigger: { trigger: first, start: "top 95%", end: "top 10%", scrub: true } });
+      }
     }, el);
     return () => ctx.revert();
   }, []);
 
   return (
-    <section className="showroom-exp" id="destination" ref={sectionRef}>
-      <div className="showroom-inner">
-        <div className="showroom-copy">
+    <section className="ss" id="destination" ref={sectionRef} aria-labelledby="ss-heading">
+      {/* Intro */}
+      <div className="ss-intro">
+        <div className="ss-reveal">
           <span className="eyebrow">A Destination, Not an Errand</span>
-          <h2>Visit <span style={{ whiteSpace: "nowrap" }}>the <em>Design Center.</em></span></h2>
+          <h2 id="ss-heading">Visit <span style={{ whiteSpace: "nowrap" }}>the <em>Design Center.</em></span></h2>
           <p>
             An afternoon at Heritage is less showroom, more studio. Designers at your pace, materials in your hands, and the quiet room to decide with intention.
           </p>
-          <ul className="showroom-features">
-            {[
-              "Curated Vignettes & Full Room Builds",
-              "Hands-On Material Library",
-              "One-on-One Designer Appointments",
-              "Coffee & Considered Conversation",
-            ].map((feat) => (
-              <li key={feat}>
-                <span className="tick">✓</span>
-                <span className="label">{feat}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <a className="btn btn-outline-gold w-full sm:w-auto justify-center" href={SCHEDULE_URL} target="_blank" rel="noopener noreferrer">
+          <div className="ss-btns">
+            <a className="btn btn-outline-gold" href={SCHEDULE_URL} target="_blank" rel="noopener noreferrer">
               Schedule a Design Appointment
             </a>
-            <a className="btn btn-solid pulse-shimmer-btn w-full sm:w-auto justify-center" href={PHONE_URL}>
+            <a className="btn btn-solid pulse-shimmer-btn" href={PHONE_URL}>
               Call Us (360) 557-3441
             </a>
           </div>
         </div>
+        <ul className="ss-features ss-reveal">
+          {[
+            "Curated Vignettes & Full Room Builds",
+            "Hands-On Material Library",
+            "One-on-One Designer Appointments",
+            "Coffee & Considered Conversation",
+          ].map((feat) => (
+            <li key={feat}>
+              <span className="tick" aria-hidden="true">✓</span>
+              <span className="label">{feat}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-        <div className="showroom-slider-wrap">
-          <div
-            className="showroom-slider-track"
-            style={{ transform: `translateX(-${current * 100}%)` }}
-            onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; }}
-            onTouchEnd={(e) => {
-              const diff = touchStartX.current - e.changedTouches[0].clientX;
-              if (Math.abs(diff) > 40) { diff > 0 ? handleNext() : handlePrev(); }
-            }}
-          >
-            {SLIDER_IMAGES.map((src, i) => (
-              <div key={i} className="showroom-slide">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={`Heritage Design Center project ${i + 1}`} loading={i === 0 ? "eager" : "lazy"} />
+      {/* Stacking rooms */}
+      <div className="ss-stack" ref={stackRef}>
+        {ROOMS.map(({ src, label, alt, pos }, i) => (
+          <div key={src} className="ss-room" data-index={i} style={{ zIndex: i + 1 }}>
+            <div className="ss-room-frame">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src} alt={alt} loading="lazy" decoding="async" style={{ objectPosition: pos }} />
+              <div className="ss-room-label">
+                <span className="ss-room-count">{pad(i + 1)} / {pad(ROOMS.length)}</span>
+                <span className="ss-room-name">{label}</span>
               </div>
-            ))}
+            </div>
           </div>
-
-          <button className="showroom-arrow showroom-arrow-prev" onClick={handlePrev} aria-label="Previous photo">&#10094;</button>
-          <button className="showroom-arrow showroom-arrow-next" onClick={handleNext} aria-label="Next photo">&#10095;</button>
-
-          <div className="showroom-dots">
-            {SLIDER_IMAGES.map((_, i) => (
-              <button
-                key={i}
-                className={`showroom-dot${i === current ? " active" : ""}`}
-                onClick={() => handleDot(i)}
-                aria-label={`Go to photo ${i + 1}`}
-              />
-            ))}
-          </div>
+        ))}
+        <div className="ss-pill" aria-hidden="true">
+          {ROOMS.map((r, i) => (
+            <span key={r.src} className={i === active ? "is-active" : ""} />
+          ))}
         </div>
       </div>
     </section>

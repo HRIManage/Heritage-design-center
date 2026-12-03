@@ -35,6 +35,7 @@ export default function NotFound() {
         </Link>
       </nav>
 
+      <main id="main-content">
       <section style={{
         minHeight: "100svh",
         display: "flex",
@@ -114,6 +115,7 @@ export default function NotFound() {
           </div>
         </div>
       </section>
+      </main>
     </>
   );
 }

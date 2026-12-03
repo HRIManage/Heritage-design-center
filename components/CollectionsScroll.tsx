@@ -12,7 +12,7 @@ const cards = [
   {
     category: "Cabinetry",
     description: "From stock to fully custom: plywood construction, soft-close hardware, and hundreds of door styles.",
-    image: "/project-university-place.png",
+    image: "/showroom-door-samples.jpg",
     bg: "#1c1812",
     light: true,
     href: "/collections",
@@ -20,15 +20,15 @@ const cards = [
   {
     category: "Countertops",
     description: "Quartz, marble, quartzite, granite, and butcher block from the industry's most trusted names.",
-    image: "/whitendale.webp",
-    bg: "#f0ebe3",
-    light: false,
+    image: "/showroom-quartz-samples.jpg",
+    bg: "#211d19",
+    light: true,
     href: "/collections",
   },
   {
     category: "Tile & Stone",
     description: "Floor, wall, backsplash, and shower tile in every style from classic subway to bold statement.",
-    image: "/tile-blue.jpg.png",
+    image: "/tile-blue.jpg",
     bg: "#0d1a2e",
     light: true,
     href: "/collections",
@@ -36,7 +36,7 @@ const cards = [
   {
     category: "Bath Collection",
     description: "Vanities, tubs, showers, and fixtures for a complete bathroom renovation.",
-    image: "/gallery-luxury-bath.png",
+    image: "/showroom-vanity.jpg",
     bg: "#2c1f16",
     light: true,
     href: "/collections",
@@ -44,7 +44,7 @@ const cards = [
   {
     category: "Hardware & Fixtures",
     description: "Pulls, knobs, faucets, and lighting. The finishing details that define the design.",
-    image: "/hardware.jpg.jpg",
+    image: "/showroom-hardware-wall.jpg",
     bg: "#2a1f14",
     light: true,
     href: "/collections",
@@ -52,7 +52,7 @@ const cards = [
   {
     category: "Design Services",
     description: "Expert guidance from concept to installation. Our designers handle every detail.",
-    image: "/design.jpn.png",
+    image: "/design.jpg",
     bg: "#1a1f18",
     light: true,
     href: "/showroom",
@@ -214,15 +214,15 @@ export default function CollectionsScroll() {
             {/* Shimmer sweep on hover */}
             <div className="cscroll-shimmer" aria-hidden="true" />
 
-            {/* Dark tint on hover — improves text contrast */}
+            {/* Dark overlay on hover/focus so the description is easy to read */}
             <div
-              className="absolute inset-0 z-[9] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-              style={{ background: "rgba(0,0,0,0.32)" }}
+              className="absolute inset-0 z-[9] pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-500"
+              style={{ background: "linear-gradient(to bottom, rgba(10,9,8,0.82) 0%, rgba(10,9,8,0.6) 55%, rgba(10,9,8,0.7) 100%)" }}
             />
 
             {/* Description — hidden by default, revealed on hover */}
             <p
-              className="relative z-10 m-0 p-6 pb-0 font-body text-[15px] md:text-[17px] leading-[1.6] max-w-[280px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              className="relative z-10 m-0 p-6 pb-0 font-body text-[15px] md:text-[17px] leading-[1.6] max-w-[280px] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-500"
               style={{ color: card.light ? "rgba(250,250,248,0.95)" : "rgba(255,255,255,0.95)", fontWeight: 400 }}
             >
               {card.description}
@@ -234,17 +234,14 @@ export default function CollectionsScroll() {
                 src={card.image}
                 alt={card.category}
                 draggable={false}
-                className="w-full h-full object-cover opacity-60 group-hover:opacity-75 group-hover:scale-[1.04] transition-all duration-700 ease-out"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out"
               />
-              {/* Top fade — covers text area */}
+              {/* Soft shadow at the bottom only, so the photo stays clear */}
               <div
                 className="absolute inset-0"
-                style={{ background: `linear-gradient(to bottom, ${card.bg} 0%, transparent 60%)` }}
-              />
-              {/* Bottom fade — covers label area */}
-              <div
-                className="absolute inset-0"
-                style={{ background: `linear-gradient(to top, ${card.bg} 0%, transparent 38%)` }}
+                style={{ background: "linear-gradient(to top, rgba(10,9,8,0.35) 0%, transparent 30%)" }}
               />
             </div>
 
@@ -283,7 +280,7 @@ export default function CollectionsScroll() {
                 const logoBrands = brands.filter((b) => b.logo !== null);
                 return [...logoBrands, ...logoBrands, ...logoBrands].map((b, i) => (
                   <div key={i} className="brand-logo-wrap">
-                    <img src={b.logo!} alt={b.label} className="brand-logo-img" draggable={false} />
+                    <img src={b.logo!} alt={b.label} className="brand-logo-img" draggable={false} loading="lazy" decoding="async" />
                   </div>
                 ));
               })()}

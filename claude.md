@@ -9,9 +9,12 @@ npm install        # install dependencies
 npm run dev        # dev server at http://localhost:3000 (Next.js + Turbopack)
 npm run build      # production build — run this to catch TypeScript/build errors
 npm run start      # serve the production build
+npm test           # fast TypeScript type-check (same as npm run typecheck)
 ```
 
-There is no test runner, linter, or type-check script configured. `npm run build` is the only automated gate — it type-checks the whole project (`strict: true` in tsconfig). Verify features manually in the browser.
+There is no unit-test runner or linter. `npm test` type-checks the project (`strict: true`); `npm run build` is the full gate. Verify features manually in the browser.
+
+Accessibility conventions: each page wraps its content (between `<NavBar />` and `<SiteFooter />`) in `<main id="main-content">` — the skip link in `app/layout.tsx` targets it. The closed mobile menu is `inert`. Global reveal animations and Lenis smooth scroll are skipped when the visitor prefers reduced motion, so content must be visible without them.
 
 ## Environment
 
@@ -31,7 +34,7 @@ This is the **marketing website** for Heritage Design Center, a kitchen & bath s
 ### Routes (`/app`)
 Each route is a folder with a `layout.tsx` (exports `metadata` for per-page SEO) and a `page.tsx` (the actual page, usually a `"use client"` component that composes section components from `/components`):
 - `/` — home (`app/page.tsx`) — the one Server Component that fetches Sanity landing data
-- `/collections`, `/gallery`, `/process`, `/showroom`
+- `/collections`, `/gallery`, `/process`, `/showroom`, `/trade` (Builders & Trade Partners; its Apply buttons go to the HoneyBook trade form), `/privacy`
 - `app/sitemap.ts`, `app/robots.ts`, `app/not-found.tsx`
 
 ### Sanity CMS integration (`/src/sanity`)
@@ -56,9 +59,10 @@ Consequence: adding a section that should animate on scroll usually just means g
 - `globals.css` has a `@media (max-width: 960px)` block that intentionally darkens some tokens and adjusts sections for mobile readability.
 
 ### SEO
-Heavily SEO-tuned. `app/layout.tsx` sets `metadataBase`, default/template titles, keywords, OpenGraph/Twitter cards, and injects two JSON-LD `<script>` blocks (`HomeAndConstructionBusiness` + `WebSite`). Each route's `layout.tsx` overrides `title`/`description`/`canonical`. Keep canonical URLs (`https://heritagedesignctr.com/...`) and business details (address, phone `+13605573441`, hours) consistent when editing.
+Business name, alternate names, address, hours and all structured data live in **`src/seo.tsx`** — edit there, not per page. `app/layout.tsx` sets `metadataBase`, default/template titles, keywords, favicons, and Twitter/OpenGraph defaults. JSON-LD: the homepage (`app/page.tsx`) emits `WebSite` + `HomeAndConstructionBusiness` (one `@graph`, linked by `@id`); each other route's `layout.tsx` emits only a `BreadcrumbList`. Don't add JSON-LD to the root layout (it would repeat on every page). Next.js *replaces* a parent's `openGraph` object, so every route's `openGraph` must spread `baseOpenGraph` (keeps `og:site_name`). Share images are 1200×630 files in `public/og/`. Keep canonical URLs (`https://www.heritagedesignctr.com/...`) and business details consistent.
 
 ### Images
+No `next/image` — plain `<img>` tags serve files from `/public` as-is, so keep photos small (≈2500px wide max, JPG, under ~500 KB). Unused originals are parked in `_unused-images/` (not deployed). Add `loading="lazy"` to below-the-fold images.
 `next.config.ts` whitelists remote image hosts: `images.unsplash.com`, `images.squarespace-cdn.com`, `showplacecabinetry.com`. Add new external image domains there or they'll fail at runtime.
 
 ## Working style (from the project owner)

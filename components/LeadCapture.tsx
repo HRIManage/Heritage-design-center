@@ -8,7 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27daf62b7";
-const PHONE_URL = "tel:3605573441";
+const PHONE_URL = "tel:+13605573441";
 
 export default function LeadCapture() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -85,7 +85,7 @@ export default function LeadCapture() {
               <div className="lc-location-item">
                 <h4>Contact</h4>
                 <p className="font-light">
-                  <a href="tel:3605573441" className="hover:text-[var(--gold)] transition-colors duration-200">
+                  <a href="tel:+13605573441" className="hover:text-[var(--gold)] transition-colors duration-200">
                     (360) 557-3441
                   </a><br />
                   <a href="mailto:showroom@heritagedesignctr.com" className="hover:text-[var(--gold)] transition-colors duration-200">

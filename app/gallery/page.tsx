@@ -15,13 +15,13 @@ gsap.registerPlugin(ScrollTrigger);
 
 const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27daf62b7";
 
-type Filter = "all" | "kitchen" | "bath";
+type Filter = "all" | "kitchen" | "bath" | "showroom";
 
 const projects = [
   {
     type: "kitchen" as const,
     title: "Transitional White Kitchen",
-    src: "/project-university-place.png",
+    src: "/project-university-place.jpg",
   },
   {
     type: "kitchen" as const,
@@ -31,7 +31,7 @@ const projects = [
   {
     type: "bath" as const,
     title: "Dark Marble Retreat",
-    src: "/gallery-luxury-bath.png",
+    src: "/gallery-luxury-bath.jpg",
   },
   {
     type: "kitchen" as const,
@@ -63,9 +63,17 @@ const projects = [
     title: "Transitional Chef Kitchen",
     src: "/project-coastal-calm.jpg",
   },
+  // Kitchen displays from the Heritage showroom in Lacey
+  { type: "showroom" as const, title: "Lectus Kitchen", src: "/showroom-lectus-kitchen.jpg" },
+  { type: "showroom" as const, title: "Rustic Oak Kitchen", src: "/showroom-rustic-oak-tall.jpg" },
+  { type: "showroom" as const, title: "Showroom Kitchens", src: "/hero-showroom.jpg" },
+  { type: "showroom" as const, title: "Showplace Kitchen", src: "/showroom-showplace-kitchen.jpg" },
 ];
 
-const BENTO_PATTERN = ["bento-xl", "bento-tall", "bento-wide", "bento-square", "bento-square", "bento-wide", "bento-tall", "bento-square", "bento-wide"] as const;
+// Repeating tile sizes. Each group of 9 fills complete rows with no gaps.
+const BENTO_PATTERN = ["bento-xl", "bento-tall", "bento-wide", "bento-square", "bento-square", "bento-wide", "bento-square", "bento-square", "bento-square"] as const;
+const CATEGORY_LABEL = { kitchen: "Kitchen", bath: "Bath", showroom: "Showroom" } as const;
+const FILTER_LABEL: Record<Filter, string> = { all: "All", kitchen: "Kitchens", bath: "Baths", showroom: "Showroom" };
 
 export default function GalleryPage() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -124,11 +132,12 @@ export default function GalleryPage() {
   const heroSubtitle = cmsLanding?.bodyText
     ? portableTextToPlainText(cmsLanding.bodyText).slice(0, 220)
     : "";
-  const heroBackground = "/Gemini_Generated_Image_qci0g7qci0g7qci0.png";
+  const heroBackground = "/Gemini_Generated_Image_qci0g7qci0g7qci0.jpg";
 
   return (
     <>
       <NavBar />
+      <main id="main-content">
 
       {/* Hero */}
       <section className="page-hero">
@@ -163,17 +172,17 @@ export default function GalleryPage() {
 
           {/* Filter tabs */}
           <div className="gallery-filter">
-            {(["all", "kitchen", "bath"] as Filter[]).map((f) => (
+            {(["all", "kitchen", "bath", "showroom"] as Filter[]).map((f) => (
               <button
                 key={f}
                 className={`gallery-filter-btn${filter === f ? " active" : ""}`}
                 onClick={() => setFilter(f)}
               >
-                {f === "all" ? "All Projects" : f === "kitchen" ? "Kitchens" : "Baths"}
+                {FILTER_LABEL[f]}
               </button>
             ))}
             <span className="gallery-filter-count" style={{ marginLeft: "auto", alignSelf: "center", fontSize: "13px", letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--text-dim)", fontWeight: 500, paddingBottom: "2px" }}>
-              {visible.length} {visible.length === 1 ? "project" : "projects"}
+              {visible.length} {visible.length === 1 ? "photo" : "photos"}
             </span>
           </div>
 
@@ -182,10 +191,10 @@ export default function GalleryPage() {
             {visible.map(({ type, title, src }, i) => (
               <div key={title} className={`gallery-item gallery-bento ${BENTO_PATTERN[i % BENTO_PATTERN.length]}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={title} loading="lazy" />
+                <img src={src} alt={type === "showroom" ? `${title} in the Heritage Design Center showroom` : title} loading="lazy" />
                 <div className="gallery-item-overlay" />
                 <div className="gallery-item-meta">
-                  <span className="gi-cat">{type === "kitchen" ? "Kitchen" : "Bath"}</span>
+                  <span className="gi-cat">{CATEGORY_LABEL[type]}</span>
                   <h3>{title}</h3>
                 </div>
               </div>
@@ -217,6 +226,7 @@ export default function GalleryPage() {
         </div>
       </section>
 
+      </main>
       <SiteFooter />
     </>
   );

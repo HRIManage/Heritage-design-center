@@ -70,7 +70,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://heritagedesignctr.com/sitemap.xml",
-    host: "https://heritagedesignctr.com",
+    sitemap: "https://www.heritagedesignctr.com/sitemap.xml",
+    host: "https://www.heritagedesignctr.com",
   };
 }
