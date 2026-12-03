@@ -1513,36 +1513,7 @@ footer {
 .ss-features .tick { color: var(--gold); font-family: var(--font-display); font-size: 20px; font-style: italic; }
 .ss-features .label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text); font-weight: 500; }
 
-.ss-mosaic {
-  max-width: calc(var(--max) + 2 * var(--pad));
-  margin: clamp(56px, 7vw, 88px) auto 8px;
-  padding: 0 8px;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(2, clamp(220px, 24vw, 360px));
-  grid-template-areas:
-    "a b b c"
-    "a d e c";
-  gap: 8px;
-}
-.ss-tile { margin: 0; overflow: hidden; position: relative; background: var(--bg-surface); }
-.ss-tile img {
-  position: absolute;
-  inset: -5% 0;
-  width: 100%;
-  height: 110%;
-  object-fit: cover;
-  display: block;
-  transition: transform 1.2s var(--ease);
-}
-.ss-tile:hover img { transform: scale(1.04); }
-.ss-tile.m-a { grid-area: a; }
-.ss-tile.m-b { grid-area: b; }
-.ss-tile.m-c { grid-area: c; }
-.ss-tile.m-d { grid-area: d; }
-.ss-tile.m-e { grid-area: e; }
-
-.ss-stack { position: relative; padding: 0 8px 8px; }
+.ss-stack { position: relative; padding: 0 8px 8px; margin-top: clamp(56px, 7vw, 88px); }
 .ss-room {
   position: sticky;
   top: 0;
@@ -1605,26 +1576,17 @@ footer {
 
 @media (max-width: 960px) {
   .ss-intro { grid-template-columns: 1fr; gap: 36px; }
-  .ss-mosaic {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(3, clamp(180px, 42vw, 300px));
-    grid-template-areas:
-      "a c"
-      "b b"
-      "d e";
-  }
 }
 @media (max-width: 600px) {
   .ss { padding-top: 64px; }
   .ss-intro h2 { font-size: clamp(32px, 9vw, 40px); }
   .ss-btns .btn { width: 100%; justify-content: center; }
-  .ss-mosaic, .ss-stack { padding-left: 6px; padding-right: 6px; }
-  .ss-mosaic { gap: 6px; }
+  .ss-stack { padding-left: 6px; padding-right: 6px; }
   .ss-room { height: 78svh; padding-top: 6px; }
   .ss-room-label { bottom: 60px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ss-tile img, .ss-pill span { transition: none; }
+  .ss-pill span { transition: none; }
 }
 
 /* ---------- GSAP reveal initial state ---------- */
