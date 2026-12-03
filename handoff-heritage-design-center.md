@@ -75,7 +75,7 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 | Item | Value |
 |---|---|
 | Business name | Heritage Design Center |
-| Alternate names (JSON-LD, Claude-chosen, not yet confirmed) | "Heritage Design Center Kitchen & Bath Showroom", "Heritage Design Ctr" |
+| Alternate names (JSON-LD, confirmed by user) | Main: "Heritage Design Center" · Alternate: "Heritage Design Ctr" |
 | Address | 8695 Martin Way E #101, Lacey, WA 98516 |
 | Phone | (360) 557-3441 · `tel:+13605573441` |
 | Email | showroom@heritagedesignctr.com |
@@ -117,12 +117,12 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 ## 11. Next steps
 1. **Next action:** Ask whether Ben has reviewed the preview (https://heritage-design-center-git-claude-beautiful-b-eeb7cc-hri-manage.vercel.app) and has any changes; apply them on branch `claude/beautiful-bardeen-sh0oue`, push to PR #1, share the new preview link. Do not merge.
 2. When approved, the user (not Claude) taps "Merge pull request" on GitHub.
-3. Walk the user through Vercel → Settings → Domains: change `heritagedesignctr.com` redirect 307 → 308 (Permanent); fix "DNS Change Recommended" at the domain registrar.
+3. Walk the user through Vercel → Settings → Domains: change `heritagedesignctr.com` redirect 307 → 308 (Permanent); fix "DNS Change Recommended" at the domain registrar (GoDaddy).
 4. After live: Google Search Console → URL Inspection on homepage → Request indexing.
 
 ## 12. Open questions ⚠️
-- Which company is the domain registered with (needed to walk through the DNS fix)?
-- Are the alternate names "Heritage Design Center Kitchen & Bath Showroom" / "Heritage Design Ctr" OK?
+- ~~Domain registrar~~ → GoDaddy (answered)
+- ~~Alternate names~~ → only "Heritage Design Center" and "Heritage Design Ctr" (answered, applied)
 - Should the booking buttons keep using the 10 Day Kitchens HoneyBook portal? (unconfirmed)
 - Other tools to list in the privacy policy (newsletter, ad tracking, CRM)? (unanswered)
 - Top Knobs logo file still missing (shows as text).

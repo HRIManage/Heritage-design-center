@@ -4,10 +4,7 @@
 export const SITE_URL = "https://www.heritagedesignctr.com";
 export const SITE_NAME = "Heritage Design Center";
 // Other names Google may show if it can't use the main name.
-export const SITE_ALTERNATE_NAMES = [
-  "Heritage Design Center Kitchen & Bath Showroom",
-  "Heritage Design Ctr",
-];
+export const SITE_ALTERNATE_NAMES = ["Heritage Design Ctr"];
 export const LOGO_URL = `${SITE_URL}/assets/logo.png`;
 
 // Official social profiles (shown in the footer and given to Google as "sameAs").
