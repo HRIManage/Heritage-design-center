@@ -113,12 +113,13 @@ export default function AudienceSplit() {
           top: 18px;
           left: 18px;
           z-index: 1;
-          padding: 8px 14px;
+          padding: 9px 16px;
           border-radius: 999px;
-          background: rgba(15, 14, 13, 0.55);
-          border: 1px solid rgba(250, 250, 248, 0.25);
+          background: rgba(15, 14, 13, 0.88);
+          border: 1px solid rgba(201, 168, 76, 0.7);
+          box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
           color: var(--white);
-          font-size: 11px;
+          font-size: 11.5px;
           letter-spacing: 0.2em;
           text-transform: uppercase;
           font-weight: 500;
