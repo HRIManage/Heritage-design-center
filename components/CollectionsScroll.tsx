@@ -182,6 +182,30 @@ export default function CollectionsScroll() {
           flex: 1 1 0% !important;
           transition: flex-grow 750ms cubic-bezier(0.16, 1, 0.3, 1) !important;
         }
+        .cscroll-glass {
+          background: linear-gradient(135deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.08) 100%);
+          -webkit-backdrop-filter: blur(14px) saturate(160%);
+          backdrop-filter: blur(14px) saturate(160%);
+          border: 1px solid rgba(255,255,255,0.38);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -1px 0 rgba(255,255,255,0.08), 0 8px 28px rgba(0,0,0,0.22);
+          border-radius: 14px;
+          color: #fff;
+          text-shadow: 0 1px 8px rgba(0,0,0,0.35);
+        }
+        .cscroll-desc { background: linear-gradient(135deg, rgba(20,18,15,0.42) 0%, rgba(20,18,15,0.22) 100%), linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04)); }
+        .cscroll-label { border-radius: 999px; }
+        .cscroll-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgba(201,168,76,0.9); }
+        .cscroll-card:hover .cscroll-label { border-color: rgba(216,182,90,0.75); }
+        .cscroll-sheen {
+          background:
+            linear-gradient(125deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.04) 28%, rgba(255,255,255,0) 45%),
+            linear-gradient(to top, rgba(10,9,8,0.28) 0%, rgba(10,9,8,0) 35%);
+          transition: opacity 0.5s ease;
+        }
+        .cscroll-card:hover .cscroll-sheen { opacity: 0.6; }
+        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+          .cscroll-glass { background: rgba(20,18,15,0.62); }
+        }
         @media (min-width: 768px) {
           .cscroll-track .cscroll-card {
             height: 450px !important;
@@ -214,16 +238,13 @@ export default function CollectionsScroll() {
             {/* Shimmer sweep on hover */}
             <div className="cscroll-shimmer" aria-hidden="true" />
 
-            {/* Dark overlay on hover/focus so the description is easy to read */}
-            <div
-              className="absolute inset-0 z-[9] pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-500"
-              style={{ background: "linear-gradient(to bottom, rgba(10,9,8,0.82) 0%, rgba(10,9,8,0.6) 55%, rgba(10,9,8,0.7) 100%)" }}
-            />
+            {/* Light glass sheen across the photo */}
+            <div className="cscroll-sheen absolute inset-0 z-[8] pointer-events-none" aria-hidden="true" />
 
-            {/* Description — hidden by default, revealed on hover */}
+            {/* Description on a frosted glass panel, revealed on hover */}
             <p
-              className="relative z-10 m-0 p-6 pb-0 font-body text-[15px] md:text-[17px] leading-[1.6] max-w-[280px] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-500"
-              style={{ color: card.light ? "rgba(250,250,248,0.95)" : "rgba(255,255,255,0.95)", fontWeight: 400 }}
+              className="cscroll-glass cscroll-desc relative z-10 m-4 mb-0 p-5 font-body text-[15px] md:text-[16px] leading-[1.6] max-w-[300px] opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-500"
+              style={{ color: "#fff", fontWeight: 400 }}
             >
               {card.description}
             </p>
@@ -247,10 +268,8 @@ export default function CollectionsScroll() {
 
             {/* Category label */}
             <div className="relative z-10 p-5 pt-0">
-              <span
-                className="inline-block font-body text-[13px] tracking-[0.22em] uppercase font-bold px-4 py-[10px]"
-                style={{ background: "var(--gold)", color: "#1a1208" }}
-              >
+              <span className="cscroll-glass cscroll-label inline-flex items-center gap-2 font-body text-[12px] md:text-[12px] tracking-[0.16em] uppercase font-bold px-[14px] py-[10px] max-w-full">
+                <span className="cscroll-dot" aria-hidden="true" />
                 {card.category}
               </span>
             </div>
