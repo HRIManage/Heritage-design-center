@@ -149,13 +149,13 @@ export default function CollectionsScroll() {
     <section ref={sectionRef} className="bg-[var(--bg)] border-b border-[var(--gold-border)] overflow-hidden">
 
       {/* Heading row */}
-      <div className="cscroll-head max-w-[var(--max)] mx-auto px-[var(--pad)] pt-12 md:pt-20 pb-6 md:pb-10 flex items-end justify-between gap-6 flex-wrap">
+      <div className="cscroll-head max-w-[var(--max)] mx-auto px-[var(--pad)] pt-12 md:pt-14 pb-6 md:pb-8 flex items-end justify-between gap-6 flex-wrap">
         <div>
           <span className="eyebrow block mb-4">What We Offer</span>
           <h2
             style={{
               fontFamily: "var(--font-display)",
-              fontSize: "clamp(36px, 4.5vw, 54px)",
+              fontSize: "clamp(32px, 3.6vw, 48px)",
               fontWeight: 500,
               lineHeight: 1.12,
               color: "var(--text)",
@@ -208,7 +208,7 @@ export default function CollectionsScroll() {
         }
         @media (min-width: 768px) {
           .cscroll-track .cscroll-card {
-            height: 450px !important;
+            height: 380px !important;
           }
           .cscroll-track .cscroll-card:hover {
             flex-grow: 3.5 !important;
@@ -225,7 +225,7 @@ export default function CollectionsScroll() {
         {cards.map((card) => (
           <div
             key={card.category}
-            className="cscroll-card relative overflow-hidden flex flex-col justify-between group h-[240px] md:h-[450px] rounded-lg border border-[var(--gold-border)]"
+            className="cscroll-card relative overflow-hidden flex flex-col justify-between group h-[240px] md:h-[380px] rounded-lg border border-[var(--gold-border)]"
             style={{ background: card.bg, cursor: "pointer" }}
             onClick={() => { window.location.href = card.href; }}
             role="link"

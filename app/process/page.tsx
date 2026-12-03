@@ -253,7 +253,7 @@ export default function ProcessPage() {
             </p>
             <figure className="pg-split-photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/showroom-quartz-samples.jpg" alt="Quartz countertop samples in the Heritage showroom" loading="lazy" decoding="async" style={{ objectPosition: "center 35%" }} />
+              <img src="/43.jpg" alt="Sample board of cabinet doors, brass hardware and fabric swatches for an approved material palette" loading="lazy" decoding="async" style={{ objectPosition: "center 40%" }} />
             </figure>
           </div>
           <div className="pg-items pg-reveal">

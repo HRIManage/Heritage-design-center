@@ -1378,7 +1378,7 @@ footer {
 .mat-e { grid-column: 9 / span 4; grid-row: span 2; }
 
 .why {
-  padding: clamp(96px, 11vw, 140px) var(--pad);
+  padding: clamp(56px, 6.4vw, 92px) var(--pad);
   max-width: var(--max);
   margin: 0 auto;
 }
@@ -4139,4 +4139,38 @@ html { -webkit-overflow-scrolling: touch; }
 }
 @media (prefers-reduced-motion: reduce) {
   .is-slider .wt-name, .is-slider .wt-note { animation: none; }
+}
+
+/* ---------- Compact sections: each card section fits on one screen ---------- */
+.pg-sec { padding: clamp(48px, 5.6vw, 84px) var(--pad); }
+.pg-head { margin-bottom: clamp(24px, 3vw, 40px); }
+.pg-h2 { font-size: clamp(32px, 3.5vw, 48px); }
+.pg-lead { font-size: 16px; line-height: 1.65; }
+.pg-steps { gap: clamp(40px, 5vw, 72px); }
+.pg-step-photo { aspect-ratio: 16 / 10; }
+.pg-step-num { font-size: clamp(56px, 6vw, 96px); }
+.pg-step h3 { font-size: clamp(26px, 2.4vw, 36px); margin-bottom: 12px; }
+.pg-badge { margin-bottom: 14px; }
+.pg-step p { font-size: 15px; line-height: 1.65; margin-bottom: 16px; }
+.pg-split-photo { margin-top: 20px; aspect-ratio: 16 / 9; }
+.pg-split-aside .pg-lead { margin-top: 12px; }
+.pg-item { padding-top: clamp(16px, 1.6vw, 22px); padding-bottom: clamp(16px, 1.6vw, 22px); }
+.pg-item-num { font-size: 24px; margin-bottom: 8px; }
+.pg-item h3 { font-size: clamp(20px, 1.6vw, 24px); margin-bottom: 6px; }
+.pg-item p { font-size: 14.5px; line-height: 1.6; }
+.pg-items.is-three .pg-item { padding-top: clamp(16px, 1.6vw, 22px); padding-bottom: clamp(16px, 1.6vw, 22px); }
+.pg-card-photo { aspect-ratio: 21 / 9; }
+.pg-cards.is-three .pg-card-photo { aspect-ratio: 16 / 9; }
+.pg-card-body { padding: clamp(20px, 2.2vw, 30px); }
+.pg-card-body h3 { font-size: clamp(24px, 2.1vw, 32px); margin-bottom: 10px; }
+.pg-cards.is-three .pg-card-body h3 { font-size: clamp(22px, 1.8vw, 26px); }
+.pg-card-body p { font-size: 15px; line-height: 1.6; margin-bottom: 16px; }
+.pg-list { gap: 8px; margin-bottom: 20px; }
+.pg-list li { font-size: 14.5px; }
+.pg-strip { height: clamp(180px, 19vw, 280px); }
+.pg-note { padding: clamp(18px, 2.2vw, 28px) clamp(20px, 2.6vw, 34px); }
+.ct-way { padding: clamp(18px, 1.9vw, 26px); }
+@media (min-width: 961px) {
+  .pg-cards:not(.is-three) .pg-card-photo { aspect-ratio: 3 / 1; }
+  .pg-strip { height: clamp(150px, 14vw, 210px); }
 }
