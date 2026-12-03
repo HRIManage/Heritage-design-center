@@ -38,7 +38,7 @@ export default function AudienceSplit() {
         .aud {
           max-width: var(--max);
           margin: 0 auto;
-          padding: clamp(72px, 9vw, 112px) var(--pad);
+          padding: clamp(40px, 4.4vw, 64px) var(--pad);
         }
         .aud-head {
           display: flex;
@@ -46,12 +46,12 @@ export default function AudienceSplit() {
           align-items: flex-end;
           justify-content: space-between;
           gap: 16px 40px;
-          margin-bottom: clamp(32px, 4vw, 48px);
+          margin-bottom: clamp(24px, 2.6vw, 32px);
         }
-        .aud-head .eyebrow { display: block; margin-bottom: 16px; }
+        .aud-head .eyebrow { display: block; margin-bottom: 12px; }
         .aud-head h2 {
           font-family: var(--font-display);
-          font-size: clamp(34px, 4vw, 52px);
+          font-size: clamp(32px, 3.4vw, 46px);
           font-weight: 400;
           line-height: 1.05;
           margin: 0;
@@ -62,14 +62,14 @@ export default function AudienceSplit() {
           margin: 0;
           max-width: 40ch;
           color: var(--text-dim);
-          font-size: 17px;
-          line-height: 1.7;
+          font-size: 16px;
+          line-height: 1.6;
           font-weight: 300;
         }
         .aud-grid {
           display: grid;
           grid-template-columns: 1fr 1fr;
-          gap: clamp(20px, 2.4vw, 32px);
+          gap: clamp(16px, 2vw, 24px);
         }
         .aud-card {
           display: flex;
@@ -89,7 +89,7 @@ export default function AudienceSplit() {
         .aud-card.is-trade { background: #171411; color: var(--white); }
         .aud-photo {
           position: relative;
-          aspect-ratio: 16 / 10;
+          aspect-ratio: 3 / 1;
           overflow: hidden;
           background: #2a2520;
         }
@@ -131,7 +131,7 @@ export default function AudienceSplit() {
           z-index: 1;
           font-family: var(--font-display);
           font-style: italic;
-          font-size: clamp(64px, 6vw, 88px);
+          font-size: clamp(48px, 4.4vw, 64px);
           line-height: 1;
           color: var(--gold);
           text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
@@ -140,21 +140,21 @@ export default function AudienceSplit() {
           display: flex;
           flex-direction: column;
           flex: 1;
-          padding: clamp(28px, 3vw, 40px) clamp(24px, 3vw, 40px) clamp(32px, 3.4vw, 44px);
+          padding: clamp(20px, 2.2vw, 28px) clamp(20px, 2.2vw, 32px) clamp(22px, 2.4vw, 30px);
         }
         .aud-body h3 {
           font-family: var(--font-display);
-          font-size: clamp(30px, 2.8vw, 40px);
+          font-size: clamp(26px, 2.2vw, 32px);
           font-weight: 400;
           line-height: 1.08;
-          margin: 0 0 14px;
+          margin: 0 0 10px;
         }
         .aud-body p {
-          font-size: 17px;
-          line-height: 1.75;
+          font-size: 15px;
+          line-height: 1.65;
           font-weight: 300;
-          margin: 0 0 24px;
-          max-width: 48ch;
+          margin: 0 0 16px;
+          max-width: 60ch;
         }
         .is-home .aud-body h3 { color: var(--text); }
         .is-trade .aud-body h3 { color: var(--white); }
@@ -163,36 +163,35 @@ export default function AudienceSplit() {
         .aud-list {
           list-style: none;
           padding: 0;
-          margin: 0 0 32px;
-          display: grid;
-          gap: 0;
+          margin: 0 0 20px;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
         }
         .aud-list li {
           display: flex;
           align-items: center;
-          gap: 14px;
-          padding: 12px 0;
-          font-size: 12px;
-          letter-spacing: 0.16em;
+          gap: 6px;
+          padding: 6px 10px;
+          border-radius: 999px;
+          font-size: 10px;
+          letter-spacing: 0.08em;
           text-transform: uppercase;
           font-weight: 500;
         }
-        .is-home .aud-list li { border-bottom: 1px solid rgba(15, 14, 13, 0.1); }
-        .is-trade .aud-list li { border-bottom: 1px solid rgba(250, 250, 248, 0.12); }
-        .aud-list li:first-child { border-top: 1px solid currentColor; border-top-color: inherit; }
-        .is-home .aud-list li:first-child { border-top-color: rgba(15, 14, 13, 0.1); }
-        .is-trade .aud-list li:first-child { border-top-color: rgba(250, 250, 248, 0.12); }
+        .is-home .aud-list li { border: 1px solid rgba(15, 14, 13, 0.14); }
+        .is-trade .aud-list li { border: 1px solid rgba(250, 250, 248, 0.16); }
         .aud-list .tick {
           color: var(--gold);
           font-family: var(--font-display);
           font-style: italic;
-          font-size: 18px;
+          font-size: 15px;
           letter-spacing: 0;
         }
         .aud-btn {
           margin-top: auto;
           width: fit-content;
-          min-height: 48px;
+          min-height: 46px;
         }
         .is-trade .aud-btn.btn-outline-gold { color: var(--gold); }
         .is-trade .aud-btn.btn-outline-gold:hover { color: #0f0e0d; }
@@ -202,7 +201,8 @@ export default function AudienceSplit() {
         @media (max-width: 600px) {
           .aud { padding: 56px var(--pad); }
           .aud-btn { width: 100%; justify-content: center; }
-          .aud-list li { font-size: 13px; letter-spacing: 0.12em; }
+          .aud-photo { aspect-ratio: 16 / 9; }
+          .aud-list li { font-size: 11px; letter-spacing: 0.1em; }
         }
         @media (prefers-reduced-motion: reduce) {
           .aud-card, .aud-photo img { transition: none; }
