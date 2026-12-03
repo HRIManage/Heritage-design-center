@@ -6,6 +6,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import NavBar from "@/components/NavBar";
 import SiteFooter from "@/components/SiteFooter";
 import Link from "next/link";
+import ShowroomZoom from "@/components/ShowroomZoom";
+import ShowroomWalkthrough from "@/components/ShowroomWalkthrough";
 import SanityLandingContent from "@/components/SanityLandingContent";
 import { fetchSanity } from "@/src/sanity/client";
 import { getLandingPageParams, landingPageBySlugQuery } from "@/src/sanity/queries";
@@ -16,25 +18,18 @@ gsap.registerPlugin(ScrollTrigger);
 
 const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27daf62b7";
 
-const photoSlots = [
-  { id: 1, label: "Reception & Lounge", src: "/showroom-reception.jpg", alt: "Heritage Design Center reception desk and lounge seating in the Lacey showroom", pos: "center" },
-  { id: 2, label: "Showroom Floor", src: "/hero-showroom.jpg", alt: "Lectus and Showplace cabinetry displays on the Heritage showroom floor", pos: "center" },
-  { id: 3, label: "Showplace Cabinetry", src: "/showroom-showplace-kitchen.jpg", alt: "Showplace Cabinetry kitchen display with waterfall quartz island", pos: "center 62%" },
-  { id: 4, label: "Walnut Bar Display", src: "/showroom-walnut-bar.jpg", alt: "Walnut bar cabinetry with wine storage and brass fixtures", pos: "center" },
-  { id: 5, label: "Rustic Oak Pantry", src: "/showroom-rustic-oak.jpg", alt: "Rustic oak cabinetry with glass-door refrigerator and quartz counters", pos: "center" },
-  { id: 6, label: "Rustic Oak Corner", src: "/showroom-rustic-oak-tall.jpg", alt: "Rustic oak corner cabinetry with under-cabinet and toe-kick lighting", pos: "center 55%" },
-];
+const DIRECTIONS_URL = "https://maps.google.com/?q=8695+Martin+Way+E+Lacey+WA";
 
 export default function ShowroomPage() {
   const heroRef = useRef<HTMLDivElement>(null);
   const aboutRef = useRef<HTMLDivElement>(null);
-  const photosRef = useRef<HTMLDivElement>(null);
+  const heroImgRef = useRef<HTMLDivElement>(null);
   const infoRef = useRef<HTMLDivElement>(null);
   const [cmsLanding, setCmsLanding] = useState<ReturnType<typeof mapLandingPageToComponentProps> | null>(null);
 
   useEffect(() => {
     if (ScrollTrigger.isTouch === 1) {
-      gsap.set(".h-item, .a-item, .showroom-photo-slot, .showroom-info-item", { opacity: 1, y: 0 });
+      gsap.set(".h-item, .a-item, .showroom-info-item", { opacity: 1, y: 0 });
       return;
     }
     const ctx = gsap.context(() => {
@@ -53,15 +48,13 @@ export default function ShowroomPage() {
             scrollTrigger: { trigger: aboutRef.current, start: "top 78%" } }
         );
       }
-      if (photosRef.current) {
-        photosRef.current.querySelectorAll(".showroom-photo-slot").forEach((slot, i) => {
-          gsap.fromTo(slot,
-            { y: 24, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.7, ease: "power3.out",
-              scrollTrigger: { trigger: photosRef.current, start: "top 80%" },
-              delay: i * 0.07 }
-          );
-        });
+      if (heroImgRef.current) {
+        gsap.fromTo(heroImgRef.current,
+          { clipPath: "inset(0% 4% 0% 4% round 14px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none",
+            scrollTrigger: { trigger: heroImgRef.current, start: "top 75%", end: "top 15%", scrub: true } });
+        gsap.fromTo(heroImgRef.current.querySelector("img"), { scale: 1.08 }, { scale: 1, ease: "none",
+          scrollTrigger: { trigger: heroImgRef.current, start: "top bottom", end: "bottom top", scrub: true } });
       }
       if (infoRef.current) {
         infoRef.current.querySelectorAll(".showroom-info-item").forEach((item, i) => {
@@ -102,7 +95,7 @@ export default function ShowroomPage() {
   const heroSubtitle = cmsLanding?.bodyText
     ? portableTextToPlainText(cmsLanding.bodyText).slice(0, 240)
     : "";
-  const heroBackground = cmsLanding?.hero?.image?.src || "/showroom-walnut-bar.jpg";
+  const heroImage = cmsLanding?.hero?.image?.src || "/hero-showroom.jpg";
 
   return (
     <>
@@ -110,27 +103,35 @@ export default function ShowroomPage() {
       <main id="main-content">
 
       {/* Hero */}
-      <section className="page-hero">
-        <div
-          className="page-hero-bg"
-          style={{ backgroundImage: `url('${heroBackground}')` }}
-        />
-        <div className="page-hero-overlay" aria-hidden="true" />
-        <div className="page-hero-inner" ref={heroRef}>
-          <span className="eyebrow h-item" style={{ opacity: 0 }}>Lacey, Washington</span>
-          <h1 style={{ opacity: 0 }} className="h-item">
-            {heroTitle || (
-              <>
-                Our<br />
-                <em>Showroom</em>
-              </>
-            )}
-          </h1>
-          <p className="page-hero-sub h-item" style={{ opacity: 0 }}>
-            {heroSubtitle || "A dedicated design space where every material we carry is on display: cabinetry, stone, tile, and hardware. All under one roof so you can see and touch your choices before you commit."}
-          </p>
+      <section className="sr-hero">
+        <div className="sr-hero-top" ref={heroRef}>
+          <div>
+            <span className="eyebrow h-item" style={{ opacity: 0 }}>Lacey, Washington · Now Open</span>
+            <h1 className="h-item" style={{ opacity: 0 }}>
+              {heroTitle || (
+                <>
+                  Our <em>Showroom.</em>
+                </>
+              )}
+            </h1>
+          </div>
+          <div className="sr-hero-side">
+            <p className="h-item" style={{ opacity: 0 }}>
+              {heroSubtitle || "A dedicated design space where every material we carry is on display: cabinetry, stone, tile, and hardware. All under one roof so you can see and touch your choices before you commit."}
+            </p>
+            <div className="sr-hero-btns h-item" style={{ opacity: 0 }}>
+              <a className="btn btn-solid" href={SCHEDULE_URL} target="_blank" rel="noopener noreferrer">Book an Appointment</a>
+              <a className="btn btn-outline-gold" href="#walkthrough">Take the Walkthrough</a>
+            </div>
+          </div>
+        </div>
+        <div className="sr-hero-img" ref={heroImgRef}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={heroImage} alt="Lectus and Showplace kitchen displays on the Heritage Design Center showroom floor" fetchPriority="high" />
         </div>
       </section>
+
+      <ShowroomZoom />
 
       {cmsLanding ? (
         <SanityLandingContent bodyText={cmsLanding.bodyText} features={cmsLanding.features} />
@@ -197,32 +198,20 @@ export default function ShowroomPage() {
         </div>
       </section>
 
-      {/* Showroom photos */}
-      <section style={{ background: "var(--bg-surface)", padding: "clamp(80px, 10vw, 128px) var(--pad)", borderBottom: "1px solid var(--gold-border)" }}>
+      {/* Walkthrough */}
+      <section id="walkthrough" className="sr-walk">
         <div style={{ maxWidth: "var(--max)", margin: "0 auto" }}>
-          <div className="section-eyebrow-row">
-            <div className="section-rule" />
-            <span className="eyebrow">Inside the Showroom</span>
-          </div>
-          <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(36px, 4.5vw, 56px)", fontWeight: 500, marginBottom: "12px" }}>
-            A Space Built for{" "}
-            <em style={{ fontStyle: "italic", color: "var(--gold)", fontWeight: 400 }}>Discovery.</em>
-          </h2>
-          <p style={{ color: "var(--text-dim)", fontSize: "17px", lineHeight: 1.75, fontWeight: 300, maxWidth: "480px", marginBottom: "0" }}>
-            Explore a preview of our real showroom spaces below, then visit in person for the full material experience.
-          </p>
-
-          {/* Photo grid */}
-          <div className="showroom-photo-grid" ref={photosRef}>
-            {photoSlots.map(({ id, label, src, alt, pos }) => (
-              <div key={id} className="showroom-photo-slot">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={alt} loading="lazy" decoding="async" className="showroom-photo-img" style={{ objectPosition: pos }} />
-                <span className="slot-label">{label}</span>
+          <div className="sr-walk-head">
+            <div>
+              <div className="section-eyebrow-row">
+                <div className="section-rule" />
+                <span className="eyebrow">Showroom Walkthrough</span>
               </div>
-            ))}
+              <h2>Walk the <em>Showroom.</em></h2>
+            </div>
+            <p>Step through the space stop by stop, the way you would on a visit. Use the arrows, swipe, or pick a stop.</p>
           </div>
-
+          <ShowroomWalkthrough />
         </div>
       </section>
 
@@ -241,7 +230,7 @@ export default function ShowroomPage() {
             <div className="showroom-info-item">
               <span className="si-label">Address</span>
               <p>
-                <a href="https://maps.google.com/?q=8695+Martin+Way+E+Lacey+WA" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", color: "inherit", borderBottom: "none" }}>
+                <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", color: "inherit", borderBottom: "none" }}>
                   8695 Martin Way E #101<br />
                   Lacey, WA 98516
                 </a>
