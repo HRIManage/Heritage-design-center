@@ -9,56 +9,60 @@ gsap.registerPlugin(ScrollTrigger);
 const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27daf62b7";
 const PHONE_URL = "tel:+13605573441";
 
-const SLIDER_IMAGES = [
-  { src: "/showroom-showplace-kitchen.jpg", alt: "Showplace Cabinetry kitchen display in the Heritage Design Center showroom", pos: "center" },
-  { src: "/showroom-reception.jpg", alt: "Heritage Design Center reception and lounge in Lacey, WA", pos: "18% center" },
-  { src: "/showroom-walnut-bar.jpg", alt: "Walnut bar cabinetry display with wine storage", pos: "42% center" },
-  { src: "/showroom-rustic-oak-tall.jpg", alt: "Rustic oak cabinetry display with under-cabinet lighting", pos: "center" },
-  { src: "/hero-showroom.jpg", alt: "Cabinetry displays on the Heritage showroom floor", pos: "62% center" },
+const PHOTOS = [
+  { src: "/showroom-showplace-kitchen.jpg", caption: "Showplace Kitchen", alt: "Showplace Cabinetry kitchen display in the Heritage Design Center showroom", pos: "center" },
+  { src: "/showroom-lectus-kitchen.jpg", caption: "Lectus Kitchen", alt: "Lectus Cabinetry kitchen display with sage upper cabinets", pos: "28% center" },
+  { src: "/showroom-walnut-bar.jpg", caption: "Walnut Bar", alt: "Walnut bar cabinetry display with wine storage", pos: "42% center" },
+  { src: "/showroom-vanity.jpg", caption: "Bath Vanity", alt: "Double bath vanity with brass fixtures in the Heritage showroom", pos: "center" },
+  { src: "/showroom-reception.jpg", caption: "Reception & Lounge", alt: "Heritage Design Center reception and lounge in Lacey, WA", pos: "18% center" },
+  { src: "/showroom-quartz-samples.jpg", caption: "Quartz Library", alt: "Quartz countertop sample towers in the Heritage showroom", pos: "center" },
+  { src: "/showroom-hardware-wall.jpg", caption: "Hardware Wall", alt: "Jeffrey Alexander cabinet hardware display wall", pos: "center" },
+  { src: "/showroom-rustic-oak-tall.jpg", caption: "Rustic Oak Kitchen", alt: "Rustic oak cabinetry display with under-cabinet lighting", pos: "center" },
 ];
+const SLIDE_MS = 5500;
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function ShowroomExp() {
   const sectionRef = useRef<HTMLElement>(null);
+  const thumbsRef = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [paused, setPaused] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
   const touchStartX = useRef(0);
 
   const go = useCallback((n: number) => {
-    setCurrent((n + SLIDER_IMAGES.length) % SLIDER_IMAGES.length);
-  }, []);
-
-  const resetTimer = useCallback(() => {
-    if (timerRef.current) clearInterval(timerRef.current);
-    timerRef.current = setInterval(() => {
-      setCurrent((c) => (c + 1) % SLIDER_IMAGES.length);
-    }, 5000);
+    setCurrent((n + PHOTOS.length) % PHOTOS.length);
   }, []);
 
   useEffect(() => {
-    timerRef.current = setInterval(() => {
-      setCurrent((c) => (c + 1) % SLIDER_IMAGES.length);
-    }, 5000);
-    return () => { if (timerRef.current) clearInterval(timerRef.current); };
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduceMotion(mq.matches);
+    const onChange = () => setReduceMotion(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const handlePrev = () => {
-    setCurrent((c) => (c - 1 + SLIDER_IMAGES.length) % SLIDER_IMAGES.length);
-    resetTimer();
-  };
-  const handleNext = () => {
-    setCurrent((c) => (c + 1) % SLIDER_IMAGES.length);
-    resetTimer();
-  };
-  const handleDot = (i: number) => {
-    setCurrent(i);
-    resetTimer();
-  };
+  // Auto-advance; restarts whenever the photo changes, so a click gives a full interval.
+  useEffect(() => {
+    if (paused || reduceMotion) return;
+    const t = setTimeout(() => setCurrent((c) => (c + 1) % PHOTOS.length), SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [current, paused, reduceMotion]);
+
+  // Keep the active thumbnail visible in the strip (phones scroll it sideways).
+  useEffect(() => {
+    const strip = thumbsRef.current;
+    const thumb = strip?.children[current] as HTMLElement | undefined;
+    if (!strip || !thumb) return;
+    const left = thumb.offsetLeft - (strip.clientWidth - thumb.clientWidth) / 2;
+    strip.scrollTo({ left, behavior: reduceMotion ? "auto" : "smooth" });
+  }, [current, reduceMotion]);
 
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
     if (ScrollTrigger.isTouch === 1) {
-      gsap.set(el.querySelectorAll(".showroom-copy, .showroom-slider-wrap"), { opacity: 1, x: 0, clipPath: "none" });
+      gsap.set(el.querySelectorAll(".showroom-copy, .sg"), { opacity: 1, x: 0, clipPath: "none" });
       return;
     }
     const ctx = gsap.context(() => {
@@ -69,7 +73,7 @@ export default function ShowroomExp() {
           scrollTrigger: { trigger: el, start: "top 78%", once: true } }
       );
       gsap.fromTo(
-        el.querySelector(".showroom-slider-wrap"),
+        el.querySelector(".sg"),
         { clipPath: "inset(0 100% 0 0)", opacity: 0 },
         { clipPath: "inset(0 0% 0 0)", opacity: 1, duration: 1.2, ease: "power4.inOut",
           scrollTrigger: { trigger: el, start: "top 78%", once: true }, delay: 0.2 }
@@ -110,35 +114,60 @@ export default function ShowroomExp() {
           </div>
         </div>
 
-        <div className="showroom-slider-wrap">
+        <div
+          className="sg"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Showroom photos"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
           <div
-            className="showroom-slider-track"
-            style={{ transform: `translateX(-${current * 100}%)` }}
+            className="sg-stage"
             onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; }}
             onTouchEnd={(e) => {
               const diff = touchStartX.current - e.changedTouches[0].clientX;
-              if (Math.abs(diff) > 40) { diff > 0 ? handleNext() : handlePrev(); }
+              if (Math.abs(diff) > 40) go(current + (diff > 0 ? 1 : -1));
             }}
           >
-            {SLIDER_IMAGES.map(({ src, alt, pos }, i) => (
-              <div key={i} className="showroom-slide">
+            {PHOTOS.map(({ src, alt, pos }, i) => (
+              <div key={src} className={`sg-slide${i === current ? " is-active" : ""}`} aria-hidden={i !== current}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={alt} loading={i === 0 ? "eager" : "lazy"} style={{ objectPosition: pos }} />
+                <img src={src} alt={alt} loading={i === 0 ? "eager" : "lazy"} decoding="async" style={{ objectPosition: pos }} />
               </div>
             ))}
+
+            <div className="sg-caption" aria-live="polite">
+              <span className="sg-count">{pad(current + 1)} <span>/ {pad(PHOTOS.length)}</span></span>
+              <span className="sg-title">{PHOTOS[current].caption}</span>
+            </div>
+
+            <div className="sg-arrows">
+              <button className="sg-arrow" onClick={() => go(current - 1)} aria-label="Previous photo">&#8592;</button>
+              <button className="sg-arrow" onClick={() => go(current + 1)} aria-label="Next photo">&#8594;</button>
+            </div>
+
+            {!reduceMotion && (
+              <div className="sg-progress" aria-hidden="true">
+                <span key={current} className={paused ? "is-paused" : ""} style={{ animationDuration: `${SLIDE_MS}ms` }} />
+              </div>
+            )}
           </div>
 
-          <button className="showroom-arrow showroom-arrow-prev" onClick={handlePrev} aria-label="Previous photo">&#10094;</button>
-          <button className="showroom-arrow showroom-arrow-next" onClick={handleNext} aria-label="Next photo">&#10095;</button>
-
-          <div className="showroom-dots">
-            {SLIDER_IMAGES.map((_, i) => (
+          <div className="sg-thumbs" ref={thumbsRef}>
+            {PHOTOS.map(({ src, caption }, i) => (
               <button
-                key={i}
-                className={`showroom-dot${i === current ? " active" : ""}`}
-                onClick={() => handleDot(i)}
-                aria-label={`Go to photo ${i + 1}`}
-              />
+                key={src}
+                className={`sg-thumb${i === current ? " is-active" : ""}`}
+                onClick={() => go(i)}
+                aria-label={`Show photo ${i + 1}: ${caption}`}
+                aria-current={i === current}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/thumbs${src}`} alt="" loading="lazy" decoding="async" />
+              </button>
             ))}
           </div>
         </div>
