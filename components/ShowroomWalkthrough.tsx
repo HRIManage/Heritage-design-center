@@ -20,7 +20,7 @@ const STOPS = [
 ];
 
 // How much page scroll each photo gets, as a share of the screen height.
-const STEP_VH = 0.75;
+const STEP_VH = 0.45;
 // Share of each step the photo rests in the centre before the strip moves on.
 const HOLD = 0.3;
 // How quickly the strip catches up with the scroll position (lower = silkier).
