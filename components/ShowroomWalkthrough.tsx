@@ -20,11 +20,11 @@ const STOPS = [
 ];
 
 // How much page scroll each photo gets, as a share of the screen height.
-const STEP_VH = 0.45;
+const STEP_VH = 0.55;
 // Share of each step the photo rests in the centre before the strip moves on.
-const HOLD = 0.3;
+const HOLD = 0.22;
 // How quickly the strip catches up with the scroll position (lower = silkier).
-const GLIDE = 0.085;
+const GLIDE = 0.045;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -99,12 +99,19 @@ export default function ShowroomWalkthrough() {
       if (barRef.current) barRef.current.style.transform = `scaleX(${(pos + 1) / STOPS.length})`;
     };
 
-    const tick = () => {
+    let lastTime = 0;
+    const tick = (now?: number) => {
       frame = 0;
-      const next = shown < 0 || reduce ? target : shown + (target - shown) * GLIDE;
+      // Same glide speed on 60Hz and 120Hz screens.
+      const t = now ?? performance.now();
+      const dt = lastTime ? Math.min(64, t - lastTime) : 16.7;
+      lastTime = t;
+      const k = 1 - Math.pow(1 - GLIDE, dt / 16.7);
+      const next = shown < 0 || reduce ? target : shown + (target - shown) * k;
       shown = Math.abs(target - next) < 0.0005 ? target : next;
       draw(shown);
       if (shown !== target) frame = requestAnimationFrame(tick);
+      else lastTime = 0;
     };
 
     const onScroll = () => {

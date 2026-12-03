@@ -57,7 +57,7 @@ export default function HeroSection({
       <div
         ref={bgRef}
         className="hero-bg"
-        style={{ backgroundImage: `url('${backgroundImageOverride || "/hero-showroom.jpg"}')` }}
+        style={{ backgroundImage: `url('${backgroundImageOverride || "/hero-showroom-floor.jpg"}')` }}
         aria-hidden="true"
       />
       <div className="hero-overlay" aria-hidden="true" />

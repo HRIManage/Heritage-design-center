@@ -119,7 +119,7 @@ export default function AudienceSplit() {
           border: 1px solid rgba(201, 168, 76, 0.7);
           box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
           color: var(--white);
-          font-size: 11.5px;
+          font-size: 13px;
           letter-spacing: 0.2em;
           text-transform: uppercase;
           font-weight: 500;
@@ -175,7 +175,7 @@ export default function AudienceSplit() {
           gap: 6px;
           padding: 6px 10px;
           border-radius: 999px;
-          font-size: 10px;
+          font-size: 11.5px;
           letter-spacing: 0.08em;
           text-transform: uppercase;
           font-weight: 500;
@@ -203,7 +203,7 @@ export default function AudienceSplit() {
           .aud { padding: 56px var(--pad); }
           .aud-btn { width: 100%; justify-content: center; }
           .aud-photo { aspect-ratio: 16 / 9; }
-          .aud-list li { font-size: 11px; letter-spacing: 0.1em; }
+          .aud-list li { font-size: 12.5px; letter-spacing: 0.1em; }
         }
         @media (prefers-reduced-motion: reduce) {
           .aud-card, .aud-photo img { transition: none; }

@@ -79,7 +79,7 @@ export default function TrustBar() {
             <div className="font-display italic text-[3.5rem] md:text-[4rem] leading-none text-[var(--gold)] mb-3 font-medium tracking-tight">
               35+
             </div>
-            <div className="font-body text-[10.5px] tracking-[0.28em] uppercase text-[var(--text-dim)] font-semibold">
+            <div className="font-body text-[12px] tracking-[0.28em] uppercase text-[var(--text-dim)] font-semibold">
               Years Combined Experience
             </div>
             {/* Vertical divider (desktop) */}
@@ -91,7 +91,7 @@ export default function TrustBar() {
             <div className="font-display italic text-[3.5rem] md:text-[4rem] leading-none text-[var(--gold)] mb-3 font-medium tracking-tight">
               Curated
             </div>
-            <div className="font-body text-[10.5px] tracking-[0.28em] uppercase text-[var(--text-dim)] font-semibold">
+            <div className="font-body text-[12px] tracking-[0.28em] uppercase text-[var(--text-dim)] font-semibold">
               Pro-Grade Selection
             </div>
             {/* Vertical divider (desktop) */}
@@ -103,7 +103,7 @@ export default function TrustBar() {
             <div className="font-display italic text-[3.5rem] md:text-[4rem] leading-none text-[var(--gold)] mb-3 font-medium tracking-tight">
               100%
             </div>
-            <div className="font-body text-[10.5px] tracking-[0.28em] uppercase text-[var(--text-dim)] font-semibold">
+            <div className="font-body text-[12px] tracking-[0.28em] uppercase text-[var(--text-dim)] font-semibold">
               Design-First Approach
             </div>
           </div>

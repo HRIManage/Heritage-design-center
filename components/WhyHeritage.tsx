@@ -77,7 +77,7 @@ export default function WhyHeritage() {
           {items.map(({ num, title, body }) => (
             <div
               key={num}
-              className="why-item border-b border-[var(--gold-border)] py-8 md:py-10 flex gap-6 md:gap-8 items-start hover:translate-x-2 transition-transform duration-300 ease-out"
+              className="why-item border-b border-[var(--gold-border)] py-5 md:py-6 flex gap-6 md:gap-8 items-start hover:translate-x-2 transition-transform duration-300 ease-out"
               style={{ display: "flex", borderBottom: "1px solid var(--gold-border)" }}
             >
               <span className="font-display italic text-2xl md:text-3xl text-[var(--gold)] font-medium leading-none shrink-0">

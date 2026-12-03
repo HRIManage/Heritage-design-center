@@ -94,10 +94,9 @@ export default function TradePage() {
       <main id="main-content">
 
         {/* Hero */}
-        <section className="page-hero trade-hero">
-          <div className="page-hero-bg" style={{ backgroundImage: "url('/showroom-rustic-oak.jpg')" }} />
-          <div className="page-hero-overlay" aria-hidden="true" />
-          <div className="page-hero-inner">
+        <section className="ph2">
+          <div className="ph2-inner">
+          <div className="ph2-text">
             <span className="eyebrow">For Builders &amp; Contractors</span>
             <h1>
               Your Showroom,<br />
@@ -114,6 +113,19 @@ export default function TradePage() {
                 See How It Works
               </a>
             </div>
+          </div>
+          <figure className="ph2-media">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/hero-showroom-floor.jpg" alt="Lectus and Showplace kitchen displays on the Heritage showroom floor" fetchPriority="high" />
+            <figcaption className="ph2-card">
+              <span className="ph2-card-kicker">For trade partners</span>
+              <ul>
+                <li>Trade pricing</li>
+                <li>Fast lead times</li>
+                <li>A dedicated rep</li>
+              </ul>
+            </figcaption>
+          </figure>
           </div>
         </section>
 

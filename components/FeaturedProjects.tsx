@@ -49,7 +49,7 @@ export default function FeaturedProjects() {
         .fpx {
           background: var(--bg-surface);
           border-top: 1px solid var(--gold-border);
-          padding: clamp(72px, 8vw, 112px) var(--pad);
+          padding: clamp(52px, 5.6vw, 84px) var(--pad);
         }
         .fpx-inner { max-width: var(--max); margin: 0 auto; }
         .fpx-head {
@@ -62,7 +62,7 @@ export default function FeaturedProjects() {
         }
         .fpx-head h2 {
           font-family: var(--font-display);
-          font-size: clamp(34px, 4vw, 52px);
+          font-size: clamp(32px, 3.5vw, 48px);
           font-weight: 400;
           line-height: 1.05;
           margin: 0;
@@ -80,7 +80,7 @@ export default function FeaturedProjects() {
         .fpx-grid {
           display: grid;
           grid-template-columns: 1.3fr 1fr 1fr;
-          grid-template-rows: repeat(2, clamp(200px, 20vw, 290px));
+          grid-template-rows: repeat(2, clamp(170px, 15.5vw, 230px));
           grid-template-areas: "a b c" "a d e";
           gap: clamp(10px, 1.2vw, 16px);
         }
@@ -130,7 +130,7 @@ export default function FeaturedProjects() {
           border-radius: 999px;
           background: rgba(15, 14, 13, 0.85);
           border: 1px solid rgba(201, 168, 76, 0.6);
-          font-size: 10.5px;
+          font-size: 12px;
           letter-spacing: 0.16em;
           text-transform: uppercase;
           font-weight: 500;
@@ -156,8 +156,8 @@ export default function FeaturedProjects() {
         .fpx-card:hover .fpx-arrow { background: var(--gold); border-color: var(--gold); color: #0f0e0d; transform: translateX(2px); }
         .fpx-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
         .fpx-cta {
-          margin-top: clamp(28px, 3.4vw, 44px);
-          padding-top: clamp(24px, 3vw, 36px);
+          margin-top: clamp(20px, 2.4vw, 32px);
+          padding-top: clamp(18px, 2.2vw, 28px);
           border-top: 1px solid var(--gold-border);
           display: flex;
           flex-wrap: wrap;
@@ -183,7 +183,7 @@ export default function FeaturedProjects() {
           .fpx { padding: 56px var(--pad); }
           .fpx-arrow { display: none; }
           .fpx-title { font-size: 18px; }
-          .fpx-tag { font-size: 9.5px; padding: 5px 10px; margin-bottom: 8px; }
+          .fpx-tag { font-size: 11px; padding: 5px 10px; margin-bottom: 8px; }
           .fpx-cta .btn { width: 100%; justify-content: center; }
         }
         @media (prefers-reduced-motion: reduce) {
