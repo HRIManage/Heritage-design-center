@@ -27,7 +27,7 @@ export default function NotFound() {
         <Link
           href="/"
           style={{
-            fontSize: "12px", letterSpacing: "0.18em", textTransform: "uppercase",
+            fontSize: "13px", letterSpacing: "0.18em", textTransform: "uppercase",
             color: "var(--gold)", fontWeight: 300, textDecoration: "none",
           }}
         >
@@ -71,7 +71,7 @@ export default function NotFound() {
         <div style={{ position: "relative", zIndex: 1, maxWidth: "520px" }}>
           <span style={{
             fontFamily: "var(--font-body)",
-            fontSize: "11px",
+            fontSize: "12.5px",
             letterSpacing: "0.26em",
             textTransform: "uppercase",
             color: "var(--gold)",

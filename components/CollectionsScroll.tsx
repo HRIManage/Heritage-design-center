@@ -268,7 +268,7 @@ export default function CollectionsScroll() {
 
             {/* Category label */}
             <div className="relative z-10 p-5 pt-0">
-              <span className="cscroll-glass cscroll-label inline-flex items-center gap-2 font-body text-[12px] md:text-[12px] tracking-[0.16em] uppercase font-bold px-[14px] py-[10px] max-w-full">
+              <span className="cscroll-glass cscroll-label inline-flex items-center gap-2 font-body text-[13px] md:text-[13px] tracking-[0.16em] uppercase font-bold px-[14px] py-[10px] max-w-full">
                 <span className="cscroll-dot" aria-hidden="true" />
                 {card.category}
               </span>

@@ -130,7 +130,7 @@ export default function FeaturedProjects() {
           border-radius: 999px;
           background: rgba(15, 14, 13, 0.85);
           border: 1px solid rgba(201, 168, 76, 0.6);
-          font-size: 10.5px;
+          font-size: 12px;
           letter-spacing: 0.16em;
           text-transform: uppercase;
           font-weight: 500;
@@ -183,7 +183,7 @@ export default function FeaturedProjects() {
           .fpx { padding: 56px var(--pad); }
           .fpx-arrow { display: none; }
           .fpx-title { font-size: 18px; }
-          .fpx-tag { font-size: 9.5px; padding: 5px 10px; margin-bottom: 8px; }
+          .fpx-tag { font-size: 11px; padding: 5px 10px; margin-bottom: 8px; }
           .fpx-cta .btn { width: 100%; justify-content: center; }
         }
         @media (prefers-reduced-motion: reduce) {

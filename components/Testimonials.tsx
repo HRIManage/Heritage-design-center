@@ -138,9 +138,9 @@ export default function Testimonials() {
           border-top: 1px solid rgba(250, 250, 248, 0.14);
         }
         .tx-author { margin: 0 0 4px; font-size: 15px; font-weight: 500; letter-spacing: 0.04em; color: var(--white); }
-        .tx-project { margin: 0; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+        .tx-project { margin: 0; font-size: 12.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
         .tx-nav { display: flex; align-items: center; gap: 14px; }
-        .tx-count { font-size: 12px; letter-spacing: 0.2em; color: var(--white-dim); min-width: 64px; text-align: center; }
+        .tx-count { font-size: 13px; letter-spacing: 0.2em; color: var(--white-dim); min-width: 64px; text-align: center; }
         .tx-count b { color: var(--white); font-weight: 500; }
         .tx-btn {
           width: 48px;

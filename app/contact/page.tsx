@@ -14,10 +14,9 @@ export default function ContactPage() {
       <main id="main-content">
 
         {/* Hero */}
-        <section className="page-hero">
-          <div className="page-hero-bg" style={{ backgroundImage: "url('/showroom-reception.jpg')" }} />
-          <div className="page-hero-overlay" aria-hidden="true" />
-          <div className="page-hero-inner">
+        <section className="ph2">
+          <div className="ph2-inner">
+          <div className="ph2-text">
             <span className="eyebrow">Contact &amp; FAQ</span>
             <h1>
               Let&apos;s Talk About<br />
@@ -32,6 +31,17 @@ export default function ContactPage() {
               </a>
               <a className="btn btn-ghost" href="#faq">Read the FAQ</a>
             </div>
+          </div>
+          <figure className="ph2-media">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/showroom-reception.jpg" alt="Reception and lounge at the Heritage Design Center showroom" fetchPriority="high" style={{ objectPosition: "35% center" }} />
+            <figcaption className="ph2-card">
+              <span className="ph2-card-kicker">Visit the showroom</span>
+              <p>8695 Martin Way E #101<br />Lacey, WA 98516</p>
+              <p className="ph2-card-dim">Mon–Fri 9am–5:30pm · Sat by appointment</p>
+              <a href="tel:+13605573441">(360) 557-3441</a>
+            </figcaption>
+          </figure>
           </div>
         </section>
 
@@ -51,22 +61,38 @@ export default function ContactPage() {
 
             <div className="ct-ways">
               <a className="ct-way" href="tel:+13605573441">
-                <span className="ct-way-label">Call</span>
+                <span className="ct-way-top">
+                  <span className="ct-way-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg></span>
+                  <span className="ct-way-label">Call</span>
+                  <span className="ct-way-arrow" aria-hidden="true">→</span>
+                </span>
                 <span className="ct-way-val">(360) 557-3441</span>
                 <span className="ct-way-note">Mon – Fri, 9:00am – 5:30pm</span>
               </a>
               <a className="ct-way" href="mailto:showroom@heritagedesignctr.com">
-                <span className="ct-way-label">Email</span>
+                <span className="ct-way-top">
+                  <span className="ct-way-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg></span>
+                  <span className="ct-way-label">Email</span>
+                  <span className="ct-way-arrow" aria-hidden="true">→</span>
+                </span>
                 <span className="ct-way-val">showroom@<wbr />heritagedesignctr.com</span>
                 <span className="ct-way-note">Send photos, plans, or project specs</span>
               </a>
               <a className="ct-way" href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">
-                <span className="ct-way-label">Visit</span>
+                <span className="ct-way-top">
+                  <span className="ct-way-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg></span>
+                  <span className="ct-way-label">Visit</span>
+                  <span className="ct-way-arrow" aria-hidden="true">→</span>
+                </span>
                 <span className="ct-way-val">8695 Martin Way E #101<br />Lacey, WA 98516</span>
                 <span className="ct-way-note">Get directions ↗</span>
               </a>
               <a className="ct-way is-gold" href={SCHEDULE_URL} target="_blank" rel="noopener noreferrer">
-                <span className="ct-way-label">Book</span>
+                <span className="ct-way-top">
+                  <span className="ct-way-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg></span>
+                  <span className="ct-way-label">Book</span>
+                  <span className="ct-way-arrow" aria-hidden="true">→</span>
+                </span>
                 <span className="ct-way-val">Free Consultation</span>
                 <span className="ct-way-note">Pick a time online →</span>
               </a>
