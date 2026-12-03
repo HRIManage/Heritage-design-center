@@ -17,20 +17,49 @@ const STOPS = [
   { src: "/showroom-flooring.jpg", name: "Flooring Samples", note: "Wayne Parc Reserve and Everlife flooring on display.", pos: "center" },
 ];
 
+// How much page scroll each stop gets, as a share of the screen height.
+const STEP_VH = 0.6;
+
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function ShowroomWalkthrough() {
   const [current, setCurrent] = useState(0);
   const [loaded, setLoaded] = useState<Set<number>>(() => new Set([0, 1]));
+  const scrollRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLOListElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const touchX = useRef(0);
 
-  const go = useCallback((n: number) => {
-    const next = (n + STOPS.length) % STOPS.length;
-    setCurrent(next);
-    // Preload the photo after the one being shown.
-    setLoaded((prev) => new Set(prev).add(next).add((next + 1) % STOPS.length));
+  // The photo changes as the page scrolls through the pinned section.
+  useEffect(() => {
+    const wrap = scrollRef.current;
+    if (!wrap) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = wrap.getBoundingClientRect();
+      const range = wrap.offsetHeight - window.innerHeight;
+      const progress = range > 0 ? Math.min(1, Math.max(0, -rect.top / range)) : 0;
+      const next = Math.min(STOPS.length - 1, Math.floor(progress * STOPS.length));
+      setCurrent((prev) => (prev === next ? prev : next));
+      // Start loading photos once the section is close.
+      if (rect.top < window.innerHeight * 2) {
+        setLoaded((prev) => {
+          const want = [next - 1, next, next + 1, next + 2].filter((i) => i >= 0 && i < STOPS.length);
+          if (want.every((i) => prev.has(i))) return prev;
+          const out = new Set(prev);
+          want.forEach((i) => out.add(i));
+          return out;
+        });
+      }
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   // Keep the active stop visible in the rail.
@@ -45,73 +74,71 @@ export default function ShowroomWalkthrough() {
     }
   }, [current]);
 
-  const onKey = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); }
-  };
+  // Picking a stop scrolls the page to that stop.
+  const goTo = useCallback((i: number) => {
+    const wrap = scrollRef.current;
+    if (!wrap) return;
+    const n = Math.min(STOPS.length - 1, Math.max(0, i));
+    const range = wrap.offsetHeight - window.innerHeight;
+    const top = wrap.getBoundingClientRect().top + window.scrollY + ((n + 0.5) / STOPS.length) * range;
+    setLoaded((prev) => new Set(prev).add(n));
+    window.scrollTo({ top: Math.round(top) });
+  }, []);
 
-  const toggleFullscreen = () => {
-    const el = stageRef.current;
-    if (!el) return;
-    if (document.fullscreenElement) document.exitFullscreen();
-    else el.requestFullscreen?.();
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); goTo(current + 1); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); goTo(current - 1); }
   };
 
   const stop = STOPS[current];
 
   return (
-    <div className="wt" role="region" aria-roledescription="carousel" aria-label="Showroom walkthrough" onKeyDown={onKey}>
-      <div
-        className="wt-stage"
-        ref={stageRef}
-        onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
-        onTouchEnd={(e) => {
-          const d = touchX.current - e.changedTouches[0].clientX;
-          if (Math.abs(d) > 40) go(current + (d > 0 ? 1 : -1));
-        }}
-      >
-        {STOPS.map((s, i) => (
-          <div key={s.src} className={`wt-slide${i === current ? " is-active" : ""}`} aria-hidden={i !== current}>
-            {loaded.has(i) && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={s.src} alt={`${s.name} in the Heritage Design Center showroom`} decoding="async" style={{ objectPosition: s.pos }} />
-            )}
+    <div
+      className="wt-scroll"
+      ref={scrollRef}
+      style={{ height: `calc(100svh + ${Math.round((STOPS.length - 1) * STEP_VH * 100)}svh)` }}
+    >
+      <div className="wt-pin">
+        <div className="wt" role="region" aria-roledescription="carousel" aria-label="Showroom walkthrough" onKeyDown={onKey}>
+          <div className="wt-stage">
+            {STOPS.map((s, i) => (
+              <div key={s.src} className={`wt-slide${i === current ? " is-active" : ""}`} aria-hidden={i !== current}>
+                {loaded.has(i) && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={s.src} alt={`${s.name} in the Heritage Design Center showroom`} decoding="async" style={{ objectPosition: s.pos }} />
+                )}
+              </div>
+            ))}
+
+            <div className="wt-caption" aria-live="polite">
+              <span className="wt-count">Stop {pad(current + 1)} <span>/ {pad(STOPS.length)}</span></span>
+              <span className="wt-name">{stop.name}</span>
+              <span className="wt-note">{stop.note}</span>
+            </div>
+
+            <span className={`wt-hint${current === STOPS.length - 1 ? " is-hidden" : ""}`} aria-hidden="true">Scroll</span>
+
+            <div className="wt-progress" aria-hidden="true">
+              <span style={{ transform: `scaleX(${(current + 1) / STOPS.length})` }} />
+            </div>
           </div>
-        ))}
 
-        <div className="wt-caption" aria-live="polite">
-          <span className="wt-count">Stop {pad(current + 1)} <span>/ {pad(STOPS.length)}</span></span>
-          <span className="wt-name">{stop.name}</span>
-          <span className="wt-note">{stop.note}</span>
-        </div>
-
-        <div className="wt-controls">
-          <button className="wt-btn" onClick={() => go(current - 1)} aria-label="Previous stop">&#8592;</button>
-          <button className="wt-btn wt-next" onClick={() => go(current + 1)} aria-label="Next stop">
-            <span className="wt-next-label">{current === STOPS.length - 1 ? "Start over" : "Next stop"}</span> &#8594;
-          </button>
-          <button className="wt-btn wt-fs" onClick={toggleFullscreen} aria-label="View full screen">&#x26F6;</button>
-        </div>
-
-        <div className="wt-progress" aria-hidden="true">
-          <span style={{ transform: `scaleX(${(current + 1) / STOPS.length})` }} />
+          <ol className="wt-rail" ref={railRef}>
+            {STOPS.map((s, i) => (
+              <li key={s.src}>
+                <button
+                  className={`wt-stop${i === current ? " is-active" : ""}${i < current ? " is-done" : ""}`}
+                  onClick={() => goTo(i)}
+                  aria-current={i === current ? "step" : undefined}
+                >
+                  <span className="wt-stop-num">{pad(i + 1)}</span>
+                  <span className="wt-stop-name">{s.name}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
-
-      <ol className="wt-rail" ref={railRef}>
-        {STOPS.map((s, i) => (
-          <li key={s.src}>
-            <button
-              className={`wt-stop${i === current ? " is-active" : ""}${i < current ? " is-done" : ""}`}
-              onClick={() => go(i)}
-              aria-current={i === current ? "step" : undefined}
-            >
-              <span className="wt-stop-num">{pad(i + 1)}</span>
-              <span className="wt-stop-name">{s.name}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
     </div>
   );
 }

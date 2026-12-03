@@ -209,7 +209,7 @@ export default function ShowroomPage() {
               </div>
               <h2>Walk the <em>Showroom.</em></h2>
             </div>
-            <p>Step through the space stop by stop, the way you would on a visit. Use the arrows, swipe, or pick a stop.</p>
+            <p>Scroll to walk through the space stop by stop, the way you would on a visit, or pick a stop to jump straight to it.</p>
           </div>
           <ShowroomWalkthrough />
         </div>
