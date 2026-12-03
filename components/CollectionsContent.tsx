@@ -1,15 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import NavBar from "@/components/NavBar";
-import SiteFooter from "@/components/SiteFooter";
-import SanityLandingContent from "@/components/SanityLandingContent";
-import { fetchSanity } from "@/src/sanity/client";
-import { getLandingPageParams, landingPageBySlugQuery } from "@/src/sanity/queries";
-import { mapLandingPageToComponentProps } from "@/src/sanity/contentMapper";
-import { portableTextToPlainText } from "@/src/sanity/plainText";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -142,107 +135,58 @@ const navLinks = [
   { href: "#bath", label: "Shower & Bath" },
 ];
 
-export default function CollectionsPage() {
-  const heroRef = useRef<HTMLDivElement>(null);
+// The material collections, shown on the Showroom page (formerly the Collections page).
+export default function CollectionsContent() {
   const sectionsRef = useRef<HTMLDivElement>(null);
-  const [cmsLanding, setCmsLanding] = useState<ReturnType<typeof mapLandingPageToComponentProps> | null>(null);
 
   useEffect(() => {
-    if (ScrollTrigger.isTouch === 1) {
-      gsap.set(".h-item, .coll-item, .coll-img", { opacity: 1, y: 0, clipPath: "none", scale: 1 });
+    const root = sectionsRef.current;
+    if (!root) return;
+    if (ScrollTrigger.isTouch === 1 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set(root.querySelectorAll(".coll-item, .coll-img"), { opacity: 1, y: 0, clipPath: "none", scale: 1 });
       return;
     }
     const ctx = gsap.context(() => {
-      if (heroRef.current) {
-        gsap.fromTo(
-          heroRef.current.querySelectorAll(".h-item"),
-          { y: 36, opacity: 0 },
-          { y: 0, opacity: 1, stagger: 0.13, duration: 1, ease: "power3.out", delay: 0.3 }
-        );
-      }
-      if (sectionsRef.current) {
-        sectionsRef.current.querySelectorAll(".collection-block").forEach((block) => {
-          const img = block.querySelector(".coll-img");
-          const items = block.querySelectorAll(".coll-item");
-          if (img) {
-            gsap.fromTo(img,
-              { clipPath: "inset(100% 0 0 0)", scale: 1.08 },
-              { clipPath: "inset(0% 0 0 0)", scale: 1, duration: 1.3, ease: "power4.inOut",
-                scrollTrigger: { trigger: block, start: "top 78%" } }
-            );
-          }
-          if (items.length) {
-            gsap.fromTo(items,
-              { y: 28, opacity: 0 },
-              { y: 0, opacity: 1, stagger: 0.09, duration: 0.8, ease: "power3.out",
-                scrollTrigger: { trigger: block, start: "top 78%" }, delay: 0.2 }
-            );
-          }
-        });
-      }
-    });
+      root.querySelectorAll(".collection-block").forEach((block) => {
+        const img = block.querySelector(".coll-img");
+        const items = block.querySelectorAll(".coll-item");
+        if (img) {
+          gsap.fromTo(img,
+            { clipPath: "inset(100% 0 0 0)", scale: 1.08 },
+            { clipPath: "inset(0% 0 0 0)", scale: 1, duration: 1.3, ease: "power4.inOut",
+              scrollTrigger: { trigger: block, start: "top 78%" } }
+          );
+        }
+        if (items.length) {
+          gsap.fromTo(items,
+            { y: 28, opacity: 0 },
+            { y: 0, opacity: 1, stagger: 0.09, duration: 0.8, ease: "power3.out",
+              scrollTrigger: { trigger: block, start: "top 78%" }, delay: 0.2 }
+          );
+        }
+      });
+    }, root);
     return () => ctx.revert();
   }, []);
 
-  useEffect(() => {
-    let isMounted = true;
-
-    const loadCms = async () => {
-      try {
-        const landingData = await fetchSanity(landingPageBySlugQuery, getLandingPageParams("collections"));
-        if (!isMounted) return;
-        setCmsLanding(landingData ? mapLandingPageToComponentProps(landingData) : null);
-      } catch {
-        if (isMounted) {
-          setCmsLanding(null);
-        }
-      }
-    };
-
-    loadCms();
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  const heroTitle = cmsLanding?.hero?.title || "";
-  const heroSubtitle = cmsLanding?.bodyText
-    ? portableTextToPlainText(cmsLanding.bodyText).slice(0, 240)
-    : "";
-  const heroBackground = cmsLanding?.hero?.image?.src || "/showroom-lectus-kitchen.jpg";
-
   return (
-    <>
-      <NavBar />
-      <main id="main-content">
-
-      {/* ── Hero ── */}
-      <section className="page-hero">
-        <div
-          className="page-hero-bg"
-          style={{ backgroundImage: `url('${heroBackground}')` }}
-        />
-        <div className="page-hero-overlay" aria-hidden="true" />
-        <div className="page-hero-inner" ref={heroRef}>
-          <span className="eyebrow h-item" style={{ opacity: 0 }}>Materials &amp; Brands</span>
-          <h1 className="h-item" style={{ opacity: 0 }}>
-            {heroTitle || (
-              <>
-                Our<br />
-                <em>Collections</em>
-              </>
-            )}
-          </h1>
-          <p className="page-hero-sub h-item" style={{ opacity: 0 }}>
-            {heroSubtitle || "Five material categories. Brands we believe in. Every sample available to touch in the showroom before you decide. This is what we carry and why we carry it."}
+    <div id="collections" className="coll-wrap" style={{ scrollMarginTop: 80 }}>
+      <section className="pg-sec" style={{ paddingBottom: "clamp(40px, 5vw, 64px)" }}>
+        <div className="pg-inner pg-head" style={{ marginBottom: 0 }}>
+          <div>
+            <div className="section-eyebrow-row">
+              <div className="section-rule" />
+              <span className="eyebrow">Materials &amp; Brands</span>
+            </div>
+            <h2 className="pg-h2">Our <em>Collections.</em></h2>
+          </div>
+          <p className="pg-lead">
+            Five material categories. Brands we believe in. Every sample available to touch in the showroom before you decide. This is what we carry and why we carry it.
           </p>
         </div>
       </section>
 
-      {cmsLanding ? (
-        <SanityLandingContent bodyText={cmsLanding.bodyText} features={cmsLanding.features} />
-      ) : null}
-
+      <div ref={sectionsRef}>
       {/* ── Category nav ── */}
       <nav className="coll-nav-bar" aria-label="Material categories">
         <div className="coll-nav-inner">
@@ -254,7 +198,7 @@ export default function CollectionsPage() {
       </nav>
 
       {/* ── Category blocks ── */}
-      <div ref={sectionsRef}>
+      <div>
         {categories.map(({ id, eyebrow, title, titleItalic, intro, body, image, imageAlt, brands, pills, specs }, index) => (
           <section
             key={id}
@@ -377,30 +321,7 @@ export default function CollectionsPage() {
         </div>
       </section>
 
-      {/* ── CTA ── */}
-      <section className="page-cta-section">
-        <div className="page-cta-watermark" aria-hidden="true">Materials</div>
-        <div className="page-cta-content">
-          <div>
-            <span className="eyebrow" style={{ display: "block", marginBottom: 20 }}>Come See It in Person</span>
-            <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(52px, 7vw, 96px)", fontWeight: 400, lineHeight: 1.02, letterSpacing: "-0.03em", color: "var(--white)", margin: "0 0 28px" }}>
-              Touch the Materials<br />
-              <em style={{ fontStyle: "italic", color: "var(--gold)" }}>Before You Decide.</em>
-            </h2>
-            <p style={{ color: "var(--white-dim)", fontSize: 18, lineHeight: 1.75, fontWeight: 400, maxWidth: 460, margin: 0 }}>
-              Nothing replaces seeing materials in real light. Visit our showroom and explore every collection with a designer by your side.
-            </p>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 16, minWidth: 220 }}>
-            <a className="btn btn-solid pulse-shimmer-btn" href={SCHEDULE_URL} target="_blank" rel="noopener noreferrer">
-              Book a Showroom Visit
-            </a>
-          </div>
-        </div>
-      </section>
-
-      </main>
-      <SiteFooter />
-    </>
+      </div>
+    </div>
   );
 }

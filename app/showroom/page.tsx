@@ -8,6 +8,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Link from "next/link";
 import ShowroomZoom from "@/components/ShowroomZoom";
 import ShowroomWalkthrough from "@/components/ShowroomWalkthrough";
+import CollectionsContent from "@/components/CollectionsContent";
 import SanityLandingContent from "@/components/SanityLandingContent";
 import { fetchSanity } from "@/src/sanity/client";
 import { getLandingPageParams, landingPageBySlugQuery } from "@/src/sanity/queries";
@@ -166,10 +167,10 @@ export default function ShowroomPage() {
             <div className="a-item" style={{ opacity: 0 }}>
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 0, border: "1px solid var(--gold-border)" }}>
                 {[
-                  { label: "Cabinetry", desc: "Full-size cabinet displays in multiple styles and finishes", href: "/collections#cabinetry" },
-                  { label: "Countertops", desc: "Stone slabs, quartz samples, and butcher block swatches", href: "/collections#countertops" },
-                  { label: "Tile & Stone", desc: "Backsplash, floor, and wall tile across every category", href: "/collections#tile" },
-                  { label: "Fixtures & Hardware", desc: "Faucets, pulls, and knobs in every available finish", href: "/collections#hardware" },
+                  { label: "Cabinetry", desc: "Full-size cabinet displays in multiple styles and finishes", href: "#cabinetry" },
+                  { label: "Countertops", desc: "Stone slabs, quartz samples, and butcher block swatches", href: "#countertops" },
+                  { label: "Tile & Stone", desc: "Backsplash, floor, and wall tile across every category", href: "#tile" },
+                  { label: "Fixtures & Hardware", desc: "Faucets, pulls, and knobs in every available finish", href: "#hardware" },
                   { label: "Design Consultation", desc: "Sit with a designer and map out your entire project", href: "/process" },
                 ].map(({ label, desc, href }, i) => (
                   <li key={label} style={{
@@ -197,6 +198,8 @@ export default function ShowroomPage() {
           </div>
         </div>
       </section>
+
+      <CollectionsContent />
 
       {/* Walkthrough */}
       <section id="walkthrough" className="sr-walk">

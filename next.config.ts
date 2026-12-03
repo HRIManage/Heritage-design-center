@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "showplacecabinetry.com" },
     ],
   },
+  async redirects() {
+    return [
+      // The Collections page now lives on the Showroom page.
+      { source: "/collections", destination: "/showroom#collections", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

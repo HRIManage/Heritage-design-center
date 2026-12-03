@@ -52,6 +52,18 @@ export default function SmoothScroll() {
     } else {
       window.scrollTo(0, 0);
     }
+    // Links like /showroom#collections should open at that section, not the top.
+    const hash = window.location.hash;
+    if (!hash || hash.length < 2) return;
+    const timer = window.setTimeout(() => {
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (!target) return;
+      const top = target.getBoundingClientRect().top + window.scrollY - 80;
+      if (lenisRef.current) lenisRef.current.scrollTo(top, { immediate: true });
+      else window.scrollTo(0, top);
+      ScrollTrigger.refresh();
+    }, 350);
+    return () => window.clearTimeout(timer);
   }, [pathname]);
 
   return null;
