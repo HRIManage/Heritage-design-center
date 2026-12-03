@@ -96,7 +96,7 @@ export default function ShowroomPage() {
   const heroSubtitle = cmsLanding?.bodyText
     ? portableTextToPlainText(cmsLanding.bodyText).slice(0, 240)
     : "";
-  const heroImage = cmsLanding?.hero?.image?.src || "/hero-showroom.jpg";
+  const heroImage = cmsLanding?.hero?.image?.src || "/hero-showroom-floor.jpg";
 
   return (
     <>
