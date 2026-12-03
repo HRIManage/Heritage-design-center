@@ -63,18 +63,11 @@ const projects = [
     title: "Transitional Chef Kitchen",
     src: "/project-coastal-calm.jpg",
   },
-  // Real photos from the Heritage showroom in Lacey
-  { type: "showroom" as const, title: "Showroom Floor", src: "/hero-showroom.jpg" },
-  { type: "showroom" as const, title: "Cabinet Samples", src: "/showroom-cabinet-display.jpg" },
-  { type: "showroom" as const, title: "Walnut Bar", src: "/showroom-walnut-bar.jpg" },
-  { type: "showroom" as const, title: "Quartz Library", src: "/showroom-quartz-samples.jpg" },
-  { type: "showroom" as const, title: "Hardware Wall", src: "/showroom-hardware-wall.jpg" },
+  // Kitchen displays from the Heritage showroom in Lacey
   { type: "showroom" as const, title: "Lectus Kitchen", src: "/showroom-lectus-kitchen.jpg" },
-  { type: "showroom" as const, title: "Bath Vanity", src: "/showroom-vanity.jpg" },
-  { type: "showroom" as const, title: "Showplace Kitchen", src: "/showroom-showplace-kitchen.jpg" },
-  { type: "showroom" as const, title: "Reception & Lounge", src: "/showroom-reception.jpg" },
-  { type: "showroom" as const, title: "Door Styles & Finishes", src: "/showroom-door-samples.jpg" },
   { type: "showroom" as const, title: "Rustic Oak Kitchen", src: "/showroom-rustic-oak-tall.jpg" },
+  { type: "showroom" as const, title: "Showroom Kitchens", src: "/hero-showroom.jpg" },
+  { type: "showroom" as const, title: "Showplace Kitchen", src: "/showroom-showplace-kitchen.jpg" },
 ];
 
 // Repeating tile sizes. Each group of 9 fills complete rows with no gaps.
