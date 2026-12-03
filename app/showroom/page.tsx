@@ -17,12 +17,12 @@ gsap.registerPlugin(ScrollTrigger);
 const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27daf62b7";
 
 const photoSlots = [
-  { id: 1, label: "Showroom Floor", wide: false, src: "/project-heritage-woods.jpg", alt: "Heritage showroom floor display" },
-  { id: 2, label: "Cabinetry Wall", wide: false, src: "/gallery-whistler-frost.jpg", alt: "Cabinetry wall with sample finishes" },
-  { id: 3, label: "Stone Library", wide: false, src: "/gallery-quartz-backsplash.jpg", alt: "Stone and countertop material selections" },
-  { id: 4, label: "Design Studio", wide: true, src: "/project-university-place.jpg", alt: "Design studio consultation area" },
-  { id: 5, label: "Tile Display", wide: false, src: "/gallery-bath-view2.jpg", alt: "Tile and bath display wall" },
-  { id: 6, label: "Hardware Collection", wide: false, src: "/gallery-metropolitan-walnut.jpg", alt: "Cabinet hardware and fixture collection" },
+  { id: 1, label: "Reception & Lounge", src: "/showroom-reception.jpg", alt: "Heritage Design Center reception desk and lounge seating in the Lacey showroom", pos: "center" },
+  { id: 2, label: "Showroom Floor", src: "/hero-showroom.jpg", alt: "Lectus and Showplace cabinetry displays on the Heritage showroom floor", pos: "center" },
+  { id: 3, label: "Showplace Cabinetry", src: "/showroom-showplace-kitchen.jpg", alt: "Showplace Cabinetry kitchen display with waterfall quartz island", pos: "center 62%" },
+  { id: 4, label: "Walnut Bar Display", src: "/showroom-walnut-bar.jpg", alt: "Walnut bar cabinetry with wine storage and brass fixtures", pos: "center" },
+  { id: 5, label: "Rustic Oak Pantry", src: "/showroom-rustic-oak.jpg", alt: "Rustic oak cabinetry with glass-door refrigerator and quartz counters", pos: "center" },
+  { id: 6, label: "Rustic Oak Corner", src: "/showroom-rustic-oak-tall.jpg", alt: "Rustic oak corner cabinetry with under-cabinet and toe-kick lighting", pos: "center 55%" },
 ];
 
 export default function ShowroomPage() {
@@ -102,7 +102,7 @@ export default function ShowroomPage() {
   const heroSubtitle = cmsLanding?.bodyText
     ? portableTextToPlainText(cmsLanding.bodyText).slice(0, 240)
     : "";
-  const heroBackground = cmsLanding?.hero?.image?.src || "/hero-bathroom-custom.jpg";
+  const heroBackground = cmsLanding?.hero?.image?.src || "/showroom-walnut-bar.jpg";
 
   return (
     <>
@@ -214,10 +214,10 @@ export default function ShowroomPage() {
 
           {/* Photo grid */}
           <div className="showroom-photo-grid" ref={photosRef}>
-            {photoSlots.map(({ id, label, wide, src, alt }) => (
-              <div key={id} className={`showroom-photo-slot${wide ? " wide" : ""}`}>
+            {photoSlots.map(({ id, label, src, alt, pos }) => (
+              <div key={id} className="showroom-photo-slot">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={alt} loading="lazy" className="showroom-photo-img" />
+                <img src={src} alt={alt} loading="lazy" decoding="async" className="showroom-photo-img" style={{ objectPosition: pos }} />
                 <span className="slot-label">{label}</span>
               </div>
             ))}

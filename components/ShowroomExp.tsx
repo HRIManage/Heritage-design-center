@@ -10,18 +10,11 @@ const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27
 const PHONE_URL = "tel:+13605573441";
 
 const SLIDER_IMAGES = [
-  "/gallery-whistler-frost.jpg",
-  "/project-forest-kitchen.jpg",
-  "/gallery-metropolitan-walnut.jpg",
-  "/gallery-quartz-backsplash.jpg",
-  "/project-coastal-calm.jpg",
-  "/gallery-butcher-block.jpg",
-  "/gallery-luxury-bath.jpg",
-  "/gallery-essential-white-bath.jpg",
-  "/hero-bathroom-custom.jpg",
-  "/gallery-bath-view2.jpg",
-  "/gallery-oslo-white-bath.jpg",
-  "/project-midnight-blue.jpg",
+  { src: "/showroom-showplace-kitchen.jpg", alt: "Showplace Cabinetry kitchen display in the Heritage Design Center showroom", pos: "center" },
+  { src: "/showroom-reception.jpg", alt: "Heritage Design Center reception and lounge in Lacey, WA", pos: "18% center" },
+  { src: "/showroom-walnut-bar.jpg", alt: "Walnut bar cabinetry display with wine storage", pos: "42% center" },
+  { src: "/showroom-rustic-oak-tall.jpg", alt: "Rustic oak cabinetry display with under-cabinet lighting", pos: "center" },
+  { src: "/hero-showroom.jpg", alt: "Cabinetry displays on the Heritage showroom floor", pos: "62% center" },
 ];
 
 export default function ShowroomExp() {
@@ -127,10 +120,10 @@ export default function ShowroomExp() {
               if (Math.abs(diff) > 40) { diff > 0 ? handleNext() : handlePrev(); }
             }}
           >
-            {SLIDER_IMAGES.map((src, i) => (
+            {SLIDER_IMAGES.map(({ src, alt, pos }, i) => (
               <div key={i} className="showroom-slide">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={`Heritage Design Center project ${i + 1}`} loading={i === 0 ? "eager" : "lazy"} />
+                <img src={src} alt={alt} loading={i === 0 ? "eager" : "lazy"} style={{ objectPosition: pos }} />
               </div>
             ))}
           </div>
