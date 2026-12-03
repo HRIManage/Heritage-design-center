@@ -8,8 +8,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27daf62b7";
-const homeCardStyle = { "--audience-image": "url('/project-university-place.jpg')" } as CSSProperties;
-const tradeCardStyle = { "--audience-image": "url('/gallery-quartz-backsplash.jpg')" } as CSSProperties;
+const homeCardStyle = { "--audience-image": "url('/showroom-lectus-kitchen.jpg')" } as CSSProperties;
+const tradeCardStyle = { "--audience-image": "url('/showroom-cabinet-display.jpg')" } as CSSProperties;
 
 export default function AudienceSplit() {
   const sectionRef = useRef<HTMLElement>(null);

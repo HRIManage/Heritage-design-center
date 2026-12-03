@@ -12,7 +12,7 @@ const cards = [
   {
     category: "Cabinetry",
     description: "From stock to fully custom: plywood construction, soft-close hardware, and hundreds of door styles.",
-    image: "/project-university-place.jpg",
+    image: "/showroom-door-samples.jpg",
     bg: "#1c1812",
     light: true,
     href: "/collections",
@@ -20,7 +20,7 @@ const cards = [
   {
     category: "Countertops",
     description: "Quartz, marble, quartzite, granite, and butcher block from the industry's most trusted names.",
-    image: "/whitendale.webp",
+    image: "/showroom-quartz-samples.jpg",
     bg: "#f0ebe3",
     light: false,
     href: "/collections",
@@ -36,7 +36,7 @@ const cards = [
   {
     category: "Bath Collection",
     description: "Vanities, tubs, showers, and fixtures for a complete bathroom renovation.",
-    image: "/gallery-luxury-bath.jpg",
+    image: "/showroom-vanity.jpg",
     bg: "#2c1f16",
     light: true,
     href: "/collections",
@@ -44,7 +44,7 @@ const cards = [
   {
     category: "Hardware & Fixtures",
     description: "Pulls, knobs, faucets, and lighting. The finishing details that define the design.",
-    image: "/hardware.jpg.jpg",
+    image: "/showroom-hardware-wall.jpg",
     bg: "#2a1f14",
     light: true,
     href: "/collections",

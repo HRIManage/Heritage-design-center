@@ -23,8 +23,8 @@ const categories = [
     titleItalic: "a Lifetime.",
     intro: "The cabinet is the backbone of any kitchen or bath design. We carry four trusted cabinet lines, each at a different price point and lead time, so every project has an option that fits without compromise.",
     body: "All of our cabinet lines ship with plywood box construction, soft-close hinges and slides, and dovetail drawer boxes as standard. Door styles range from classic five-piece shaker to flat-panel slab to raised panel traditional, in hundreds of painted and stained finishes.",
-    image: "/project-university-place.jpg",
-    imageAlt: "Showplace transitional cabinetry",
+    image: "/showroom-door-samples.jpg",
+    imageAlt: "Showplace Cabinetry door style and finish samples in the Heritage showroom",
     brands: [
       { label: "KCD Cabinetry", href: "https://www.kcdus.com/", note: "Stock to semi-custom" },
       { label: "Lectus Cabinetry", href: "https://www.lectuscabinets.com/", note: "Semi-custom, fast lead times" },
@@ -48,8 +48,8 @@ const categories = [
     titleItalic: "Built for Every Day.",
     intro: "The countertop is the surface you touch every day. We carry the full range, from engineered quartz that performs without maintenance to natural stone with a character that only improves with time.",
     body: "We stock samples from five countertop brands in the showroom including quartz, marble, quartzite, granite, and butcher block. Every sample is available in person so you can see how the material looks in real light before committing. We also offer a measure-and-quote service for all slab materials.",
-    image: "/whitendale.webp",
-    imageAlt: "Quartz slab countertop",
+    image: "/showroom-quartz-samples.jpg",
+    imageAlt: "Caesarstone, Daltile ONE Quartz, Infinity StoneWorks and Cambria quartz samples in the Heritage showroom",
     brands: [
       { label: "MSI Surfaces", href: "https://www.msisurfaces.com/", note: "Quartz, marble, quartzite, granite" },
       { label: "Cambria", href: "https://www.cambriausa.com/", note: "American-made quartz, lifetime warranty" },
@@ -96,8 +96,8 @@ const categories = [
     titleItalic: "Define a Space.",
     intro: "Hardware is what the hand touches every time someone uses the space, and the easiest way to shift a design from good to exceptional. We carry the full Top Knobs catalog and Jeffrey Alexander's decorative hardware collection, giving you thousands of options across every finish and style.",
     body: "Our showroom has a dedicated hardware display wall showing pulls, knobs, and faucets across every available finish, side by side, so you can see exactly how each reads against your chosen cabinetry and stone. We do not upsell. We help you find the right piece for the right project.",
-    image: "/43.jpg",
-    imageAlt: "Cabinet hardware and fixtures",
+    image: "/showroom-hardware-wall.jpg",
+    imageAlt: "Jeffrey Alexander cabinet hardware display wall in the Heritage showroom",
     brands: [
       { label: "Top Knobs", href: "https://www.topknobs.com/", note: "3,000+ SKUs, 15+ finishes" },
       { label: "Jeffrey Alexander", href: "https://jeffrey-alexander-hardware.com/", note: "Decorative hardware & bath accessories" },
@@ -119,8 +119,8 @@ const categories = [
     titleItalic: "Designed Right.",
     intro: "A well-designed bathroom functions as both a practical space and a private retreat. We design bath spaces from the ground up: shower layout, tile selection, vanity, plumbing fixtures, and every finish in between.",
     body: "Our bath design process follows the same four-step model as kitchens. We create the layout, specify every material, and supply the full package. Shower systems, soaking tubs, vanities, tile surrounds. All of it coordinated by our team so your contractor receives one complete, ready-to-install spec.",
-    image: "/gallery-luxury-bath.jpg",
-    imageAlt: "Dark marble bath design",
+    image: "/showroom-vanity.jpg",
+    imageAlt: "Double bath vanity with brass fixtures in the Heritage showroom",
     brands: [],
     pills: ["Shower Systems", "Freestanding Tubs", "Vanities", "Surround Tile", "Heated Floors", "Frameless Glass"],
     specs: [
@@ -209,7 +209,7 @@ export default function CollectionsPage() {
   const heroSubtitle = cmsLanding?.bodyText
     ? portableTextToPlainText(cmsLanding.bodyText).slice(0, 240)
     : "";
-  const heroBackground = cmsLanding?.hero?.image?.src || "/whitendale.webp";
+  const heroBackground = cmsLanding?.hero?.image?.src || "/showroom-lectus-kitchen.jpg";
 
   return (
     <>

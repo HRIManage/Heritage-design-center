@@ -865,10 +865,10 @@ a.pill.brand:hover {
 }
 .audience-col:hover::before { opacity: 0.68; transform: scale(1.03); }
 .audience-col.ac-home::before {
-  background-image: url('/project-university-place.jpg');
+  background-image: url('/showroom-lectus-kitchen.jpg');
 }
 .audience-col.ac-trade::before {
-  background-image: url('/gallery-quartz-backsplash.jpg');
+  background-image: url('/showroom-cabinet-display.jpg');
 }
 .audience .divider { background: var(--gold-border); }
 .audience-col {
@@ -3499,6 +3499,16 @@ html { -webkit-overflow-scrolling: touch; }
   .hamburger { display: flex; }
   .nav-logo img { height: 96px !important; }
 }
+/* Trade hero: stronger blur + darker overlay so the headline reads clearly */
+.trade-hero .page-hero-bg {
+  filter: blur(5px);
+  transform: scale(1.08); /* hides the soft edge the blur creates */
+}
+.trade-hero .page-hero-overlay {
+  background:
+    linear-gradient(to right, rgba(10, 9, 8, 0.82) 0%, rgba(10, 9, 8, 0.66) 55%, rgba(10, 9, 8, 0.48) 100%),
+    linear-gradient(to top, rgba(10, 9, 8, 0.35), rgba(10, 9, 8, 0) 60%);
+}
 @media (max-width: 960px) {
-  .trade-hero .page-hero-overlay { background: rgba(10, 9, 8, 0.62); }
+  .trade-hero .page-hero-overlay { background: rgba(10, 9, 8, 0.74); }
 }
