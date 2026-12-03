@@ -34,7 +34,7 @@ This is the **marketing website** for Heritage Design Center, a kitchen & bath s
 ### Routes (`/app`)
 Each route is a folder with a `layout.tsx` (exports `metadata` for per-page SEO) and a `page.tsx` (the actual page, usually a `"use client"` component that composes section components from `/components`):
 - `/` — home (`app/page.tsx`) — the one Server Component that fetches Sanity landing data
-- `/collections`, `/gallery`, `/process`, `/showroom`
+- `/collections`, `/gallery`, `/process`, `/showroom`, `/trade` (Builders & Trade Partners; its Apply buttons go to the HoneyBook trade form), `/privacy`
 - `app/sitemap.ts`, `app/robots.ts`, `app/not-found.tsx`
 
 ### Sanity CMS integration (`/src/sanity`)

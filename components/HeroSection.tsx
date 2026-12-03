@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const GET_STARTED_URL = "https://10daykitchens.hbportal.co/public/69936e5e0e854c002ad50a5f";
-const TRADE_CONTACT_URL = "https://10daykitchens.hbportal.co/public/69f50cd056cf56fd0dd4c172/1-form";
 
 interface HeroSectionProps {
   titleOverride?: string;
@@ -103,10 +103,10 @@ export default function HeroSection({
         <div className="hero-bottom-item hero-card" style={{ opacity: 0 }}>
           <h4>Builders &amp; Contractors</h4>
           <p className="hero-card-sub">Design and supply support for the modern builder.</p>
-          <a className="link-arrow" href={TRADE_CONTACT_URL} target="_blank" rel="noopener noreferrer">
+          <Link className="link-arrow" href="/trade">
             <span>BECOME A PARTNER WITH US</span>
             <span className="arrow">→</span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

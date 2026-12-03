@@ -15,7 +15,6 @@ import { portableTextToPlainText } from "@/src/sanity/plainText";
 gsap.registerPlugin(ScrollTrigger);
 
 const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27daf62b7";
-const TRADE_URL = "https://10daykitchens.hbportal.co/public/69f50cd056cf56fd0dd4c172";
 
 const steps = [
   {
@@ -376,9 +375,9 @@ export default function ProcessPage() {
                   </li>
                 ))}
               </ul>
-              <a className="btn btn-outline-gold" href={TRADE_URL} target="_blank" rel="noopener noreferrer">
+              <Link className="btn btn-outline-gold" href="/trade">
                 Become a Trade Partner
-              </a>
+              </Link>
             </div>
           </div>
         </div>

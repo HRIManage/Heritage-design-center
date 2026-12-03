@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -7,7 +8,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27daf62b7";
-const TRADE_URL = "https://10daykitchens.hbportal.co/public/69f50cd056cf56fd0dd4c172/1-form";
 const homeCardStyle = { "--audience-image": "url('/project-university-place.jpg')" } as CSSProperties;
 const tradeCardStyle = { "--audience-image": "url('/gallery-quartz-backsplash.jpg')" } as CSSProperties;
 
@@ -206,9 +206,9 @@ export default function AudienceSplit() {
             <span key={tag} className="audience-tag">{tag}</span>
           ))}
         </div>
-        <a className="btn btn-outline-gold audience-btn" href={TRADE_URL} target="_blank" rel="noopener noreferrer">
+        <Link className="btn btn-outline-gold audience-btn" href="/trade">
           Partner with Us
-        </a>
+        </Link>
       </div>
 
     </section>
