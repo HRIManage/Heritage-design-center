@@ -11,10 +11,10 @@ gsap.registerPlugin(ScrollTrigger);
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/process", label: "Process" },
-  { href: "/collections", label: "Collections" },
   { href: "/showroom", label: "Showroom" },
   { href: "/gallery", label: "Gallery" },
   { href: "/trade", label: "Trade Partners" },
+  { href: "/contact", label: "Contact & FAQ" },
 ];
 
 export default function SiteFooter() {

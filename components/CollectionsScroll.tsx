@@ -15,7 +15,7 @@ const cards = [
     image: "/showroom-door-samples.jpg",
     bg: "#1c1812",
     light: true,
-    href: "/collections",
+    href: "/showroom#cabinetry",
   },
   {
     category: "Countertops",
@@ -23,7 +23,7 @@ const cards = [
     image: "/showroom-quartz-samples.jpg",
     bg: "#211d19",
     light: true,
-    href: "/collections",
+    href: "/showroom#countertops",
   },
   {
     category: "Tile & Stone",
@@ -31,15 +31,15 @@ const cards = [
     image: "/tile-blue.jpg",
     bg: "#0d1a2e",
     light: true,
-    href: "/collections",
+    href: "/showroom#tile",
   },
   {
     category: "Bath Collection",
     description: "Vanities, tubs, showers, and fixtures for a complete bathroom renovation.",
-    image: "/showroom-vanity.jpg",
+    image: "/showroom-showers.jpg",
     bg: "#2c1f16",
     light: true,
-    href: "/collections",
+    href: "/showroom#bath",
   },
   {
     category: "Hardware & Fixtures",
@@ -47,7 +47,7 @@ const cards = [
     image: "/showroom-hardware-wall.jpg",
     bg: "#2a1f14",
     light: true,
-    href: "/collections",
+    href: "/showroom#hardware",
   },
   {
     category: "Design Services",
@@ -169,7 +169,7 @@ export default function CollectionsScroll() {
             </em>
           </h2>
         </div>
-        <a href="/collections" className="link-arrow shrink-0 hidden md:flex items-center gap-3">
+        <a href="/showroom#collections" className="link-arrow shrink-0 hidden md:flex items-center gap-3">
           Explore All Collections <span className="arrow">→</span>
         </a>
       </div>

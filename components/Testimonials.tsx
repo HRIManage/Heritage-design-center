@@ -24,186 +24,203 @@ const testimonials = [
   },
 ];
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
 export default function Testimonials() {
   const sectionRef = useRef<HTMLElement>(null);
-  const quoteRef = useRef<HTMLQuoteElement>(null);
-  const authorRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    if (ScrollTrigger.isTouch === 1) {
-      gsap.set(section.querySelectorAll(".testi-reveal"), { opacity: 1, y: 0 });
+    const items = section.querySelectorAll(".tx-reveal");
+    if (ScrollTrigger.isTouch === 1 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set(items, { opacity: 1, y: 0 });
       return;
     }
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        section.querySelectorAll(".testi-reveal"),
-        { y: 30, opacity: 0 },
-        {
-          y: 0, opacity: 1, stagger: 0.12, duration: 0.9, ease: "power3.out",
-          scrollTrigger: { trigger: section, start: "top 75%", once: true },
-        }
-      );
+      gsap.fromTo(items, { y: 28, opacity: 0 }, {
+        y: 0, opacity: 1, stagger: 0.12, duration: 0.9, ease: "power3.out",
+        scrollTrigger: { trigger: section, start: "top 75%", once: true },
+      });
     }, section);
     return () => ctx.revert();
   }, []);
 
   const switchTo = (index: number) => {
-    if (index === active) return;
-    const q = quoteRef.current;
-    const a = authorRef.current;
-    if (!q || !a) return;
-    gsap.to([q, a], {
-      y: -14, opacity: 0, duration: 0.28, ease: "power2.in",
+    const next = (index + testimonials.length) % testimonials.length;
+    if (next === active) return;
+    const body = bodyRef.current;
+    if (!body || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setActive(next);
+      return;
+    }
+    const parts = body.querySelectorAll(".tx-quote, .tx-who");
+    gsap.to(parts, {
+      y: -12, opacity: 0, duration: 0.26, ease: "power2.in",
       onComplete: () => {
-        setActive(index);
-        gsap.fromTo(
-          [q, a],
-          { y: 18, opacity: 0 },
-          { y: 0, opacity: 1, stagger: 0.1, duration: 0.48, ease: "power3.out" }
-        );
+        setActive(next);
+        gsap.fromTo(parts, { y: 16, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.5, ease: "power3.out" });
       },
     });
-  };
-
-  const goNext = () => {
-    switchTo((active + 1) % testimonials.length);
   };
 
   const t = testimonials[active];
 
   return (
-    <section ref={sectionRef} className="testi-section">
+    <section ref={sectionRef} className="tx" aria-labelledby="tx-heading">
       <style>{`
-        .testi-section {
-          padding: clamp(64px, 8vw, 96px) var(--pad) !important;
-        }
-        .testi-quote {
-          font-size: clamp(18px, 2.2vw, 24px) !important;
-          margin-bottom: 24px !important;
-        }
-        .testi-mark {
-          font-size: clamp(48px, 6vw, 72px) !important;
-          margin-bottom: 4px !important;
-        }
-        .testi-grid {
-          gap: clamp(32px, 5vw, 64px) !important;
-        }
-        .testi-stage {
+        .tx {
           position: relative;
-          border: 1px solid var(--gold-border);
-          background: linear-gradient(180deg, rgba(250,250,248,0.8), rgba(245,240,232,0.96));
-          padding: clamp(26px, 3.4vw, 40px);
-          box-shadow: 0 20px 50px rgba(10, 9, 8, 0.08);
+          overflow: hidden;
+          background:
+            radial-gradient(ellipse 55% 60% at 85% 10%, rgba(201, 168, 76, 0.12), rgba(201, 168, 76, 0) 70%),
+            linear-gradient(180deg, #14110e 0%, #0f0d0b 100%);
+          color: var(--white);
+          padding: clamp(72px, 8vw, 112px) var(--pad);
         }
-        .testi-next {
+        .tx-inner {
+          position: relative;
+          max-width: var(--max);
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+          gap: clamp(32px, 6vw, 96px);
+          align-items: start;
+        }
+        .tx-head h2 {
+          font-family: var(--font-display);
+          font-size: clamp(34px, 4vw, 52px);
+          font-weight: 400;
+          line-height: 1.05;
+          margin: 0 0 18px;
+          color: var(--white);
+        }
+        .tx-head h2 em { font-style: italic; color: var(--gold); }
+        .tx-head p {
+          margin: 0;
+          max-width: 32ch;
+          color: var(--white-dim);
+          font-size: 16px;
+          line-height: 1.65;
+          font-weight: 300;
+        }
+        .tx-quote-wrap { position: relative; }
+        .tx-mark {
           position: absolute;
-          right: clamp(12px, 1.8vw, 16px);
-          top: 50%;
-          transform: translateY(-50%);
-          width: 46px;
-          height: 46px;
+          top: -0.32em;
+          left: -0.08em;
+          font-family: var(--font-display);
+          font-size: clamp(120px, 14vw, 200px);
+          line-height: 1;
+          color: var(--gold);
+          opacity: 0.22;
+          pointer-events: none;
+        }
+        .tx-quote {
+          position: relative;
+          margin: 0 0 32px;
+          font-family: var(--font-display);
+          font-size: clamp(24px, 2.5vw, 36px);
+          line-height: 1.35;
+          font-weight: 400;
+          color: var(--white);
+          min-height: 5.4em;
+        }
+        .tx-foot {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 20px 32px;
+          padding-top: 24px;
+          border-top: 1px solid rgba(250, 250, 248, 0.14);
+        }
+        .tx-author { margin: 0 0 4px; font-size: 15px; font-weight: 500; letter-spacing: 0.04em; color: var(--white); }
+        .tx-project { margin: 0; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+        .tx-nav { display: flex; align-items: center; gap: 14px; }
+        .tx-count { font-size: 12px; letter-spacing: 0.2em; color: var(--white-dim); min-width: 64px; text-align: center; }
+        .tx-count b { color: var(--white); font-weight: 500; }
+        .tx-btn {
+          width: 48px;
+          height: 48px;
           border-radius: 999px;
-          border: 1px solid var(--gold-border-strong);
-          background: rgba(255,255,255,0.92);
-          color: var(--text);
+          border: 1px solid rgba(201, 168, 76, 0.55);
+          background: transparent;
+          color: var(--white);
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          transition: transform 260ms var(--ease), background 260ms var(--ease), border-color 260ms var(--ease);
+          cursor: pointer;
+          transition: background 260ms var(--ease), border-color 260ms var(--ease), color 260ms var(--ease);
         }
-        .testi-next:hover {
-          transform: translateY(-50%) translateX(2px);
-          background: var(--gold);
-          border-color: var(--gold);
+        .tx-btn:hover, .tx-btn:focus-visible { background: var(--gold); border-color: var(--gold); color: #0f0e0d; }
+        .tx-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+        .tx-bars { display: flex; gap: 6px; margin-top: 28px; }
+        .tx-bar {
+          width: 36px;
+          height: 3px;
+          border: 0;
+          padding: 0;
+          border-radius: 2px;
+          background: rgba(250, 250, 248, 0.2);
+          cursor: pointer;
+          transition: background 300ms var(--ease), width 300ms var(--ease);
         }
-        .testi-next:focus-visible {
-          outline: 2px solid var(--gold);
-          outline-offset: 2px;
+        .tx-bar.is-active { background: var(--gold); width: 56px; }
+        @media (max-width: 860px) {
+          .tx-inner { grid-template-columns: 1fr; }
+          .tx-quote { min-height: 0; }
         }
-        @media (max-width: 960px) {
-          .testi-next {
-            position: static;
-            transform: none;
-            margin-top: 12px;
-          }
-          .testi-next:hover {
-            transform: translateX(2px);
-          }
+        @media (max-width: 600px) {
+          .tx { padding: 56px var(--pad); }
+          .tx-quote { font-size: 22px; }
+          .tx-foot { flex-direction: column; align-items: flex-start; }
         }
       `}</style>
 
-      <div className="testi-inner">
-        <div className="testi-grid">
-
-          {/* Left: header + navigation */}
-          <div>
-            <div className="section-eyebrow-row testi-reveal" style={{ opacity: 0 }}>
-              <div className="section-rule" />
-              <span className="eyebrow">Client Stories</span>
-            </div>
-            <h2
-              className="testi-reveal"
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "clamp(30px, 3.5vw, 40px)",
-                fontWeight: 500,
-                lineHeight: 1.08,
-                marginBottom: "30px",
-                opacity: 0,
-              }}
-            >
-              Trusted by<br />
-              <em style={{ fontStyle: "italic", color: "var(--gold)", fontWeight: 400 }}>Our Clients.</em>
-            </h2>
-            <div className="testi-dots testi-reveal" style={{ opacity: 0 }}>
-              {testimonials.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => switchTo(i)}
-                  className={`testi-dot${i === active ? " active" : ""}`}
-                  aria-label={`View testimonial ${i + 1}`}
-                />
-              ))}
-            </div>
-            <p
-              className="testi-reveal"
-              style={{
-                marginTop: "28px",
-                fontSize: "12px",
-                letterSpacing: "0.2em",
-                textTransform: "uppercase",
-                color: "var(--text-faint)",
-                fontWeight: 300,
-                opacity: 0,
-              }}
-            >
-              {active + 1} &nbsp;/&nbsp; {testimonials.length}
-            </p>
+      <div className="tx-inner">
+        <div className="tx-head">
+          <div className="section-eyebrow-row tx-reveal">
+            <div className="section-rule" />
+            <span className="eyebrow">Client Stories</span>
           </div>
+          <h2 id="tx-heading" className="tx-reveal">Trusted by <em>Our Clients.</em></h2>
+          <p className="tx-reveal">Homeowners and builders across Western Washington on working with our team.</p>
+          <div className="tx-bars tx-reveal" role="group" aria-label="Choose a review">
+            {testimonials.map((_, i) => (
+              <button
+                key={i}
+                className={`tx-bar${i === active ? " is-active" : ""}`}
+                onClick={() => switchTo(i)}
+                aria-label={`Review ${i + 1}`}
+                aria-current={i === active ? "true" : undefined}
+              />
+            ))}
+          </div>
+        </div>
 
-          {/* Right: quote */}
-          <div className="testi-right">
-            <div className="testi-stage testi-reveal" style={{ opacity: 0 }}>
-              <div className="testi-mark">&ldquo;</div>
-              <blockquote ref={quoteRef} className="testi-quote">
-                {t.quote}
-              </blockquote>
-              <div ref={authorRef} className="testi-author-wrap">
-                <p className="testi-author">{t.author}</p>
-                <p className="testi-project">{t.project}</p>
+        <div className="tx-quote-wrap tx-reveal">
+          <span className="tx-mark" aria-hidden="true">&ldquo;</span>
+          <div ref={bodyRef} aria-live="polite">
+            <blockquote className="tx-quote">{t.quote}</blockquote>
+            <div className="tx-foot">
+              <div className="tx-who">
+                <p className="tx-author">{t.author}</p>
+                <p className="tx-project">{t.project}</p>
               </div>
-              <button className="testi-next" onClick={goNext} aria-label="Next review">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M5 12h14" />
-                  <path d="m13 6 6 6-6 6" />
-                </svg>
-              </button>
+              <div className="tx-nav">
+                <button className="tx-btn" onClick={() => switchTo(active - 1)} aria-label="Previous review">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m11 6-6 6 6 6" /></svg>
+                </button>
+                <span className="tx-count"><b>{pad(active + 1)}</b> / {pad(testimonials.length)}</span>
+                <button className="tx-btn" onClick={() => switchTo(active + 1)} aria-label="Next review">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+                </button>
+              </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>

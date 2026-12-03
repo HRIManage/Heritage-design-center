@@ -10,36 +10,11 @@ gsap.registerPlugin(ScrollTrigger);
 const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27daf62b7";
 
 const projects = [
-  {
-    src: "/project-university-place.jpg",
-    title: "Transitional Kitchen",
-    cat: "Kitchen",
-  },
-  {
-    src: "/gallery-quartz-backsplash.jpg",
-    title: "Slab Backsplash Kitchen",
-    cat: "Kitchen",
-  },
-  {
-    src: "/gallery-luxury-bath.jpg",
-    title: "Dark Marble Bath",
-    cat: "Bath",
-  },
-  {
-    src: "/project-forest-kitchen.jpg",
-    title: "Contemporary Island",
-    cat: "Kitchen",
-  },
-  {
-    src: "/gallery-whistler-frost.jpg",
-    title: "Modern Open Kitchen",
-    cat: "Kitchen",
-  },
-  {
-    src: "/gallery-essential-white-bath.jpg",
-    title: "Spa Master Bath",
-    cat: "Bath",
-  },
+  { src: "/project-university-place.jpg", title: "Transitional Kitchen", cat: "Kitchen", area: "p-a" },
+  { src: "/gallery-luxury-bath.jpg", title: "Dark Marble Bath", cat: "Bath", area: "p-b" },
+  { src: "/project-forest-kitchen.jpg", title: "Contemporary Island", cat: "Kitchen", area: "p-c" },
+  { src: "/gallery-quartz-backsplash.jpg", title: "Slab Backsplash Kitchen", cat: "Kitchen", area: "p-d" },
+  { src: "/gallery-essential-white-bath.jpg", title: "Spa Master Bath", cat: "Bath", area: "p-e" },
 ];
 
 export default function FeaturedProjects() {
@@ -48,171 +23,211 @@ export default function FeaturedProjects() {
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
-    if (ScrollTrigger.isTouch === 1) {
-      gsap.set(el.querySelectorAll(".fp-head > *, .fp-card, .fp-cta > *"), { opacity: 1, y: 0, clipPath: "none", scale: 1 });
+    const reveals = el.querySelectorAll(".fpx-reveal");
+    const cards = el.querySelectorAll<HTMLElement>(".fpx-card");
+    if (ScrollTrigger.isTouch === 1 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set(reveals, { opacity: 1, y: 0 });
+      gsap.set(cards, { clipPath: "none" });
       return;
     }
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el.querySelectorAll(".fp-head > *"),
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.12, duration: 0.9, ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 80%" } }
-      );
-      el.querySelectorAll<HTMLElement>(".fp-card").forEach((card, i) => {
-        gsap.fromTo(
-          card,
-          { clipPath: "inset(100% 0 0 0)", scale: 1.06 },
-          {
-            clipPath: "inset(0% 0 0 0)", scale: 1, duration: 1.1, ease: "power4.inOut",
-            scrollTrigger: { trigger: el.querySelector(".fp-grid"), start: "top 82%" },
-            delay: i * 0.12,
-          }
-        );
+      gsap.fromTo(reveals, { y: 28, opacity: 0 }, {
+        y: 0, opacity: 1, stagger: 0.12, duration: 0.9, ease: "power3.out",
+        scrollTrigger: { trigger: el, start: "top 78%", once: true },
       });
-      gsap.fromTo(
-        el.querySelectorAll(".fp-cta > *"),
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.1, duration: 0.8, ease: "power3.out",
-          scrollTrigger: { trigger: el.querySelector(".fp-cta"), start: "top 85%" } }
-      );
+      gsap.fromTo(cards, { clipPath: "inset(100% 0% 0% 0% round 12px)" }, {
+        clipPath: "inset(0% 0% 0% 0% round 12px)", duration: 1.1, ease: "power4.inOut", stagger: 0.1,
+        scrollTrigger: { trigger: el.querySelector(".fpx-grid"), start: "top 82%", once: true },
+      });
     }, el);
     return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={sectionRef} className="fp-section">
+    <section ref={sectionRef} className="fpx" aria-labelledby="fpx-heading">
       <style>{`
-        .fp-grid .fp-card {
-          aspect-ratio: auto !important;
-          border-radius: 10px !important;
-          overflow: hidden !important;
+        .fpx {
+          background: var(--bg-surface);
+          border-top: 1px solid var(--gold-border);
+          padding: clamp(72px, 8vw, 112px) var(--pad);
+        }
+        .fpx-inner { max-width: var(--max); margin: 0 auto; }
+        .fpx-head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 16px 40px;
+          margin-bottom: clamp(28px, 3.4vw, 44px);
+        }
+        .fpx-head h2 {
+          font-family: var(--font-display);
+          font-size: clamp(34px, 4vw, 52px);
+          font-weight: 400;
+          line-height: 1.05;
+          margin: 0;
+          color: var(--text);
+        }
+        .fpx-head h2 em { font-style: italic; color: var(--gold); }
+        .fpx-side { max-width: 40ch; }
+        .fpx-side p {
+          margin: 0 0 14px;
+          color: var(--text-dim);
+          font-size: 16px;
+          line-height: 1.65;
+          font-weight: 300;
+        }
+        .fpx-grid {
+          display: grid;
+          grid-template-columns: 1.3fr 1fr 1fr;
+          grid-template-rows: repeat(2, clamp(200px, 20vw, 290px));
+          grid-template-areas: "a b c" "a d e";
+          gap: clamp(10px, 1.2vw, 16px);
+        }
+        .fpx-card {
+          position: relative;
+          display: block;
+          overflow: hidden;
+          border-radius: 12px;
+          background: #1a1714;
+        }
+        .fpx-card.p-a { grid-area: a; }
+        .fpx-card.p-b { grid-area: b; }
+        .fpx-card.p-c { grid-area: c; }
+        .fpx-card.p-d { grid-area: d; }
+        .fpx-card.p-e { grid-area: e; }
+        .fpx-card img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 1.1s var(--ease);
+        }
+        .fpx-card:hover img { transform: scale(1.05); }
+        .fpx-card::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(to top, rgba(15, 14, 13, 0.82) 0%, rgba(15, 14, 13, 0.25) 38%, rgba(15, 14, 13, 0) 60%);
+          pointer-events: none;
+        }
+        .fpx-cap {
+          position: absolute;
+          left: clamp(16px, 1.8vw, 24px);
+          right: clamp(16px, 1.8vw, 24px);
+          bottom: clamp(16px, 1.8vw, 22px);
+          z-index: 1;
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 12px;
+          color: var(--white);
+        }
+        .fpx-tag {
+          display: inline-block;
+          margin-bottom: 10px;
+          padding: 6px 12px;
+          border-radius: 999px;
+          background: rgba(15, 14, 13, 0.85);
+          border: 1px solid rgba(201, 168, 76, 0.6);
+          font-size: 10.5px;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          font-weight: 500;
+        }
+        .fpx-title {
+          display: block;
+          font-family: var(--font-display);
+          font-size: clamp(20px, 1.7vw, 26px);
+          line-height: 1.1;
+        }
+        .p-a .fpx-title { font-size: clamp(26px, 2.4vw, 36px); }
+        .fpx-arrow {
+          flex: none;
+          width: 40px;
+          height: 40px;
+          border-radius: 999px;
+          border: 1px solid rgba(250, 250, 248, 0.35);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          transition: background 300ms var(--ease), border-color 300ms var(--ease), color 300ms var(--ease), transform 300ms var(--ease);
+        }
+        .fpx-card:hover .fpx-arrow { background: var(--gold); border-color: var(--gold); color: #0f0e0d; transform: translateX(2px); }
+        .fpx-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+        .fpx-cta {
+          margin-top: clamp(28px, 3.4vw, 44px);
+          padding-top: clamp(24px, 3vw, 36px);
+          border-top: 1px solid var(--gold-border);
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px 32px;
+        }
+        .fpx-cta p {
+          margin: 0;
+          font-family: var(--font-display);
+          font-size: clamp(24px, 2.4vw, 32px);
+          color: var(--text);
+        }
+        .fpx-cta p em { font-style: italic; color: var(--gold); }
+        @media (max-width: 860px) {
+          .fpx-grid {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: clamp(260px, 62vw, 380px) repeat(2, clamp(170px, 42vw, 240px));
+            grid-template-areas: "a a" "b c" "d e";
+          }
+        }
+        @media (max-width: 600px) {
+          .fpx { padding: 56px var(--pad); }
+          .fpx-arrow { display: none; }
+          .fpx-title { font-size: 18px; }
+          .fpx-tag { font-size: 9.5px; padding: 5px 10px; margin-bottom: 8px; }
+          .fpx-cta .btn { width: 100%; justify-content: center; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .fpx-card img, .fpx-arrow { transition: none; }
+          .fpx-card:hover img { transform: none; }
         }
       `}</style>
 
-      <div className="fp-inner">
-        <div className="fp-grid grid grid-cols-1 md:grid-cols-4 gap-4 w-full max-w-6xl mx-auto" style={{ display: "grid", marginBottom: "64px" }}>
-          
-          {/* Card 1: Top Left */}
-          <Link 
-            href="/gallery" 
-            className="fp-card relative group md:col-span-2 md:row-span-1 h-[250px] md:h-[320px] rounded-lg overflow-hidden border border-[var(--gold-border)] bg-black"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={projects[0].src} alt={projects[0].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} loading="lazy" decoding="async" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity duration-500 opacity-70 group-hover:opacity-85" />
-            <div className="absolute bottom-5 left-5 right-5">
-              <span className="inline-block px-2 py-0.5 mb-1.5 text-[9px] tracking-[0.2em] uppercase text-[var(--gold)] border border-[var(--gold-border)] bg-black/50 backdrop-blur-sm">{projects[0].cat}</span>
-              <h3 className="font-display text-base md:text-lg text-white font-medium">{projects[0].title}</h3>
+      <div className="fpx-inner">
+        <div className="fpx-head">
+          <div className="fpx-reveal">
+            <div className="section-eyebrow-row">
+              <div className="section-rule" />
+              <span className="eyebrow">Our Work</span>
             </div>
-            {/* Expand Icon */}
-            <div className="absolute bottom-5 right-5 w-9 h-9 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-white/10">
-              <svg className="w-4 h-4 text-white/90" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5" /></svg>
-            </div>
-          </Link>
-
-          {/* Heading Block: Top Right */}
-          <div className="md:col-span-2 md:row-span-1 flex flex-col justify-center items-start text-left p-6 md:p-8">
-            <span className="eyebrow mb-2">Our Work</span>
-            <h2 style={{ fontSize: "clamp(28px, 3.5vw, 42px)", fontWeight: 500, lineHeight: 1.15, margin: 0 }}>
-              Projects We&apos;re <em style={{ fontStyle: "italic", color: "var(--gold)", fontWeight: 400 }}>Proud Of.</em>
-            </h2>
-            <p className="text-sm text-[var(--text-dim)] mt-4 max-w-md leading-relaxed">
-              A visual collection of our most recent works — each piece crafted with intention, dedication, and timeless style.
-            </p>
+            <h2 id="fpx-heading">Projects We&apos;re <em>Proud Of.</em></h2>
           </div>
-
-          {/* Card 2: Bottom Left */}
-          <Link 
-            href="/gallery" 
-            className="fp-card relative group md:col-span-1 md:row-span-2 h-[300px] md:h-auto rounded-lg overflow-hidden border border-[var(--gold-border)] bg-black"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={projects[1].src} alt={projects[1].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} loading="lazy" decoding="async" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity duration-500 opacity-70 group-hover:opacity-85" />
-            <div className="absolute bottom-5 left-5 right-5">
-              <span className="inline-block px-2 py-0.5 mb-1.5 text-[9px] tracking-[0.2em] uppercase text-[var(--gold)] border border-[var(--gold-border)] bg-black/50 backdrop-blur-sm">{projects[1].cat}</span>
-              <h3 className="font-display text-base md:text-lg text-white font-medium">{projects[1].title}</h3>
-            </div>
-            <div className="absolute bottom-5 right-5 w-9 h-9 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-white/10">
-              <svg className="w-4 h-4 text-white/90" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5" /></svg>
-            </div>
-          </Link>
-
-          {/* Card 3: Bottom Middle-Left */}
-          <Link 
-            href="/gallery" 
-            className="fp-card relative group md:col-span-1 md:row-span-2 h-[300px] md:h-auto rounded-lg overflow-hidden border border-[var(--gold-border)] bg-black"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={projects[2].src} alt={projects[2].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} loading="lazy" decoding="async" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity duration-500 opacity-70 group-hover:opacity-85" />
-            <div className="absolute bottom-5 left-5 right-5">
-              <span className="inline-block px-2 py-0.5 mb-1.5 text-[9px] tracking-[0.2em] uppercase text-[var(--gold)] border border-[var(--gold-border)] bg-black/50 backdrop-blur-sm">{projects[2].cat}</span>
-              <h3 className="font-display text-base md:text-lg text-white font-medium">{projects[2].title}</h3>
-            </div>
-            <div className="absolute bottom-5 right-5 w-9 h-9 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-white/10">
-              <svg className="w-4 h-4 text-white/90" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5" /></svg>
-            </div>
-          </Link>
-
-          {/* Card 4: Middle Right */}
-          <Link 
-            href="/gallery" 
-            className="fp-card relative group md:col-span-2 md:row-span-1 h-[230px] md:h-[240px] rounded-lg overflow-hidden border border-[var(--gold-border)] bg-black"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={projects[3].src} alt={projects[3].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} loading="lazy" decoding="async" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity duration-500 opacity-70 group-hover:opacity-85" />
-            <div className="absolute bottom-5 left-5 right-5">
-              <span className="inline-block px-2 py-0.5 mb-1.5 text-[9px] tracking-[0.2em] uppercase text-[var(--gold)] border border-[var(--gold-border)] bg-black/50 backdrop-blur-sm">{projects[3].cat}</span>
-              <h3 className="font-display text-base md:text-lg text-white font-medium">{projects[3].title}</h3>
-            </div>
-            <div className="absolute bottom-5 right-5 w-9 h-9 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-white/10">
-              <svg className="w-4 h-4 text-white/90" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5" /></svg>
-            </div>
-          </Link>
-
-          {/* Card 5: Bottom Middle-Right */}
-          <Link 
-            href="/gallery" 
-            className="fp-card relative group md:col-span-1 md:row-span-1 h-[170px] md:h-[180px] rounded-lg overflow-hidden border border-[var(--gold-border)] bg-black"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={projects[4].src} alt={projects[4].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} loading="lazy" decoding="async" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity duration-500 opacity-70 group-hover:opacity-85" />
-            <div className="absolute bottom-5 left-5 right-5">
-              <span className="inline-block px-2 py-0.5 mb-1.5 text-[9px] tracking-[0.2em] uppercase text-[var(--gold)] border border-[var(--gold-border)] bg-black/50 backdrop-blur-sm">{projects[4].cat}</span>
-              <h3 className="font-display text-[13px] md:text-[15px] text-white font-medium">{projects[4].title}</h3>
-            </div>
-            <div className="absolute bottom-4 right-4 w-8 h-8 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-white/10">
-              <svg className="w-3.5 h-3.5 text-white/90" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5" /></svg>
-            </div>
-          </Link>
-
-          {/* Card 6: Bottom Right */}
-          <Link 
-            href="/gallery" 
-            className="fp-card relative group md:col-span-1 md:row-span-1 h-[170px] md:h-[180px] rounded-lg overflow-hidden border border-[var(--gold-border)] bg-black"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={projects[5].src} alt={projects[5].title} className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-105" draggable={false} loading="lazy" decoding="async" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity duration-500 opacity-70 group-hover:opacity-85" />
-            <div className="absolute bottom-5 left-5 right-5">
-              <span className="inline-block px-2 py-0.5 mb-1.5 text-[9px] tracking-[0.2em] uppercase text-[var(--gold)] border border-[var(--gold-border)] bg-black/50 backdrop-blur-sm">{projects[5].cat}</span>
-              <h3 className="font-display text-[13px] md:text-[15px] text-white font-medium">{projects[5].title}</h3>
-            </div>
-            <div className="absolute bottom-4 right-4 w-8 h-8 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-white/10">
-              <svg className="w-3.5 h-3.5 text-white/90" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5" /></svg>
-            </div>
-          </Link>
-
+          <div className="fpx-side fpx-reveal">
+            <p>A visual collection of our most recent work, each piece crafted with intention, dedication, and timeless style.</p>
+            <Link className="link-arrow" href="/gallery">
+              <span>VIEW THE FULL GALLERY</span>
+              <span className="arrow">→</span>
+            </Link>
+          </div>
         </div>
 
-        <div className="fp-cta">
-          <p style={{ color: "var(--text-dim)", fontSize: "17px", fontWeight: 400, margin: "0 0 24px" }}>
-            Ready to start your own project?
-          </p>
+        <div className="fpx-grid">
+          {projects.map((p) => (
+            <Link key={p.src} href="/gallery" className={`fpx-card ${p.area}`} aria-label={`${p.title}, view in the gallery`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.src} alt={p.title} loading="lazy" decoding="async" draggable={false} />
+              <span className="fpx-cap">
+                <span>
+                  <span className="fpx-tag">{p.cat}</span>
+                  <span className="fpx-title">{p.title}</span>
+                </span>
+                <span className="fpx-arrow" aria-hidden="true">→</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+
+        <div className="fpx-cta fpx-reveal">
+          <p>Ready to start <em>your own project?</em></p>
           <a className="btn btn-solid pulse-shimmer-btn" href={SCHEDULE_URL} target="_blank" rel="noopener noreferrer">
             Book a Free Consultation
           </a>

@@ -9,16 +9,19 @@ const PHONE_URL = "tel:+13605573441";
 const roles = [
   {
     who: "You",
+    photo: "/showroom-reception.jpg",
     title: "Bring the Client",
     body: "Send your client to our showroom, or come in together. You keep the project, the contract, and the relationship.",
   },
   {
     who: "Heritage",
+    photo: "/showroom-door-samples.jpg",
     title: "Design & Supply",
     body: "Our designers help your client choose cabinetry, countertops, tile, fixtures, and hardware, then we supply every material.",
   },
   {
     who: "You",
+    photo: "/showroom-showplace-kitchen.jpg",
     title: "Handle the Billing",
     body: "You present the pricing and bill your client as part of your contract, so the client stays yours from start to finish.",
   },
@@ -115,46 +118,56 @@ export default function TradePage() {
         </section>
 
         {/* The partnership */}
-        <section className="trade-section">
-          <div className="trade-inner">
-            <div className="section-eyebrow-row">
-              <div className="section-rule" />
-              <span className="eyebrow">The Partnership</span>
-            </div>
-            <h2 className="trade-h2">
-              You Own the Project.<br />
-              <em>We Make the Selections Easy.</em>
-            </h2>
-            <p className="trade-lead">
-              Clients want to see and touch their materials before they commit, but building and staffing a showroom is a big investment. Our trade partner program gives you a full kitchen and bath showroom and a design team, without the overhead.
-            </p>
-            <div className="trade-roles">
-              {roles.map(({ who, title, body }) => (
-                <div key={title} className="trade-role">
-                  <span className="trade-role-who">{who}</span>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
+        <section className="pg-sec">
+          <div className="pg-inner">
+            <div className="pg-head">
+              <div>
+                <div className="section-eyebrow-row">
+                  <div className="section-rule" />
+                  <span className="eyebrow">The Partnership</span>
                 </div>
+                <h2 className="pg-h2">You Own the Project.<br /><em>We Make the Selections Easy.</em></h2>
+              </div>
+              <p className="pg-lead">
+                Clients want to see and touch their materials before they commit, but building and staffing a showroom is a big investment. Our trade partner program gives you a full kitchen and bath showroom and a design team, without the overhead.
+              </p>
+            </div>
+            <div className="pg-cards is-three">
+              {roles.map(({ who, photo, title, body }, i) => (
+                <article key={title} className={`pg-card${who === "Heritage" ? " is-dark" : ""}`}>
+                  <div className="pg-card-photo">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={photo} alt="" loading="lazy" decoding="async" style={{ objectPosition: "center 55%" }} />
+                    <span className="pg-card-tag">{String(i + 1).padStart(2, "0")} · {who}</span>
+                  </div>
+                  <div className="pg-card-body">
+                    <h3>{title}</h3>
+                    <p style={{ marginBottom: 0 }}>{body}</p>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
         {/* How it works */}
-        <section id="how-it-works" className="trade-section trade-section-alt">
-          <div className="trade-inner">
-            <div className="section-eyebrow-row">
-              <div className="section-rule" />
-              <span className="eyebrow">How It Works</span>
+        <section id="how-it-works" className="pg-sec is-dark" style={{ scrollMarginTop: 80 }}>
+          <div className="pg-inner pg-split">
+            <div className="pg-split-aside">
+              <div className="section-eyebrow-row">
+                <div className="section-rule" />
+                <span className="eyebrow">How It Works</span>
+              </div>
+              <h2 className="pg-h2">Six Simple Steps,<br /><em>Start to Finish.</em></h2>
+              <figure className="pg-split-photo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/showroom-cabinet-display.jpg" alt="Cabinetry display in the Heritage showroom" loading="lazy" decoding="async" />
+              </figure>
             </div>
-            <h2 className="trade-h2">
-              Six Simple Steps,<br />
-              <em>Start to Finish.</em>
-            </h2>
-            <div className="process-page-steps trade-steps">
+            <div className="pg-items">
               {steps.map(({ title, body }, i) => (
-                <div key={title} className="process-page-step">
-                  <div className="step-num">{String(i + 1).padStart(2, "0")}</div>
+                <div key={title} className="pg-item">
+                  <span className="pg-item-num">{String(i + 1).padStart(2, "0")}</span>
                   <h3>{title}</h3>
                   <p>{body}</p>
                 </div>
@@ -164,37 +177,53 @@ export default function TradePage() {
         </section>
 
         {/* Benefits */}
-        <section className="trade-section">
-          <div className="trade-inner">
-            <div className="section-eyebrow-row">
-              <div className="section-rule" />
-              <span className="eyebrow">Why Partner With Heritage</span>
+        <section className="pg-sec">
+          <div className="pg-inner">
+            <div className="pg-head">
+              <div>
+                <div className="section-eyebrow-row">
+                  <div className="section-rule" />
+                  <span className="eyebrow">Why Partner With Heritage</span>
+                </div>
+                <h2 className="pg-h2">Built for Builders<br /><em>Who Don&apos;t Have a Showroom.</em></h2>
+              </div>
             </div>
-            <h2 className="trade-h2">
-              Built for Builders<br />
-              <em>Who Don&apos;t Have a Showroom.</em>
-            </h2>
-            <div className="trade-benefits">
+            <div className="pg-strip" style={{ marginBottom: "clamp(36px, 4.5vw, 56px)" }}>
+              <figure>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/hero-showroom.jpg" alt="Kitchen displays on the Heritage showroom floor" loading="lazy" decoding="async" />
+              </figure>
+              <figure>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/showroom-quartz-samples.jpg" alt="Quartz countertop samples" loading="lazy" decoding="async" style={{ objectPosition: "center 35%" }} />
+              </figure>
+              <figure>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/showroom-showers.jpg" alt="Shower displays with gold and matte black fixtures" loading="lazy" decoding="async" style={{ objectPosition: "center 60%" }} />
+              </figure>
+            </div>
+            <div className="pg-items is-three">
               {benefits.map(({ title, body }) => (
-                <div key={title} className="trade-benefit">
-                  <span className="trade-check" aria-hidden="true">✓</span>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{body}</p>
-                  </div>
+                <div key={title} className="pg-item">
+                  <span className="pg-item-num" aria-hidden="true">✓</span>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
                 </div>
               ))}
             </div>
 
-            <div className="trade-who">
-              <span className="eyebrow">Who It&apos;s For</span>
-              <ul>
-                {whoFor.map((w) => <li key={w}>{w}</li>)}
-              </ul>
-              <p>
-                Serving trade partners across Western Washington, from Olympia and Lacey to Tacoma, Seattle, and beyond.{" "}
-                <Link href="/showroom">Visit the showroom</Link> any time to see what your clients will experience.
-              </p>
+            <div className="pg-note" style={{ marginTop: "clamp(40px, 5vw, 64px)" }}>
+              <div>
+                <span className="eyebrow" style={{ display: "block", marginBottom: 12 }}>Who It&apos;s For</span>
+                <div className="pg-tags" style={{ marginBottom: 14 }}>
+                  {whoFor.map((w) => <span key={w} className="pg-tag">{w}</span>)}
+                </div>
+                <p style={{ fontFamily: "var(--font-body)", fontSize: 15, lineHeight: 1.7, color: "var(--text-dim)", maxWidth: "60ch" }}>
+                  Serving trade partners across Western Washington, from Olympia and Lacey to Tacoma, Seattle, and beyond.{" "}
+                  <Link href="/showroom" style={{ color: "var(--gold)" }}>Visit the showroom</Link> any time to see what your clients will experience.
+                </p>
+              </div>
+              <a className="btn btn-solid" href={TRADE_APPLY_URL} target="_blank" rel="noopener noreferrer">Apply Now</a>
             </div>
           </div>
         </section>
