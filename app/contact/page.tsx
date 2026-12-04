@@ -151,7 +151,7 @@ export default function ContactPage() {
               </p>
               <figure className="pg-split-photo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/showroom-vanity-side.jpg" alt="Oak double vanity display in the Heritage showroom" loading="lazy" decoding="async" />
+                <img src="/showroom-bath-vanity.jpg" alt="Light oak double vanity with a tall center tower, brass hardware and gold mirrors in the Heritage showroom" loading="lazy" decoding="async" />
               </figure>
             </div>
             <FaqList />

@@ -12,7 +12,8 @@ const cards = [
   {
     category: "Cabinetry",
     description: "From stock to fully custom: plywood construction, soft-close hardware, and hundreds of door styles.",
-    image: "/showroom-rustic-oak-tall.jpg",
+    image: "/showroom-oak-cabinetry.jpg",
+    pos: "66% 40%",
     bg: "#1c1812",
     light: true,
     href: "/showroom#cabinetry",
@@ -21,6 +22,7 @@ const cards = [
     category: "Countertops",
     description: "Quartz, marble, quartzite, granite, and butcher block from the industry's most trusted names.",
     image: "/showroom-cambria-island.jpg",
+    pos: "38% 70%",
     bg: "#211d19",
     light: true,
     href: "/showroom#countertops",
@@ -28,7 +30,8 @@ const cards = [
   {
     category: "Tile & Stone",
     description: "Floor, wall, backsplash, and shower tile in every style from classic subway to bold statement.",
-    image: "/tile-blue.jpg",
+    image: "/tile-blue-hd.jpg",
+    pos: "62% 45%",
     bg: "#0d1a2e",
     light: true,
     href: "/showroom#tile",
@@ -36,7 +39,8 @@ const cards = [
   {
     category: "Bath Collection",
     description: "Vanities, tubs, showers, and fixtures for a complete bathroom renovation.",
-    image: "/showroom-vanity.jpg",
+    image: "/showroom-bath-vanity.jpg",
+    pos: "40% 55%",
     bg: "#2c1f16",
     light: true,
     href: "/showroom#bath",
@@ -45,6 +49,7 @@ const cards = [
     category: "Hardware & Fixtures",
     description: "Pulls, knobs, faucets, and lighting. The finishing details that define the design.",
     image: "/showroom-walnut-detail.jpg",
+    pos: "62% 60%",
     bg: "#2a1f14",
     light: true,
     href: "/showroom#hardware",
@@ -52,7 +57,8 @@ const cards = [
   {
     category: "Design Services",
     description: "Expert guidance from concept to installation. Our designers handle every detail.",
-    image: "/design-review.jpg",
+    image: "/design-consultation-render.jpg",
+    pos: "58% 45%",
     bg: "#1a1f18",
     light: true,
     href: "/showroom",
@@ -328,7 +334,7 @@ export default function CollectionsScroll() {
           >
             {/* Photo: soft and muted at rest, crisp on hover */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={card.image} alt="" draggable={false} loading="lazy" decoding="async" className="cx-img" />
+            <img src={card.image} alt="" draggable={false} loading="lazy" decoding="async" className="cx-img" style={{ objectPosition: card.pos }} />
             <div className="cx-shade" aria-hidden="true" />
 
             {/* At rest: the name over the photo */}

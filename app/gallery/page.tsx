@@ -37,7 +37,7 @@ const projects: { title: string; src: string; tags: Tag[]; place?: string }[] = 
   { title: "Wet Room Suite", src: "/gallery-oslo-white-bath.jpg", tags: ["bath"] },
   { title: "KCD Walnut Bar", src: "/showroom-walnut-bar.jpg", tags: ["kitchen", "showroom"] },
   { title: "Craftsman Transitional", src: "/project-midnight-blue.jpg", tags: ["kitchen"] },
-  { title: "Double Vanity", src: "/showroom-vanity.jpg", tags: ["bath", "showroom"] },
+  { title: "Double Vanity", src: "/showroom-bath-vanity.jpg", tags: ["bath", "showroom"] },
   { title: "Showroom Floor", src: "/hero-showroom.jpg", tags: ["showroom"] },
   { title: "Walnut & Brass Detail", src: "/showroom-walnut-detail.jpg", tags: ["kitchen", "showroom"] },
   { title: "Transitional Chef Kitchen", src: "/project-coastal-calm.jpg", tags: ["kitchen"] },
