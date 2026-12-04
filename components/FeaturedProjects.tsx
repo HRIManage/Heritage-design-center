@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -11,12 +11,14 @@ const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27
 
 // Short lines under each title: please confirm.
 const projects = [
-  { src: "/project-university-place.jpg", title: "Transitional Kitchen", line: "Warm wood, white quartz and an open plan", cat: "Kitchen" },
-  { src: "/gallery-luxury-bath.jpg", title: "Dark Marble Bath", line: "Moody stone with brass accents", cat: "Bath" },
-  { src: "/project-forest-kitchen.jpg", title: "Contemporary Island", line: "A long island built for gathering", cat: "Kitchen" },
-  { src: "/gallery-essential-white-bath.jpg", title: "Spa Master Bath", line: "Bright, calm and easy to clean", cat: "Bath" },
-  { src: "/gallery-quartz-backsplash.jpg", title: "Slab Backsplash Kitchen", line: "One quartz slab from counter to ceiling", cat: "Kitchen" },
-  { src: "/gallery-oslo-white-bath.jpg", title: "Wet Room Suite", line: "Freestanding tub and a double vanity", cat: "Bath" },
+  { src: "/project-navy-island-kitchen.jpg", title: "Navy & Quartz Island Kitchen", line: "Navy cabinets around a white quartz island", cat: "Kitchen" },
+  { src: "/project-hex-tile-bath.jpg", title: "Hex Tile Bath", line: "Black-and-white mosaic floor with black fixtures", cat: "Bath" },
+  { src: "/project-honey-oak-waterfall.jpg", title: "Honey Oak Kitchen", line: "Warm oak with a waterfall quartz island", cat: "Kitchen" },
+  { src: "/project-cherry-slab-kitchen.jpg", title: "Cherry Shaker Kitchen", line: "Rich wood cabinets and a marble slab backsplash", cat: "Kitchen" },
+  { src: "/project-greige-peninsula.jpg", title: "Skylight Kitchen", line: "Greige shaker cabinets and a waterfall peninsula", cat: "Kitchen" },
+  { src: "/project-white-black-granite.jpg", title: "Classic White Kitchen", line: "Raised-panel cabinets with black granite", cat: "Kitchen" },
+  { src: "/project-grey-shaker-island.jpg", title: "Soft Grey Kitchen", line: "A long white island under crystal pendants", cat: "Kitchen" },
+  { src: "/project-white-dark-island.jpg", title: "White & Charcoal Kitchen", line: "White shaker cabinets around a dark quartz island", cat: "Kitchen" },
   // Displays we designed and built in our Lacey showroom.
   { src: "/showroom-showplace-full.jpg", title: "Showplace Kitchen", line: "Light oak shaker cabinets and a waterfall island", cat: "Showroom" },
   { src: "/showroom-lectus-kitchen.jpg", title: "Lectus Kitchen", line: "Sage slab doors over dark wood-grain bases", cat: "Showroom" },
@@ -26,38 +28,26 @@ const projects = [
   { src: "/showroom-showers.jpg", title: "Shower Displays", line: "Brushed gold and matte black, side by side", cat: "Showroom" },
 ];
 
-const FILTERS = ["All", "Kitchen", "Bath", "Showroom"] as const;
-const FIRST = 6;
-type Filter = (typeof FILTERS)[number];
+// Photo wall: two staggered rows, portrait and landscape mixed, like prints hung on a wall.
+const SHAPE = ["p", "l", "l", "p", "l", "l", "p", "l", "l", "p", "l", "p", "l", "l"];
 
-// Wide and narrow cards in turn, on a three-column grid; the last card fills its row.
-function spans(n: number) {
-  const pattern = [2, 1, 1, 2];
-  const out: number[] = [];
-  let used = 0;
-  for (let i = 0; i < n; i++) {
-    let span = pattern[i % pattern.length];
-    if (used + span > 3) span = 3 - used;
-    if (i === n - 1) span = 3 - used;
-    out.push(span);
-    used = (used + span) % 3;
-  }
-  return out;
+function pairs<T>(items: T[]) {
+  const cols: { item: T; i: number }[][] = [];
+  items.forEach((item, i) => {
+    if (i % 2 === 0) cols.push([]);
+    cols[cols.length - 1].push({ item, i });
+  });
+  return cols;
 }
 
 export default function FeaturedProjects() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [filter, setFilter] = useState<Filter>("All");
-  const [more, setMore] = useState(false);
-  const matching = projects.filter((p) => filter === "All" || p.cat === filter);
-  const shown = more ? matching : matching.slice(0, FIRST);
-  const sizes = spans(shown.length);
 
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
     const reveals = el.querySelectorAll(".fpx-reveal");
-    if (ScrollTrigger.isTouch === 1 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       gsap.set(reveals, { opacity: 1, y: 0 });
       return;
     }
@@ -65,6 +55,22 @@ export default function FeaturedProjects() {
       gsap.fromTo(reveals, { y: 28, opacity: 0 }, {
         y: 0, opacity: 1, stagger: 0.12, duration: 0.9, ease: "power3.out",
         scrollTrigger: { trigger: el, start: "top 78%", once: true },
+      });
+      gsap.fromTo(el.querySelectorAll(".fpx-tile"), { opacity: 0, y: 36 }, {
+        opacity: 1, y: 0, duration: 1, ease: "power3.out", stagger: 0.06,
+        scrollTrigger: { trigger: el.querySelector(".fpx-stage"), start: "top 85%", once: true },
+        clearProps: "transform,opacity",
+      });
+      // On desktop the wall glides sideways as the page scrolls past it.
+      const mm = gsap.matchMedia();
+      mm.add("(hover: hover) and (min-width: 861px)", () => {
+        const stage = el.querySelector<HTMLElement>(".fpx-stage")!;
+        const track = el.querySelector<HTMLElement>(".fpx-track")!;
+        gsap.fromTo(track, { x: 0 }, {
+          x: () => -Math.max(0, track.scrollWidth - stage.clientWidth),
+          ease: "none",
+          scrollTrigger: { trigger: stage, start: "top 45%", end: "bottom top", scrub: 1, invalidateOnRefresh: true },
+        });
       });
     }, el);
     return () => ctx.revert();
@@ -74,15 +80,17 @@ export default function FeaturedProjects() {
     <section ref={sectionRef} className="fpx" aria-labelledby="fpx-heading">
       <style>{`
         .fpx {
+          --edge: max(var(--pad), calc((100% - var(--max)) / 2));
           background: #0f0e0d;
           color: var(--white);
           border-top: 1px solid var(--gold-border);
-          padding: clamp(52px, 5.6vw, 84px) var(--pad);
+          padding: clamp(52px, 5.6vw, 84px) 0;
+          overflow: hidden;
         }
-        .fpx-inner { max-width: var(--max); margin: 0 auto; }
+        .fpx-inner { padding: 0 var(--edge); }
         .fpx-head {
           display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
-          gap: 16px 40px; margin-bottom: clamp(22px, 2.6vw, 32px);
+          gap: 16px 40px; margin-bottom: clamp(18px, 2vw, 28px);
         }
         .fpx-head h2 {
           font-family: var(--font-display); font-size: clamp(32px, 3.5vw, 48px);
@@ -93,113 +101,101 @@ export default function FeaturedProjects() {
         .fpx-side { max-width: 40ch; }
         .fpx-side p { margin: 0 0 14px; color: var(--white-dim); font-size: 16px; line-height: 1.65; }
         .fpx .link-arrow { color: var(--white); }
-        .fpx-filters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: clamp(20px, 2.4vw, 30px); }
-        .fpx-chip {
-          padding: 10px 22px; border-radius: 999px; cursor: pointer;
-          background: rgba(250,250,248,0.06); border: 1px solid rgba(250,250,248,0.12);
-          color: var(--white); font-family: var(--font-body); font-size: 14px; font-weight: 500; letter-spacing: 0.04em;
-          transition: background 300ms var(--ease), border-color 300ms var(--ease), color 300ms var(--ease);
+
+        /* The wall bleeds off the right edge; it starts in line with the heading. */
+        .fpx-stage {
+          position: relative;
+          padding: clamp(56px, 6vw, 90px) 0 clamp(40px, 4vw, 64px) var(--edge);
         }
-        .fpx-chip:hover { border-color: rgba(184, 153, 106,0.6); }
-        .fpx-chip.is-on { background: var(--gold); border-color: var(--gold); color: #0f0e0d; }
-        .fpx-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-        .fpx-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          grid-auto-rows: clamp(200px, 17vw, 250px);
-          gap: clamp(10px, 1.2vw, 16px);
+        .fpx-track {
+          display: flex; align-items: flex-start;
+          gap: clamp(40px, 5.2vw, 96px);
+          width: max-content;
+          padding-right: var(--edge);
+          will-change: transform;
         }
-        .fpx-card {
+        .fpx-col { display: flex; flex-direction: column; gap: clamp(30px, 3.4vw, 56px); }
+        .fpx-col:nth-child(even) { padding-top: clamp(24px, 2.6vw, 44px); }
+        .fpx-col > :nth-child(2) { margin-left: clamp(12px, 1.4vw, 24px); }
+
+        .fpx-tile { position: relative; display: block; color: inherit; text-decoration: none; }
+        .fpx-frame {
           position: relative; display: block; overflow: hidden;
-          border-radius: 14px; background: #1a1714;
-          border: 1px solid rgba(250,250,248,0.08);
-          animation: fpx-in 0.6s var(--ease) both;
+          background: #1a1714;
+          box-shadow: 0 14px 34px rgba(0,0,0,0.4);
+          transform-origin: center;
+          transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.75s ease, opacity 0.5s ease, filter 0.5s ease;
         }
-        @keyframes fpx-in { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
-        .fpx-card.s2 { grid-column: span 2; }
-        .fpx-card.s3 { grid-column: span 3; }
-        .fpx-card img {
-          width: 100%; height: 100%; object-fit: cover; display: block;
-          transition: transform 1.1s var(--ease), filter 0.6s ease;
-        }
-        .fpx-card:hover img { transform: scale(1.05); }
-        .fpx-card::after {
+        .fpx-tile.p .fpx-frame { width: clamp(132px, 11.4vw, 210px); aspect-ratio: 5 / 7; }
+        .fpx-tile.l .fpx-frame { width: clamp(176px, 15.2vw, 280px); aspect-ratio: 4 / 3; }
+        .fpx-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .fpx-frame img[src="/project-hex-tile-bath.jpg"] { object-position: 50% 70%; }
+        .fpx-frame::after {
           content: ""; position: absolute; inset: 0; pointer-events: none;
-          background: linear-gradient(to top, rgba(10,9,8,0.85) 0%, rgba(10,9,8,0.35) 40%, rgba(10,9,8,0) 65%);
-          transition: background 0.5s ease;
+          box-shadow: inset 0 0 0 1px rgba(184,153,106,0);
+          transition: box-shadow 0.6s ease;
         }
-        .fpx-card:hover::after { background: linear-gradient(to top, rgba(10,9,8,0.88) 0%, rgba(10,9,8,0.5) 55%, rgba(10,9,8,0.2) 100%); }
+        .fpx-meta {
+          display: flex; align-items: baseline; gap: 10px; margin-top: 10px;
+          font-family: var(--font-body); font-size: 12px; letter-spacing: 0.14em;
+          color: rgba(250,250,248,0.5);
+          transition: opacity 0.4s ease;
+        }
+        .fpx-num { color: var(--gold); font-weight: 500; }
+        .fpx-name { text-transform: uppercase; white-space: nowrap; }
         .fpx-cap {
-          position: absolute; left: clamp(16px, 1.8vw, 24px); right: clamp(16px, 1.8vw, 24px); bottom: clamp(16px, 1.8vw, 22px);
-          z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; color: var(--white);
+          position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+          padding: 34px 12px 10px;
+          background: linear-gradient(to top, rgba(10,9,8,0.85), rgba(10,9,8,0));
+          font-family: var(--font-display); font-size: 13px; line-height: 1.2; color: var(--white);
+          opacity: 0; transform: translateY(8px);
+          transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .fpx-tag {
-          display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 6px;
-          background: var(--gold); color: #0f0e0d;
-          font-size: 12px; letter-spacing: 0.08em; font-weight: 600;
+        .fpx-cap small { display: block; margin-top: 3px; font-family: var(--font-body); font-size: 9.5px; letter-spacing: 0.06em; color: rgba(250,250,248,0.8); }
+        .fpx-tile:focus-visible { outline: none; }
+        .fpx-tile:focus-visible .fpx-frame { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+        @media (hover: hover) {
+          .fpx-track:hover .fpx-frame { opacity: 0.4; filter: saturate(0.6); }
+          .fpx-track:hover .fpx-meta { opacity: 0.4; }
+          .fpx-track .fpx-tile:hover { z-index: 3; }
+          .fpx-track .fpx-tile:hover .fpx-frame {
+            opacity: 1; filter: none;
+            transform: scale(1.55);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.7);
+          }
+          .fpx-track .fpx-tile:hover .fpx-frame::after { box-shadow: inset 0 0 0 1px rgba(184,153,106,0.55); }
+          .fpx-track .fpx-tile:hover .fpx-meta { opacity: 0; }
+          .fpx-tile:hover .fpx-cap { opacity: 1; transform: none; transition-delay: 0.15s; }
         }
-        .fpx-title {
-          display: block; font-family: var(--font-display); font-weight: 500;
-          font-size: clamp(19px, 1.6vw, 24px); line-height: 1.15;
-        }
-        .s2 .fpx-title, .s3 .fpx-title { font-size: clamp(22px, 2vw, 30px); }
-        .fpx-line { display: block; margin-top: 6px; font-size: 15px; color: rgba(250,250,248,0.82); }
-        .fpx-arrow {
-          flex: none; width: 40px; height: 40px; border-radius: 999px;
-          border: 1px solid rgba(250,250,248,0.35);
-          display: inline-flex; align-items: center; justify-content: center;
-          transition: background 300ms var(--ease), border-color 300ms var(--ease), color 300ms var(--ease), transform 300ms var(--ease);
-        }
-        .fpx-card:hover .fpx-arrow { background: var(--gold); border-color: var(--gold); color: #0f0e0d; transform: translateX(2px); }
-        .fpx-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-        .fpx-more-row { display: flex; justify-content: center; margin-top: clamp(18px, 2vw, 26px); }
-        .fpx-more {
-          padding: 12px 26px; border-radius: 999px; cursor: pointer; background: transparent;
-          border: 1px solid rgba(184, 153, 106,0.6); color: var(--gold);
-          font-family: var(--font-body); font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
-          transition: background 300ms var(--ease), color 300ms var(--ease);
-        }
-        .fpx-more:hover { background: var(--gold); color: #0f0e0d; }
-        .fpx-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
         .fpx-cta {
-          margin-top: clamp(20px, 2.4vw, 32px);
+          margin-top: clamp(8px, 1vw, 16px);
           padding-top: clamp(18px, 2.2vw, 28px);
           border-top: 1px solid rgba(184, 153, 106,0.3);
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          justify-content: space-between;
-          gap: 16px 32px;
+          display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
         }
-        .fpx-cta p {
-          margin: 0;
-          font-family: var(--font-display);
-          font-size: clamp(24px, 2.4vw, 32px);
-          color: var(--white);
-        }
+        .fpx-cta p { margin: 0; font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 32px); color: var(--white); }
         .fpx-cta p em { font-style: italic; color: var(--gold); }
-        @media (max-width: 860px) {
-          .fpx-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: clamp(190px, 44vw, 280px); }
-          .fpx-card.s2, .fpx-card.s3 { grid-column: span 2; }
+
+        /* Phones and tablets: swipe the wall sideways. */
+        @media (max-width: 860px), (hover: none) {
+          .fpx-stage {
+            overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+            padding-top: 28px; padding-bottom: 28px;
+          }
+          .fpx-stage::-webkit-scrollbar { display: none; }
         }
+        .fpx-more-row { display: flex; justify-content: flex-end; margin-bottom: clamp(20px, 2.4vw, 32px); }
         @media (max-width: 600px) {
-          .fpx-grid { grid-template-columns: 1fr; grid-auto-rows: 240px; }
-          .fpx-card.s2, .fpx-card.s3 { grid-column: auto; }
-          .fpx-line { font-size: 14px; }
-          .fpx-filters { gap: 6px; }
-          .fpx-chip { padding: 9px 15px; font-size: 13px; }
-        }
-        @media (max-width: 600px) {
-          .fpx { padding: 56px var(--pad); }
-          .fpx-arrow { display: none; }
-          .fpx-title { font-size: 18px; }
-          .fpx-tag { font-size: 11px; padding: 5px 10px; margin-bottom: 8px; }
+          .fpx { padding: 56px 0; }
+          .fpx-tile.p .fpx-frame { width: 128px; }
+          .fpx-tile.l .fpx-frame { width: 170px; }
+          .fpx-name { display: none; }
           .fpx-cta .btn { width: 100%; justify-content: center; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .fpx-card img, .fpx-arrow { transition: none; }
-          .fpx-card { animation: none; }
-          .fpx-card:hover img { transform: none; }
+          .fpx-frame, .fpx-cap, .fpx-meta { transition: none; }
         }
       `}</style>
 
@@ -220,52 +216,45 @@ export default function FeaturedProjects() {
             </Link>
           </div>
         </div>
+      </div>
 
-        <div className="fpx-filters fpx-reveal" role="group" aria-label="Filter projects">
-          {FILTERS.map((f) => (
-            <button
-              key={f}
-              type="button"
-              className={`fpx-chip${filter === f ? " is-on" : ""}`}
-              aria-pressed={filter === f}
-              onClick={() => { setFilter(f); setMore(false); }}
-            >
-              {f}
-            </button>
+      <div className="fpx-stage">
+        <div className="fpx-track">
+          {pairs(projects).map((col, c) => (
+            <div className="fpx-col" key={c}>
+              {col.map(({ item: p, i }) => (
+                <Link
+                  key={p.src}
+                  href="/gallery"
+                  className={`fpx-tile ${SHAPE[i % SHAPE.length]}`}
+                  aria-label={`${p.title}, open the gallery`}
+                >
+                  <span className="fpx-frame">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.src} alt={p.title} loading="lazy" decoding="async" draggable={false} />
+                    <span className="fpx-cap" aria-hidden="true">
+                      {p.title}
+                      <small>{p.line}</small>
+                    </span>
+                  </span>
+                  <span className="fpx-meta" aria-hidden="true">
+                    <span className="fpx-num">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="fpx-name">{p.cat}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
           ))}
         </div>
+      </div>
+      <div className="fpx-inner fpx-more-row">
+        <Link className="link-arrow" href="/gallery">
+          <span>VIEW FULL GALLERY</span>
+          <span className="arrow">→</span>
+        </Link>
+      </div>
 
-        <div className="fpx-grid" key={filter + (more ? "+" : "")}>
-          {shown.map((p, i) => (
-            <Link
-              key={p.src}
-              href="/gallery"
-              className={`fpx-card${sizes[i] > 1 ? ` s${sizes[i]}` : ""}`}
-              style={{ animationDelay: `${i * 70}ms` }}
-              aria-label={`${p.title}, view in the gallery`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.src} alt={p.title} loading="lazy" decoding="async" draggable={false} />
-              <span className="fpx-cap">
-                <span>
-                  <span className="fpx-tag">{p.cat}</span>
-                  <span className="fpx-title">{p.title}</span>
-                  <span className="fpx-line">{p.line}</span>
-                </span>
-                <span className="fpx-arrow" aria-hidden="true">→</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-
-        {matching.length > FIRST && (
-          <div className="fpx-more-row">
-            <button type="button" className="fpx-more" onClick={() => setMore((m) => !m)} aria-expanded={more}>
-              {more ? "Show fewer" : `Show ${matching.length - FIRST} more projects`}
-            </button>
-          </div>
-        )}
-
+      <div className="fpx-inner">
         <div className="fpx-cta fpx-reveal">
           <p>Ready to start <em>your own project?</em></p>
           <a className="btn btn-solid pulse-shimmer-btn" href={SCHEDULE_URL} target="_blank" rel="noopener noreferrer">
