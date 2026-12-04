@@ -53,9 +53,9 @@ export default function ShowroomPage() {
         gsap.fromTo(heroImgRef.current,
           { clipPath: "inset(0% 4% 0% 4% round 14px)" },
           { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none",
-            scrollTrigger: { trigger: heroImgRef.current, start: "top 75%", end: "top 15%", scrub: true } });
+            scrollTrigger: { trigger: heroImgRef.current, start: "top 75%", end: "top 15%", scrub: 1 } });
         gsap.fromTo(heroImgRef.current.querySelector("img"), { scale: 1.08 }, { scale: 1, ease: "none",
-          scrollTrigger: { trigger: heroImgRef.current, start: "top bottom", end: "bottom top", scrub: true } });
+          scrollTrigger: { trigger: heroImgRef.current, start: "top bottom", end: "bottom top", scrub: 1 } });
       }
       if (infoRef.current) {
         infoRef.current.querySelectorAll(".showroom-info-item").forEach((item, i) => {
@@ -199,8 +199,6 @@ export default function ShowroomPage() {
         </div>
       </section>
 
-      <CollectionsContent />
-
       {/* Walkthrough */}
       <section id="walkthrough" className="sr-walk">
         <div style={{ maxWidth: "var(--max)", margin: "0 auto" }}>
@@ -217,6 +215,8 @@ export default function ShowroomPage() {
           <ShowroomWalkthrough />
         </div>
       </section>
+
+      <CollectionsContent />
 
       {/* Info: Address, Hours, Contact */}
       <section style={{ background: "var(--bg)", padding: "clamp(80px, 10vw, 128px) var(--pad)", borderBottom: "1px solid var(--gold-border)" }}>
