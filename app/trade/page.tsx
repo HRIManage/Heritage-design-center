@@ -85,6 +85,7 @@ const whoFor = [
   "Builders",
   "Contractors",
   "Custom home builders",
+  "Interior designers",
 ];
 
 export default function TradePage() {
