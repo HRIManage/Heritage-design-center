@@ -41,8 +41,8 @@ const categories = [
     titleItalic: "Built for Every Day.",
     intro: "The countertop is the surface you touch every day. We carry the full range, from engineered quartz that performs without maintenance to natural stone with a character that only improves with time.",
     body: "We stock samples from five countertop brands in the showroom including quartz, marble, quartzite, granite, and butcher block. Every sample is available in person so you can see how the material looks in real light before committing. We also offer a measure-and-quote service for all slab materials.",
-    image: "/showroom-quartz-samples.jpg",
-    imageAlt: "Caesarstone, Daltile ONE Quartz, Infinity StoneWorks and Cambria quartz samples in the Heritage showroom",
+    image: "/showroom-waterfall-island.jpg",
+    imageAlt: "Waterfall quartz island with oak cabinetry in the Heritage showroom",
     brands: [
       { label: "MSI Surfaces", href: "https://www.msisurfaces.com/", note: "Quartz, marble, quartzite, granite" },
       { label: "Cambria", href: "https://www.cambriausa.com/", note: "American-made quartz, lifetime warranty" },
@@ -67,8 +67,8 @@ const categories = [
     titleItalic: "Character.",
     intro: "Tile is the layer of your design that adds the most visual texture and personality. From handmade Zellige to large-format stone slab, our tile library covers every application: backsplash, floor, shower, and feature wall.",
     body: "We partner with MSI Surfaces, one of the most comprehensive tile and stone distributors in North America. Their catalog covers glazed ceramic, porcelain, natural stone, mosaic, and specialty formats. Samples of our most-specified collections are available to view in the showroom.",
-    image: "/showroom-shower-panels.jpg",
-    imageAlt: "Marble-look wall panel samples and a tub surround in the Heritage showroom",
+    image: "/showroom-tile-flooring.jpg",
+    imageAlt: "MSI tile collections and Everlife flooring displays in the Heritage showroom",
     brands: [
       { label: "MSI Surfaces", href: "https://www.msisurfaces.com/", note: "Ceramic, porcelain, natural stone, mosaic" },
     ],

@@ -13,7 +13,8 @@ const PHONE_URL = "tel:+13605573441";
 const ROOMS = [
   { src: "/hero-showroom.jpg", label: "Showroom Floor", alt: "Lectus and Showplace kitchen displays on the Heritage showroom floor", pos: "center" },
   { src: "/showroom-lectus-kitchen.jpg", label: "Lectus Kitchen", alt: "Lectus Cabinetry kitchen display with sage upper cabinets", pos: "center 60%" },
-  { src: "/showroom-walnut-bar.jpg", label: "Walnut Bar", alt: "Walnut bar cabinetry display with wine storage", pos: "center 55%" },
+  { src: "/showroom-showplace-full.jpg", label: "Showplace Kitchen", alt: "Showplace Cabinetry kitchen display with a waterfall island and gold bar stools", pos: "center 50%" },
+  { src: "/showroom-walnut-bar.jpg", label: "KCD Cabinetry", alt: "KCD walnut cabinetry display with wine storage", pos: "center 55%" },
   { src: "/showroom-rustic-oak.jpg", label: "Rustic Oak Kitchen", alt: "Rustic oak cabinetry display with under-cabinet lighting", pos: "center 55%" },
   { src: "/showroom-vanity-side.jpg", label: "Bath Vanity", alt: "Oak double bath vanity with brass fixtures and gold mirrors", pos: "center 55%" },
   { src: "/showroom-showers.jpg", label: "Shower Displays", alt: "Two glass walk-in shower displays, one with gold fixtures and one with matte black", pos: "center 62%" },

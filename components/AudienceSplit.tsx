@@ -225,7 +225,7 @@ export default function AudienceSplit() {
         <article className="aud-card is-home aud-reveal">
           <div className="aud-photo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/showroom-lectus-kitchen.jpg" alt="Lectus Cabinetry kitchen display in the Heritage showroom" loading="lazy" decoding="async" style={{ objectPosition: "35% center" }} />
+            <img src="/homeowner-consultation.jpg" alt="A Heritage designer showing cabinet door samples to a couple" loading="lazy" decoding="async" style={{ objectPosition: "center 40%" }} />
             <span className="aud-kicker">Residential</span>
             <span className="aud-num" aria-hidden="true">01</span>
           </div>
@@ -249,7 +249,7 @@ export default function AudienceSplit() {
         <article className="aud-card is-trade aud-reveal">
           <div className="aud-photo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/showroom-door-samples.jpg" alt="Showplace Cabinetry door style and finish samples in the Heritage showroom" loading="lazy" decoding="async" style={{ objectPosition: "center top" }} />
+            <img src="/trade-walkthrough.jpg" alt="A Heritage team member walking a contractor through the showroom" loading="lazy" decoding="async" style={{ objectPosition: "center 30%" }} />
             <span className="aud-kicker">Trade Partner</span>
             <span className="aud-num" aria-hidden="true">02</span>
           </div>

@@ -20,7 +20,7 @@ const cards = [
   {
     category: "Countertops",
     description: "Quartz, marble, quartzite, granite, and butcher block from the industry's most trusted names.",
-    image: "/showroom-quartz-samples.jpg",
+    image: "/showroom-cambria-island.jpg",
     bg: "#211d19",
     light: true,
     href: "/showroom#countertops",
@@ -28,7 +28,7 @@ const cards = [
   {
     category: "Tile & Stone",
     description: "Floor, wall, backsplash, and shower tile in every style from classic subway to bold statement.",
-    image: "/tile-blue.jpg",
+    image: "/showroom-tile-flooring.jpg",
     bg: "#0d1a2e",
     light: true,
     href: "/showroom#tile",
@@ -206,6 +206,58 @@ export default function CollectionsScroll() {
         @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
           .cscroll-glass { background: rgba(20,18,15,0.62); }
         }
+        .cx-card { border-radius: 6px; border: 1px solid rgba(201,168,76,0.22); isolation: isolate; }
+        .cx-img {
+          position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
+          filter: blur(1.6px) saturate(0.75) brightness(0.92);
+          transform: scale(1.08);
+          transition: filter 0.9s cubic-bezier(0.16,1,0.3,1), transform 1.2s cubic-bezier(0.16,1,0.3,1);
+        }
+        .cx-shade {
+          position: absolute; inset: 0; z-index: 1; pointer-events: none;
+          background: linear-gradient(to top, rgba(10,9,8,0.78) 0%, rgba(10,9,8,0.28) 42%, rgba(10,9,8,0.08) 100%);
+          transition: background 0.7s ease;
+        }
+        .cx-body {
+          position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+          padding: clamp(18px, 1.8vw, 26px); color: #fff;
+          display: flex; flex-direction: column; align-items: flex-start;
+        }
+        .cx-num { font-family: var(--font-accent); font-style: italic; font-size: 20px; color: var(--gold); line-height: 1; margin-bottom: 8px; }
+        .cx-title {
+          font-family: var(--font-display); font-weight: 500; font-size: clamp(17px, 1.35vw, 21px);
+          letter-spacing: 0.06em; line-height: 1.2; margin: 0; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.4);
+        }
+        .cx-rule { display: block; width: 28px; height: 1px; background: var(--gold); margin: 12px 0 0; transition: width 0.7s cubic-bezier(0.16,1,0.3,1); }
+        .cx-desc, .cx-more {
+          max-height: 0; opacity: 0; overflow: hidden; transform: translateY(10px);
+          transition: max-height 0.7s cubic-bezier(0.16,1,0.3,1), opacity 0.5s ease, transform 0.6s cubic-bezier(0.16,1,0.3,1), margin 0.6s ease;
+        }
+        .cx-desc { font-size: 15px; line-height: 1.6; color: rgba(250,250,248,0.92); max-width: 34ch; margin: 0; }
+        .cx-more { font-size: 12.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+        .cx-card:hover .cx-img, .cx-card:focus-visible .cx-img { filter: none; transform: scale(1.02); }
+        .cx-card:hover .cx-shade, .cx-card:focus-visible .cx-shade {
+          background: linear-gradient(to top, rgba(10,9,8,0.86) 0%, rgba(10,9,8,0.55) 50%, rgba(10,9,8,0.35) 100%);
+        }
+        .cx-card:hover .cx-rule, .cx-card:focus-visible .cx-rule { width: 64px; }
+        .cx-card:hover .cx-desc, .cx-card:focus-visible .cx-desc { max-height: 140px; opacity: 1; transform: none; margin-top: 14px; transition-delay: 0.12s; }
+        .cx-card:hover .cx-more, .cx-card:focus-visible .cx-more { max-height: 30px; opacity: 1; transform: none; margin-top: 14px; transition-delay: 0.2s; }
+        .cx-card:hover { border-color: rgba(201,168,76,0.6); }
+        @media (hover: hover) {
+          .cscroll-track:hover .cx-card:not(:hover) .cx-body { padding: 16px; }
+          .cscroll-track:hover .cx-card:not(:hover) .cx-title { font-size: 14px; letter-spacing: 0.02em; }
+        }
+        .cx-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+        @media (hover: none) {
+          .cx-img { filter: saturate(0.9); transform: none; }
+          .cx-desc { max-height: none; opacity: 1; transform: none; margin-top: 10px; font-size: 14px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .cx-img, .cx-desc, .cx-more, .cx-rule { transition: none; }
+        }
+        @media (max-width: 767px) {
+          .cscroll-track .cscroll-card { flex: none !important; height: 220px !important; }
+        }
         @media (min-width: 768px) {
           .cscroll-track .cscroll-card {
             height: 380px !important;
@@ -222,56 +274,28 @@ export default function CollectionsScroll() {
         className="cscroll-track flex flex-col md:flex-row gap-3 w-full max-w-[var(--max)] mx-auto px-[var(--pad)] pb-14 select-none"
         style={{ cursor: "default" }}
       >
-        {cards.map((card) => (
+        {cards.map((card, i) => (
           <div
             key={card.category}
-            className="cscroll-card relative overflow-hidden flex flex-col justify-between group h-[240px] md:h-[380px] rounded-lg border border-[var(--gold-border)]"
+            className="cscroll-card cx-card relative overflow-hidden group h-[240px] md:h-[380px]"
             style={{ background: card.bg, cursor: "pointer" }}
             onClick={() => { window.location.href = card.href; }}
             role="link"
             tabIndex={0}
+            aria-label={`${card.category}: ${card.description}`}
             onKeyDown={(e) => { if (e.key === "Enter") window.location.href = card.href; }}
           >
-            {/* Hover: top gold bar */}
-            <div className="absolute top-0 left-0 right-0 h-[2px] bg-[var(--gold)] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 z-20" />
+            {/* Photo: soft and muted at rest, crisp on hover */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={card.image} alt="" draggable={false} loading="lazy" decoding="async" className="cx-img" />
+            <div className="cx-shade" aria-hidden="true" />
 
-            {/* Shimmer sweep on hover */}
-            <div className="cscroll-shimmer" aria-hidden="true" />
-
-            {/* Light glass sheen across the photo */}
-            <div className="cscroll-sheen absolute inset-0 z-[8] pointer-events-none" aria-hidden="true" />
-
-            {/* Description on a frosted glass panel, revealed on hover */}
-            <p
-              className="cscroll-glass cscroll-desc relative z-10 m-4 mb-0 p-5 font-body text-[15px] md:text-[16px] leading-[1.6] max-w-[300px] opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-500"
-              style={{ color: "#fff", fontWeight: 400 }}
-            >
-              {card.description}
-            </p>
-
-            {/* Photo — full card, two separate fades to avoid midpoint line */}
-            <div className="absolute inset-0">
-              <img
-                src={card.image}
-                alt={card.category}
-                draggable={false}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out"
-              />
-              {/* Soft shadow at the bottom only, so the photo stays clear */}
-              <div
-                className="absolute inset-0"
-                style={{ background: "linear-gradient(to top, rgba(10,9,8,0.35) 0%, transparent 30%)" }}
-              />
-            </div>
-
-            {/* Category label */}
-            <div className="relative z-10 p-5 pt-0">
-              <span className="cscroll-glass cscroll-label inline-flex items-center gap-2 font-body text-[13px] md:text-[13px] tracking-[0.16em] uppercase font-bold px-[14px] py-[10px] max-w-full">
-                <span className="cscroll-dot" aria-hidden="true" />
-                {card.category}
-              </span>
+            <div className="cx-body">
+              <span className="cx-num">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="cx-title">{card.category}</h3>
+              <span className="cx-rule" aria-hidden="true" />
+              <p className="cx-desc">{card.description}</p>
+              <span className="cx-more">Explore <span aria-hidden="true">→</span></span>
             </div>
           </div>
         ))}

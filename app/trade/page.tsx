@@ -9,7 +9,7 @@ const PHONE_URL = "tel:+13605573441";
 const roles = [
   {
     who: "You",
-    photo: "/showroom-reception.jpg",
+    photo: "/consultation-designer.jpg",
     title: "Bring the Client",
     body: "Send your client to our showroom, or come in together. You keep the project, the contract, and the relationship.",
   },
@@ -21,7 +21,7 @@ const roles = [
   },
   {
     who: "You",
-    photo: "/partner-showplace-beamed-kitchen.jpg",
+    photo: "/showroom-lectus-detail.jpg",
     title: "Handle the Billing",
     body: "You present the pricing and bill your client as part of your contract, so the client stays yours from start to finish.",
   },
@@ -85,6 +85,7 @@ const whoFor = [
   "Builders",
   "Contractors",
   "Custom home builders",
+  "Interior designers",
 ];
 
 export default function TradePage() {
@@ -116,7 +117,7 @@ export default function TradePage() {
           </div>
           <figure className="ph2-media">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/hero-showroom-floor.jpg" alt="Lectus and Showplace kitchen displays on the Heritage showroom floor" fetchPriority="high" />
+            <img src="/trade-walkthrough.jpg" alt="A Heritage team member walking a contractor through the showroom" fetchPriority="high" style={{ objectPosition: "55% center" }} />
             <figcaption className="ph2-card">
               <span className="ph2-card-kicker">For trade partners</span>
               <ul>
@@ -203,7 +204,7 @@ export default function TradePage() {
             <div className="pg-strip" style={{ marginBottom: "clamp(36px, 4.5vw, 56px)" }}>
               <figure>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/partner-merit-marble-kitchen.jpg" alt="Finished kitchen with Merit Cabinetry and a marble backsplash" loading="lazy" decoding="async" />
+                <img src="/showroom-waterfall-island.jpg" alt="Waterfall quartz island with oak cabinetry and a black hood in the Heritage showroom" loading="lazy" decoding="async" />
               </figure>
               <figure>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
