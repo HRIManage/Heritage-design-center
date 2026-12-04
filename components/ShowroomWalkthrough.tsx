@@ -10,7 +10,7 @@ const STOPS = [
   { src: "/showroom-showplace-full.jpg", name: "Showplace Kitchen", note: "Light oak shaker cabinets, a black hood and a waterfall quartz island.", pos: "center 55%" },
   { src: "/showroom-walnut-bar.jpg", name: "KCD Cabinetry", note: "KCD walnut cabinetry with wine storage and brass fixtures.", pos: "center" },
   { src: "/showroom-rustic-oak.jpg", name: "Rustic Oak Kitchen", note: "Character oak with under-cabinet and toe-kick lighting.", pos: "center" },
-  { src: "/showroom-vanity.jpg", name: "Bath Vanity", note: "A double vanity with a tall center tower and brass faucets.", pos: "center" },
+  { src: "/showroom-bath-vanity.jpg", name: "Bath Vanity", note: "A light oak double vanity with a tall center tower, brass hardware and gold mirrors.", pos: "center" },
   { src: "/showroom-showers.jpg", name: "Shower Displays", note: "Two walk-in showers side by side: brushed gold fixtures on stacked tile, and matte black on stone-look panels.", pos: "center 60%" },
   { src: "/showroom-shower-panels.jpg", name: "Shower Wall Panels", note: "Marble-look wall panels in Calacatta Golden Mist, Glacier Statuary, Quebec Onyx and more, shown around a tub and shower.", pos: "center 45%" },
   { src: "/showroom-quartz-samples.jpg", name: "Countertop Library", note: "Quartz samples from Daltile ONE Quartz, Infinity StoneWorks and Cambria.", pos: "center 35%" },

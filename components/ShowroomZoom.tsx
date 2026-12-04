@@ -62,7 +62,7 @@ export default function ShowroomZoom() {
         ))}
         <figure className="zg-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/showroom-showplace-full.jpg" alt="Showplace Cabinetry kitchen display with a waterfall quartz island" loading="lazy" decoding="async" />
+          <img src="/hero-showroom-floor.jpg" alt="Showplace and Lectus kitchen displays on the Heritage showroom floor, with a marble waterfall island and gold bar stools" loading="lazy" decoding="async" />
           <div className="zg-text">
             <span className="eyebrow">Inside the Showroom</span>
             <h2>A Space Built for <em>Discovery.</em></h2>

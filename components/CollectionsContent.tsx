@@ -16,8 +16,8 @@ const categories = [
     titleItalic: "a Lifetime.",
     intro: "The cabinet is the backbone of any kitchen or bath design. We carry four trusted cabinet lines, each at a different price point and lead time, so every project has an option that fits without compromise.",
     body: "All of our cabinet lines ship with plywood box construction, soft-close hinges and slides, and dovetail drawer boxes as standard. Door styles range from classic five-piece shaker to flat-panel slab to raised panel traditional, in hundreds of painted and stained finishes.",
-    image: "/showroom-door-samples.jpg",
-    imageAlt: "Showplace Cabinetry door style and finish samples in the Heritage showroom",
+    image: "/showroom-oak-cabinetry.jpg",
+    imageAlt: "Rustic oak Shaker cabinetry with under-cabinet lighting in the Heritage showroom",
     brands: [
       { label: "KCD Cabinetry", href: "https://www.kcdus.com/", note: "Stock to semi-custom" },
       { label: "Lectus Cabinetry", href: "https://www.lectuscabinets.com/", note: "Semi-custom, fast lead times" },
@@ -206,6 +206,7 @@ export default function CollectionsContent() {
           box-shadow: 0 2px 6px rgba(15,14,13,0.06), 0 26px 56px -20px rgba(15,14,13,0.35);
         }
         .cc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .cc-photo img[src="/showroom-oak-cabinetry.jpg"] { object-position: 66% 40%; }
         .cc-photo::after {
           content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
           box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), inset 0 0 0 1px rgba(255,255,255,0.12);

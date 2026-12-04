@@ -22,7 +22,7 @@ const projects = [
   { src: "/showroom-lectus-kitchen.jpg", title: "Lectus Kitchen", line: "Sage slab doors over dark wood-grain bases", cat: "Showroom" },
   { src: "/showroom-walnut-bar.jpg", title: "KCD Walnut Bar", line: "Walnut cabinetry with wine storage and brass", cat: "Showroom" },
   { src: "/showroom-rustic-oak.jpg", title: "Rustic Oak Kitchen", line: "Character oak with warm under-cabinet lighting", cat: "Showroom" },
-  { src: "/showroom-vanity.jpg", title: "Double Vanity", line: "A tall center tower and brass faucets", cat: "Showroom" },
+  { src: "/showroom-bath-vanity.jpg", title: "Double Vanity", line: "A tall center tower and brass faucets", cat: "Showroom" },
   { src: "/showroom-showers.jpg", title: "Shower Displays", line: "Brushed gold and matte black, side by side", cat: "Showroom" },
 ];
 

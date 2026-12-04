@@ -1,3 +1,4 @@
+import HomeSectionFlow from "@/components/HomeSectionFlow";
 import NavBar from "@/components/NavBar";
 import HeroSection from "@/components/HeroSection";
 import CollectionsScroll from "@/components/CollectionsScroll";
@@ -79,6 +80,7 @@ export default async function Home() {
       <LeadCapture />
 
       </main>
+      <HomeSectionFlow />
       <SiteFooter />
     </>
   );
