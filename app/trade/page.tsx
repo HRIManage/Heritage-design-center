@@ -9,7 +9,7 @@ const PHONE_URL = "tel:+13605573441";
 const roles = [
   {
     who: "You",
-    photo: "/showroom-reception.jpg",
+    photo: "/consultation-designer.jpg",
     title: "Bring the Client",
     body: "Send your client to our showroom, or come in together. You keep the project, the contract, and the relationship.",
   },
@@ -117,7 +117,7 @@ export default function TradePage() {
           </div>
           <figure className="ph2-media">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/hero-showroom-floor.jpg" alt="Lectus and Showplace kitchen displays on the Heritage showroom floor" fetchPriority="high" />
+            <img src="/trade-walkthrough.jpg" alt="A Heritage team member walking a contractor through the showroom" fetchPriority="high" style={{ objectPosition: "55% center" }} />
             <figcaption className="ph2-card">
               <span className="ph2-card-kicker">For trade partners</span>
               <ul>

@@ -19,7 +19,7 @@ const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27
 const steps = [
   {
     num: "01",
-    photo: { src: "/showroom-reception.jpg", alt: "Reception and lounge at the Heritage Design Center showroom" },
+    photo: { src: "/consultation-designer.jpg", alt: "A Heritage designer reviewing cabinet door and countertop samples with a couple" },
     title: "Book a Free Consultation",
     badge: "30–60 min · Free · No commitment",
     body: "Schedule your appointment online or give us a call. We block 30 to 60 minutes to hear about your project, your timeline, and what you want your space to feel like. Come with inspiration photos and rough dimensions, or come with nothing at all. We know how to get a project started.",

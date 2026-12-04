@@ -18,7 +18,8 @@
   --text-mid: #1e1b18;
   --text-dim: #2E2A26;
   --text-faint: #4A4540;
-  --font-display: 'Cormorant Garamond', serif;
+  --font-display: 'Cinzel', 'Cormorant Garamond', serif;
+  --font-accent: 'Cormorant Garamond', serif;
   --font-body: 'Jost', sans-serif;
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   --max: 1360px;
@@ -878,7 +879,7 @@ a.pill.brand:hover {
   align-items: flex-start;
 }
 .audience-col .num {
-  font-family: var(--font-display);
+  font-family: var(--font-accent);
   font-size: 72px;
   font-weight: 400;
   color: var(--gold);
@@ -1268,7 +1269,7 @@ footer {
   box-shadow: 0 0 0 6px rgba(201,168,76,0.08);
 }
 .process-step .num {
-  font-family: var(--font-display);
+  font-family: var(--font-accent);
   font-style: italic;
   font-size: 17px;
   letter-spacing: 0.12em;
@@ -1383,7 +1384,7 @@ footer {
   margin: 0 auto;
 }
 .why-item .why-num {
-  font-family: var(--font-display);
+  font-family: var(--font-accent);
   font-style: italic;
   font-size: 28px;
   color: var(--gold);
@@ -1453,7 +1454,7 @@ footer {
 }
 .showroom-features .tick {
   color: var(--gold);
-  font-family: var(--font-display);
+  font-family: var(--font-accent);
   font-size: 20px;
   font-style: italic;
 }
@@ -1510,7 +1511,7 @@ footer {
   gap: 20px;
   align-items: center;
 }
-.ss-features .tick { color: var(--gold); font-family: var(--font-display); font-size: 20px; font-style: italic; }
+.ss-features .tick { color: var(--gold); font-family: var(--font-accent); font-size: 20px; font-style: italic; }
 .ss-features .label { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text); font-weight: 500; }
 
 .ss-stack { position: relative; padding: 0 8px 8px; margin-top: clamp(56px, 7vw, 88px); }
@@ -1849,7 +1850,7 @@ footer {
 }
 .proc-stat-item:last-child { border-right: 0; }
 .proc-stat-val {
-  font-family: var(--font-display);
+  font-family: var(--font-accent);
   font-size: clamp(32px, 3.8vw, 48px);
   font-weight: 400;
   color: var(--gold);
@@ -1882,7 +1883,7 @@ footer {
   border-bottom-color: var(--gold);
 }
 .proc-entry-num {
-  font-family: var(--font-display);
+  font-family: var(--font-accent);
   font-style: italic;
   font-size: clamp(64px, 7vw, 88px);
   color: var(--gold);
@@ -2007,7 +2008,7 @@ footer {
 }
 .proc-deliver-item:hover { background: var(--bg-surface); }
 .proc-deliver-num {
-  font-family: var(--font-display);
+  font-family: var(--font-accent);
   font-style: italic;
   font-size: 22px;
   color: var(--gold);
@@ -2268,7 +2269,7 @@ footer {
 .page-cta-watermark {
   position: absolute;
   bottom: -40px; right: -20px;
-  font-family: var(--font-display);
+  font-family: var(--font-accent);
   font-style: italic;
   font-size: clamp(160px, 20vw, 300px);
   font-weight: 500;
@@ -2522,7 +2523,7 @@ body.has-promo .page-hero-inner {
 .process-page-step:nth-child(2n) { border-right: 0; }
 .process-page-step:nth-last-child(-n+2) { border-bottom: 0; }
 .process-page-step .step-num {
-  font-family: var(--font-display);
+  font-family: var(--font-accent);
   font-style: italic;
   font-size: 56px;
   color: var(--gold);
@@ -3031,7 +3032,7 @@ body.has-promo .page-hero-inner {
   background: var(--gold-border-strong);
 }
 .lc-card-num {
-  font-family: var(--font-display);
+  font-family: var(--font-accent);
   font-style: italic;
   font-size: 14px;
   color: var(--gold);
@@ -3075,7 +3076,7 @@ body.has-promo .page-hero-inner {
 }
 .lc-check {
   color: var(--gold);
-  font-family: var(--font-display);
+  font-family: var(--font-accent);
   font-style: italic;
   font-size: 16px;
   flex-shrink: 0;
@@ -3134,7 +3135,7 @@ body.has-promo .page-hero-inner {
   padding-left: clamp(32px, 5vw, 72px);
 }
 .testi-mark {
-  font-family: var(--font-display);
+  font-family: var(--font-accent);
   font-style: italic;
   font-size: clamp(72px, 9vw, 120px);
   color: var(--gold);
@@ -3144,7 +3145,7 @@ body.has-promo .page-hero-inner {
   user-select: none;
 }
 .testi-quote {
-  font-family: var(--font-display);
+  font-family: var(--font-accent);
   font-size: clamp(22px, 2.6vw, 30px);
   color: var(--text);
   line-height: 1.45;
@@ -3488,7 +3489,7 @@ html { -webkit-overflow-scrolling: touch; }
   margin-top: 56px;
 }
 .trade-benefit { display: grid; grid-template-columns: 28px 1fr; gap: 14px; align-items: start; }
-.trade-check { color: var(--gold); font-family: var(--font-display); font-style: italic; font-size: 22px; line-height: 1.2; }
+.trade-check { color: var(--gold); font-family: var(--font-accent); font-style: italic; font-size: 22px; line-height: 1.2; }
 .trade-benefit h3 {
   font-size: 15px;
   letter-spacing: 0.12em;
@@ -3964,7 +3965,7 @@ html { -webkit-overflow-scrolling: touch; }
 }
 .pg-step-num {
   position: absolute; left: clamp(18px, 2.2vw, 30px); bottom: clamp(6px, 1vw, 12px); z-index: 1;
-  font-family: var(--font-display); font-style: italic; font-size: clamp(72px, 8vw, 128px); line-height: 1;
+  font-family: var(--font-accent); font-style: italic; font-size: clamp(72px, 8vw, 128px); line-height: 1;
   color: var(--gold); text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 }
 .pg-step-kicker { display: block; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
@@ -3996,7 +3997,7 @@ html { -webkit-overflow-scrolling: touch; }
 .pg-item:nth-child(odd) { padding-right: clamp(20px, 3vw, 40px); }
 .pg-item:nth-child(even) { padding-left: clamp(20px, 3vw, 40px); border-left: 1px solid var(--gold-border); }
 .is-dark .pg-items, .is-dark .pg-item { border-color: rgba(250, 250, 248, 0.12); }
-.pg-item-num { display: block; font-family: var(--font-display); font-style: italic; font-size: 30px; color: var(--gold); line-height: 1; margin-bottom: 14px; }
+.pg-item-num { display: block; font-family: var(--font-accent); font-style: italic; font-size: 30px; color: var(--gold); line-height: 1; margin-bottom: 14px; }
 .pg-item h3 { font-family: var(--font-display); font-size: clamp(22px, 1.9vw, 28px); font-weight: 400; margin: 0 0 8px; color: var(--text); }
 .is-dark .pg-item h3 { color: var(--white); }
 .pg-item p { margin: 0; color: var(--text-dim); font-size: 15px; line-height: 1.7; font-weight: 400; }
@@ -4025,7 +4026,7 @@ html { -webkit-overflow-scrolling: touch; }
 .pg-card.is-dark .pg-card-body p { color: var(--white-dim); }
 .pg-list { list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .pg-list li { display: flex; gap: 14px; align-items: flex-start; font-size: 15px; }
-.pg-list li::before { content: '\2713'; color: var(--gold); font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1.1; }
+.pg-list li::before { content: '\2713'; color: var(--gold); font-family: var(--font-accent); font-style: italic; font-size: 18px; line-height: 1.1; }
 .pg-card .btn { margin-top: auto; width: fit-content; }
 .pg-card.is-dark .btn-outline-gold { color: var(--gold); }
 .pg-card.is-dark .btn-outline-gold:hover { color: #0f0e0d; }
@@ -4277,3 +4278,11 @@ html { -webkit-overflow-scrolling: touch; }
 .ct-way.is-gold .ct-way-note { color: #e2c879; font-weight: 500; }
 @media (max-width: 960px) { .ct-ways { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .ct-ways { grid-template-columns: 1fr; } }
+
+/* ---------- Brand type: Cinzel headings like the logo, Cormorant for italic accents ---------- */
+:is(h1, h2, h3, h4, h5, h6) em,
+:is(h1, h2, h3, h4, h5, h6) .italic,
+.pg-note p em, .fpx-cta em, .tx em,
+.font-serif { font-family: var(--font-accent); }
+:is(h1, h2, h3, h4, h5, h6) em { font-size: 1.12em; line-height: 0.95; letter-spacing: 0; }
+.ct-way-val { font-family: var(--font-body); font-weight: 400; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.4; letter-spacing: 0.01em; }
