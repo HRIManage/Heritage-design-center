@@ -20,7 +20,7 @@ const cards = [
   {
     category: "Countertops",
     description: "Quartz, marble, quartzite, granite, and butcher block from the industry's most trusted names.",
-    image: "/showroom-quartz-samples.jpg",
+    image: "/showroom-cambria-island.jpg",
     bg: "#211d19",
     light: true,
     href: "/showroom#countertops",
@@ -28,7 +28,7 @@ const cards = [
   {
     category: "Tile & Stone",
     description: "Floor, wall, backsplash, and shower tile in every style from classic subway to bold statement.",
-    image: "/tile-blue.jpg",
+    image: "/showroom-tile-flooring.jpg",
     bg: "#0d1a2e",
     light: true,
     href: "/showroom#tile",

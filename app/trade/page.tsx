@@ -21,7 +21,7 @@ const roles = [
   },
   {
     who: "You",
-    photo: "/partner-showplace-beamed-kitchen.jpg",
+    photo: "/showroom-lectus-detail.jpg",
     title: "Handle the Billing",
     body: "You present the pricing and bill your client as part of your contract, so the client stays yours from start to finish.",
   },
@@ -204,7 +204,7 @@ export default function TradePage() {
             <div className="pg-strip" style={{ marginBottom: "clamp(36px, 4.5vw, 56px)" }}>
               <figure>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/partner-merit-marble-kitchen.jpg" alt="Finished kitchen with Merit Cabinetry and a marble backsplash" loading="lazy" decoding="async" />
+                <img src="/showroom-waterfall-island.jpg" alt="Waterfall quartz island with oak cabinetry and a black hood in the Heritage showroom" loading="lazy" decoding="async" />
               </figure>
               <figure>
                 {/* eslint-disable-next-line @next/next/no-img-element */}

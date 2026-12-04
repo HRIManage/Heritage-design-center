@@ -43,7 +43,7 @@ const steps = [
   },
   {
     num: "04",
-    photo: { src: "/partner-merit-farmhouse-kitchen.jpg", alt: "Finished kitchen with Merit Cabinetry walnut lower cabinets and painted uppers" },
+    photo: { src: "/showroom-walnut-detail.jpg", alt: "Walnut cabinetry with wine storage, quartz counters and a brushed gold faucet in the Heritage showroom" },
     title: "We Supply Everything",
     badge: "4–8 weeks · Coordinated delivery",
     body: "From cabinetry to countertops to the last piece of hardware, we source, coordinate, and deliver every specified material. One vendor. One contact. One delivery schedule coordinated directly with your contractor so the right materials arrive at the right time. Nothing falls through the cracks.",
@@ -284,7 +284,7 @@ export default function ProcessPage() {
             <article className="pg-card pg-reveal">
               <div className="pg-card-photo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/partner-showplace-marble-island.jpg" alt="Showplace Cabinetry kitchen with a marble waterfall island" loading="lazy" decoding="async" style={{ objectPosition: "center 55%" }} />
+                <img src="/showroom-showplace-full.jpg" alt="Showplace Cabinetry kitchen display with a waterfall island in the Heritage showroom" loading="lazy" decoding="async" style={{ objectPosition: "center 45%" }} />
                 <span className="pg-card-tag">Homeowners</span>
               </div>
               <div className="pg-card-body">
@@ -309,7 +309,7 @@ export default function ProcessPage() {
             <article className="pg-card is-dark pg-reveal">
               <div className="pg-card-photo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/partner-showplace-open-kitchen.jpg" alt="Large open kitchen with Showplace Cabinetry and a seated island" loading="lazy" decoding="async" style={{ objectPosition: "center 55%" }} />
+                <img src="/showroom-cambria-island.jpg" alt="Waterfall island and wood cabinetry beside a Cambria sample display in the Heritage showroom" loading="lazy" decoding="async" style={{ objectPosition: "center 40%" }} />
                 <span className="pg-card-tag">Builders &amp; Contractors</span>
               </div>
               <div className="pg-card-body">

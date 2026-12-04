@@ -7,7 +7,7 @@ const STOPS = [
   { src: "/showroom-reception.jpg", name: "Reception & Lounge", note: "Start here. Settle in and meet your designer before you explore.", pos: "center" },
   { src: "/hero-showroom.jpg", name: "Showroom Floor", note: "Full kitchen builds from Lectus and Showplace, side by side.", pos: "center" },
   { src: "/showroom-lectus-kitchen.jpg", name: "Lectus Kitchen", note: "Sage slab-door uppers over dark wood-grain base cabinets.", pos: "center 60%" },
-  { src: "/showroom-showplace-kitchen.jpg", name: "Showplace Kitchen", note: "Light oak shaker cabinets, a black hood and a waterfall quartz island.", pos: "center 65%" },
+  { src: "/showroom-showplace-full.jpg", name: "Showplace Kitchen", note: "Light oak shaker cabinets, a black hood and a waterfall quartz island.", pos: "center 55%" },
   { src: "/showroom-walnut-bar.jpg", name: "KCD Cabinetry", note: "KCD walnut cabinetry with wine storage and brass fixtures.", pos: "center" },
   { src: "/showroom-rustic-oak.jpg", name: "Rustic Oak Kitchen", note: "Character oak with under-cabinet and toe-kick lighting.", pos: "center" },
   { src: "/showroom-vanity.jpg", name: "Bath Vanity", note: "A double vanity with a tall center tower and brass faucets.", pos: "center" },
@@ -16,6 +16,7 @@ const STOPS = [
   { src: "/showroom-quartz-samples.jpg", name: "Countertop Library", note: "Quartz samples from Caesarstone, Daltile ONE Quartz, Infinity StoneWorks and Cambria.", pos: "center 35%" },
   { src: "/showroom-door-samples.jpg", name: "Cabinet Door Wall", note: "Showplace door styles and finishes to compare in your hand.", pos: "center" },
   { src: "/showroom-hardware-wall.jpg", name: "Hardware Wall", note: "Jeffrey Alexander pulls and knobs in every finish.", pos: "center 30%" },
+  { src: "/showroom-tile-flooring.jpg", name: "Tile & Flooring Wall", note: "MSI tile collections and Everlife luxury vinyl tile, displayed by the front windows.", pos: "center" },
   { src: "/showroom-flooring.jpg", name: "Flooring Samples", note: "Wayne Parc Reserve and Everlife flooring on display.", pos: "center" },
 ];
 
