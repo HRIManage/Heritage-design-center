@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -11,7 +11,7 @@ const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27
 const categories = [
   {
     id: "cabinetry",
-    eyebrow: "01 — Cabinetry",
+    label: "Cabinetry",
     title: "Built to Last",
     titleItalic: "a Lifetime.",
     intro: "The cabinet is the backbone of any kitchen or bath design. We carry four trusted cabinet lines, each at a different price point and lead time, so every project has an option that fits without compromise.",
@@ -36,7 +36,7 @@ const categories = [
   },
   {
     id: "countertops",
-    eyebrow: "02 — Countertops",
+    label: "Countertops",
     title: "Surfaces You Live On,",
     titleItalic: "Built for Every Day.",
     intro: "The countertop is the surface you touch every day. We carry the full range, from engineered quartz that performs without maintenance to natural stone with a character that only improves with time.",
@@ -46,7 +46,6 @@ const categories = [
     brands: [
       { label: "MSI Surfaces", href: "https://www.msisurfaces.com/", note: "Quartz, marble, quartzite, granite" },
       { label: "Cambria", href: "https://www.cambriausa.com/", note: "American-made quartz, lifetime warranty" },
-      { label: "Caesarstone", href: "https://www.caesarstoneus.com", note: "Premium quartz, 40+ colors" },
       { label: "Vicostone", href: "https://us.vicostone.com/", note: "Engineered quartz, natural aesthetics" },
       { label: "Jaaron Wood Countertops", href: "https://www.jaaronwoodcountertops.com/", note: "Custom butcher block & hardwood" },
     ],
@@ -62,7 +61,7 @@ const categories = [
   },
   {
     id: "tile",
-    eyebrow: "03 — Tile & Stone",
+    label: "Tile & Stone",
     title: "Texture, Pattern,",
     titleItalic: "Character.",
     intro: "Tile is the layer of your design that adds the most visual texture and personality. From handmade Zellige to large-format stone slab, our tile library covers every application: backsplash, floor, shower, and feature wall.",
@@ -84,7 +83,7 @@ const categories = [
   },
   {
     id: "hardware",
-    eyebrow: "04 — Fixtures & Hardware",
+    label: "Fixtures & Hardware",
     title: "The Details That",
     titleItalic: "Define a Space.",
     intro: "Hardware is what the hand touches every time someone uses the space, and the easiest way to shift a design from good to exceptional. We carry the full Top Knobs catalog and Jeffrey Alexander's decorative hardware collection, giving you thousands of options across every finish and style.",
@@ -107,7 +106,7 @@ const categories = [
   },
   {
     id: "bath",
-    eyebrow: "05 — Shower & Bath",
+    label: "Shower & Bath",
     title: "Your Personal Retreat,",
     titleItalic: "Designed Right.",
     intro: "A well-designed bathroom functions as both a practical space and a private retreat. We design bath spaces from the ground up: shower layout, tile selection, vanity, plumbing fixtures, and every finish in between.",
@@ -127,52 +126,142 @@ const categories = [
   },
 ];
 
-const navLinks = [
-  { href: "#cabinetry", label: "Cabinetry" },
-  { href: "#countertops", label: "Countertops" },
-  { href: "#tile", label: "Tile & Stone" },
-  { href: "#hardware", label: "Hardware" },
-  { href: "#bath", label: "Shower & Bath" },
-];
-
-// The material collections, shown on the Showroom page (formerly the Collections page).
+// The material collections, shown on the Showroom page as one tabbed panel:
+// pick a category to see its photo, details, specs and the partner brands we carry.
 export default function CollectionsContent() {
-  const sectionsRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
+  // Links like /showroom#countertops open that tab and scroll to the section.
   useEffect(() => {
-    const root = sectionsRef.current;
+    const openFromHash = () => {
+      const i = categories.findIndex((c) => `#${c.id}` === window.location.hash);
+      if (i < 0) return;
+      setActive(i);
+      rootRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
+
+  // Soft reveal of the panel the first time it scrolls into view.
+  useEffect(() => {
+    const root = rootRef.current;
     if (!root) return;
-    if (ScrollTrigger.isTouch === 1 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      gsap.set(root.querySelectorAll(".coll-item, .coll-img"), { opacity: 1, y: 0, clipPath: "none", scale: 1 });
-      return;
-    }
+    if (ScrollTrigger.isTouch === 1 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
-      root.querySelectorAll(".collection-block").forEach((block) => {
-        const img = block.querySelector(".coll-img");
-        const items = block.querySelectorAll(".coll-item");
-        if (img) {
-          gsap.fromTo(img,
-            { clipPath: "inset(100% 0 0 0)", scale: 1.08 },
-            { clipPath: "inset(0% 0 0 0)", scale: 1, duration: 1.3, ease: "power4.inOut",
-              scrollTrigger: { trigger: block, start: "top 78%" } }
-          );
-        }
-        if (items.length) {
-          gsap.fromTo(items,
-            { y: 28, opacity: 0 },
-            { y: 0, opacity: 1, stagger: 0.09, duration: 0.8, ease: "power3.out",
-              scrollTrigger: { trigger: block, start: "top 78%" }, delay: 0.2 }
-          );
-        }
+      gsap.fromTo(".cc-reveal", { y: 40, opacity: 0 }, {
+        y: 0, opacity: 1, stagger: 0.12, duration: 1, ease: "power3.out",
+        scrollTrigger: { trigger: root, start: "top 80%", once: true },
       });
     }, root);
     return () => ctx.revert();
   }, []);
 
+  const onTabKey = (e: React.KeyboardEvent, i: number) => {
+    const n = categories.length;
+    let next = -1;
+    if (e.key === "ArrowRight") next = (i + 1) % n;
+    if (e.key === "ArrowLeft") next = (i - 1 + n) % n;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = n - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    setActive(next);
+    tabRefs.current[next]?.focus();
+  };
+
   return (
-    <div id="collections" className="coll-wrap" style={{ scrollMarginTop: 80 }}>
-      <section className="pg-sec" style={{ paddingBottom: "clamp(40px, 5vw, 64px)" }}>
-        <div className="pg-inner pg-head" style={{ marginBottom: 0 }}>
+    <div id="collections" className="cc" ref={rootRef} style={{ scrollMarginTop: 80 }}>
+      <style>{`
+        .cc { background: var(--bg); border-bottom: 1px solid var(--gold-border); padding: clamp(56px, 6vw, 88px) var(--pad); }
+        .cc-inner { max-width: var(--max); margin: 0 auto; }
+        .cc-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; margin-bottom: clamp(24px, 3vw, 36px); }
+        .cc-head .pg-lead { max-width: 46ch; margin: 0; }
+        .cc-anchor { position: relative; top: -100px; display: block; height: 0; }
+
+        .cc-tabs {
+          display: flex; gap: 6px; padding: 6px; margin-bottom: clamp(24px, 3vw, 36px);
+          border-radius: 999px; width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+          background: rgba(255,255,255,0.7);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(15,14,13,0.06), 0 10px 30px -14px rgba(15,14,13,0.25);
+        }
+        .cc-tabs::-webkit-scrollbar { display: none; }
+        .cc-tab {
+          flex: none; padding: 11px 22px; border: 0; border-radius: 999px; cursor: pointer; background: transparent;
+          font-family: var(--font-body); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+          color: var(--text-dim); transition: background 300ms var(--ease), color 300ms var(--ease), box-shadow 300ms var(--ease);
+        }
+        .cc-tab:hover { color: var(--text); }
+        .cc-tab[aria-selected="true"] { background: #171411; color: var(--white); box-shadow: 0 6px 16px -6px rgba(15,14,13,0.45); }
+        .cc-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+        .cc-panel { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(28px, 4vw, 64px); align-items: start; animation: cc-in 0.6s var(--ease) both; }
+        .cc-panel[hidden] { display: none; }
+        @keyframes cc-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        .cc-photo {
+          position: sticky; top: 110px; margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 4.4; background: #1a1714;
+          box-shadow: 0 2px 6px rgba(15,14,13,0.06), 0 26px 56px -20px rgba(15,14,13,0.35);
+        }
+        .cc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .cc-photo::after {
+          content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+          box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), inset 0 0 0 1px rgba(255,255,255,0.12);
+          background: linear-gradient(155deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 35%);
+        }
+
+        .cc-body .eyebrow { display: block; margin-bottom: 12px; }
+        .cc-title { font-family: var(--font-display); font-size: clamp(30px, 3.2vw, 44px); font-weight: 500; line-height: 1.08; margin: 0 0 18px; }
+        .cc-title em { font-style: italic; color: var(--gold-deep); font-weight: 400; }
+        .cc-intro { color: var(--text); font-size: 17px; line-height: 1.7; margin: 0 0 12px; }
+        .cc-more { color: var(--text-dim); font-size: 15.5px; line-height: 1.75; margin: 0 0 20px; }
+        .cc-body .pill-row { margin-bottom: 22px; }
+
+        .cc-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin: 0 0 26px; padding: 0; }
+        .cc-spec { padding: 12px 0; border-top: 1px solid var(--gold-border); }
+        .cc-spec dt { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-deep); font-weight: 600; margin-bottom: 4px; }
+        .cc-spec dd { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text); }
+
+        .cc-brands-label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); font-weight: 600; margin: 0 0 12px; }
+        .cc-brands { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-bottom: 24px; }
+        .cc-brand {
+          display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 12px;
+          background: rgba(255,255,255,0.75); text-decoration: none; color: var(--text);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(15,14,13,0.07), 0 8px 20px -12px rgba(15,14,13,0.28);
+          transition: transform 300ms var(--ease), box-shadow 300ms var(--ease);
+        }
+        .cc-brand:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(184,153,106,0.5), 0 14px 28px -14px rgba(15,14,13,0.35); }
+        .cc-brand:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+        .cc-brand-name { display: block; font-weight: 500; font-size: 15px; }
+        .cc-brand-note { display: block; font-size: 13.5px; color: var(--text-dim); margin-top: 2px; }
+        .cc-brand-arrow { flex: none; color: var(--gold-deep); font-size: 16px; }
+
+        .cc-why { max-width: var(--max); margin: clamp(64px, 7vw, 104px) auto 0; padding-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--gold-border); }
+        .cc-why .coll-why-grid > div:last-child {
+          background: transparent !important; border: 0 !important; gap: 10px !important;
+        }
+        .cc-why .coll-why-grid > div:last-child > div {
+          border-radius: 14px; background: rgba(255,255,255,0.75) !important;
+          box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(15,14,13,0.06), 0 12px 28px -16px rgba(15,14,13,0.3);
+        }
+        @media (max-width: 900px) {
+          .cc-panel { grid-template-columns: 1fr; }
+          .cc-photo { position: relative; top: 0; aspect-ratio: 16 / 10; }
+        }
+        @media (max-width: 560px) {
+          .cc-specs { grid-template-columns: 1fr; }
+          .cc-tab { padding: 10px 16px; font-size: 12px; letter-spacing: 0.1em; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .cc-panel { animation: none; }
+          .cc-brand { transition: none; }
+        }
+      `}</style>
+
+      <div className="cc-inner">
+        <div className="cc-head cc-reveal">
           <div>
             <div className="section-eyebrow-row">
               <div className="section-rule" />
@@ -184,107 +273,91 @@ export default function CollectionsContent() {
             Five material categories. Brands we believe in. Every sample available to touch in the showroom before you decide. This is what we carry and why we carry it.
           </p>
         </div>
-      </section>
 
-      <div ref={sectionsRef}>
-      {/* ── Category nav ── */}
-      <nav className="coll-nav-bar" aria-label="Material categories">
-        <div className="coll-nav-inner">
-          {navLinks.map(({ href, label }) => (
-            <a key={href} href={href} className="coll-nav-link">{label}</a>
-          ))}
-          <span className="coll-nav-count">5 categories</span>
-        </div>
-      </nav>
+        {categories.map((c) => <span key={c.id} id={c.id} className="cc-anchor" aria-hidden="true" />)}
 
-      {/* ── Category blocks ── */}
-      <div>
-        {categories.map(({ id, eyebrow, title, titleItalic, intro, body, image, imageAlt, brands, pills, specs }, index) => (
-          <section
-            key={id}
-            id={id}
-            style={{
-              padding: "clamp(72px, 10vw, 120px) var(--pad)",
-              background: index % 2 === 0 ? "var(--bg)" : "var(--bg-surface)",
-              borderBottom: "1px solid var(--gold-border)",
-            }}
-          >
-            <div
-              className={`collection-block${index % 2 !== 0 ? " reverse" : ""}`}
-              style={{ maxWidth: "var(--max)", margin: "0 auto" }}
+        <div className="cc-tabs cc-reveal" role="tablist" aria-label="Material categories">
+          {categories.map((c, i) => (
+            <button
+              key={c.id}
+              ref={(el) => { tabRefs.current[i] = el; }}
+              id={`cc-tab-${c.id}`}
+              type="button"
+              role="tab"
+              className="cc-tab"
+              aria-selected={active === i}
+              aria-controls={`cc-panel-${c.id}`}
+              tabIndex={active === i ? 0 : -1}
+              onClick={() => setActive(i)}
+              onKeyDown={(e) => onTabKey(e, i)}
             >
-              {/* Image */}
-              <div className="coll-img">
+              {c.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="cc-reveal">
+          {categories.map((c, i) => (
+            <div
+              key={c.id}
+              id={`cc-panel-${c.id}`}
+              role="tabpanel"
+              aria-labelledby={`cc-tab-${c.id}`}
+              className="cc-panel"
+              hidden={active !== i}
+            >
+              <figure className="cc-photo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={image} alt={imageAlt} loading="lazy" />
-              </div>
+                <img src={c.image} alt={c.imageAlt} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+              </figure>
 
-              {/* Content */}
-              <div>
-                <span className="eyebrow coll-item" style={{ display: "block", marginBottom: "16px", opacity: 0 }}>{eyebrow}</span>
-                <h2 className="coll-item" style={{ fontFamily: "var(--font-display)", fontSize: "clamp(32px, 4vw, 52px)", fontWeight: 500, marginBottom: "20px", lineHeight: 1.08, opacity: 0 }}>
-                  {title}<br />
-                  <em style={{ fontStyle: "italic", color: "var(--gold)", fontWeight: 400 }}>{titleItalic}</em>
-                </h2>
+              <div className="cc-body">
+                <span className="eyebrow">{c.label}</span>
+                <h3 className="cc-title">{c.title} <em>{c.titleItalic}</em></h3>
+                <p className="cc-intro">{c.intro}</p>
+                <p className="cc-more">{c.body}</p>
 
-                {/* Intro — larger lead paragraph */}
-                <p className="coll-item" style={{ color: "var(--text)", fontSize: "18px", lineHeight: 1.75, fontWeight: 300, margin: "0 0 16px", opacity: 0 }}>
-                  {intro}
-                </p>
-                <p className="coll-item" style={{ color: "var(--text-dim)", fontSize: "16px", lineHeight: 1.8, fontWeight: 300, margin: "0 0 24px", opacity: 0 }}>
-                  {body}
-                </p>
-
-                {/* Material pills */}
-                <div className="coll-item pill-row" style={{ marginBottom: "4px", opacity: 0 }}>
-                  {pills.map((p) => <span key={p} className="pill">{p}</span>)}
+                <div className="pill-row">
+                  {c.pills.map((p) => <span key={p} className="pill">{p}</span>)}
                 </div>
 
-                {/* Spec table */}
-                <div className="coll-item coll-spec-grid" style={{ opacity: 0 }}>
-                  {specs.map(({ label, val }) => (
-                    <div key={label} className="coll-spec-cell">
-                      <span className="coll-spec-label">{label}</span>
-                      <span className="coll-spec-val">{val}</span>
+                <dl className="cc-specs">
+                  {c.specs.map(({ label, val }) => (
+                    <div key={label} className="cc-spec">
+                      <dt>{label}</dt>
+                      <dd>{val}</dd>
                     </div>
                   ))}
-                </div>
+                </dl>
 
-                {/* Brand links */}
-                {brands.length > 0 && (
-                  <div className="coll-item" style={{ opacity: 0, marginBottom: "28px" }}>
-                    <p style={{ fontSize: "11.5px", letterSpacing: "0.22em", textTransform: "uppercase", color: "#7a5c1a", marginBottom: "12px", fontWeight: 500 }}>
-                      Browse Their Websites
-                    </p>
-                    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                      {brands.map(({ label, href, note }) => (
-                        <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="coll-brand-link">
-                          <span className="coll-brand-link-left">
-                            <span className="coll-brand-link-name">{label}</span>
+                {c.brands.length > 0 && (
+                  <>
+                    <p className="cc-brands-label">Browse their websites</p>
+                    <div className="cc-brands">
+                      {c.brands.map(({ label, href, note }) => (
+                        <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="cc-brand">
+                          <span>
+                            <span className="cc-brand-name">{label}</span>
+                            <span className="cc-brand-note">{note}</span>
                           </span>
-                          <span className="coll-brand-link-right">
-                            <span className="coll-brand-link-note">{note}</span>
-                            <span className="coll-brand-link-arrow">↗</span>
-                          </span>
+                          <span className="cc-brand-arrow" aria-hidden="true">↗</span>
                         </a>
                       ))}
                     </div>
-                  </div>
+                  </>
                 )}
 
-                <div className="coll-item" style={{ opacity: 0 }}>
-                  <a className="link-arrow" href={SCHEDULE_URL} target="_blank" rel="noopener noreferrer">
-                    Request Samples in Showroom <span className="arrow">→</span>
-                  </a>
-                </div>
+                <a className="link-arrow" href={SCHEDULE_URL} target="_blank" rel="noopener noreferrer">
+                  Request Samples in Showroom <span className="arrow">→</span>
+                </a>
               </div>
             </div>
-          </section>
-        ))}
+          ))}
+        </div>
       </div>
 
       {/* ── Why we carry what we carry ── */}
-      <section style={{ background: "var(--bg-surface)", padding: "clamp(80px, 10vw, 128px) var(--pad)", borderBottom: "1px solid var(--gold-border)" }}>
+      <section className="cc-why">
         <div className="coll-why-grid" style={{ maxWidth: "var(--max)", margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "clamp(48px, 8vw, 100px)", alignItems: "center" }}>
           <div>
             <div className="section-eyebrow-row">
@@ -320,8 +393,6 @@ export default function CollectionsContent() {
           </div>
         </div>
       </section>
-
-      </div>
     </div>
   );
 }

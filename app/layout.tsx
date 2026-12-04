@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, Jost } from "next/font/google";
+import { Cinzel, Playfair_Display, Jost } from "next/font/google";
 import "./globals.css";
 import PromoBar from "@/components/PromoBar";
 import ScrollAnimations from "@/components/ScrollAnimations";
@@ -21,11 +21,11 @@ const cinzel = Cinzel({
   display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-playfair",
   display: "swap",
 });
 
@@ -106,7 +106,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${cinzel.variable} ${cormorant.variable} ${jost.variable}`}>
+    <html lang="en" className={`${cinzel.variable} ${playfair.variable} ${jost.variable}`}>
       <body>
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <SmoothScroll />

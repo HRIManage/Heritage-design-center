@@ -61,12 +61,25 @@ export default function NavBar() {
 
   const close = () => setMenuOpen(false);
 
+  // Logo leans gently toward the pointer, like a raised metal plaque.
+  const tilt = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    e.currentTarget.style.setProperty("--lry", `${(x * 14).toFixed(2)}deg`);
+    e.currentTarget.style.setProperty("--lrx", `${(-y * 12).toFixed(2)}deg`);
+  };
+  const untilt = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.currentTarget.style.setProperty("--lry", "0deg");
+    e.currentTarget.style.setProperty("--lrx", "0deg");
+  };
+
   return (
     <>
       <nav ref={navRef} className={`nav${scrolled ? " scrolled" : ""}`} style={{ opacity: 0 }} aria-label="Main">
-        <Link href="/" className="nav-logo" aria-label="Heritage Design Center">
+        <Link href="/" className="nav-logo" aria-label="Heritage Design Center" onMouseMove={tilt} onMouseLeave={untilt}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/logo.png" alt="Heritage Design Center" height={74} style={{ height: 118, width: "auto", filter: "drop-shadow(0 2px 12px rgba(201,168,76,0.25))" }} />
+          <img src="/assets/logo.png" alt="Heritage Design Center" width={400} height={139} />
         </Link>
         <div className="nav-center">
           {NAV_LINKS.map(({ href, label }) => (

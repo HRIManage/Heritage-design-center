@@ -9,19 +9,22 @@ const PHONE_URL = "tel:+13605573441";
 const roles = [
   {
     who: "You",
-    photo: "/consultation-designer.jpg",
+    photo: "/trade-showroom-tour.jpg",
+    pos: "center 35%",
     title: "Bring the Client",
     body: "Send your client to our showroom, or come in together. You keep the project, the contract, and the relationship.",
   },
   {
     who: "Heritage",
-    photo: "/showroom-door-samples.jpg",
+    photo: "/consultation-designer.jpg",
+    pos: "center 45%",
     title: "Design & Supply",
     body: "Our designers help your client choose cabinetry, countertops, tile, fixtures, and hardware, then we supply every material.",
   },
   {
     who: "You",
-    photo: "/showroom-lectus-detail.jpg",
+    photo: "/trade-client-handoff.jpg",
+    pos: "center 30%",
     title: "Handle the Billing",
     body: "You present the pricing and bill your client as part of your contract, so the client stays yours from start to finish.",
   },
@@ -146,12 +149,12 @@ export default function TradePage() {
               </p>
             </div>
             <div className="pg-cards is-three">
-              {roles.map(({ who, photo, title, body }, i) => (
+              {roles.map(({ who, photo, pos, title, body }) => (
                 <article key={title} className={`pg-card${who === "Heritage" ? " is-dark" : ""}`}>
                   <div className="pg-card-photo">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={photo} alt="" loading="lazy" decoding="async" style={{ objectPosition: "center 55%" }} />
-                    <span className="pg-card-tag">{String(i + 1).padStart(2, "0")} · {who}</span>
+                    <img src={photo} alt="" loading="lazy" decoding="async" style={{ objectPosition: pos }} />
+                    <span className="pg-card-tag">{who}</span>
                   </div>
                   <div className="pg-card-body">
                     <h3>{title}</h3>

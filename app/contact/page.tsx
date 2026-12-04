@@ -34,7 +34,7 @@ export default function ContactPage() {
           </div>
           <figure className="ph2-media">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/showroom-reception.jpg" alt="Reception and lounge at the Heritage Design Center showroom" fetchPriority="high" style={{ objectPosition: "35% center" }} />
+            <img src="/showroom-exterior.jpg" alt="The front of the Heritage Design Center showroom at 8695 Martin Way E, Suite 101, in Lacey" fetchPriority="high" style={{ objectPosition: "68% center" }} />
             <figcaption className="ph2-card">
               <span className="ph2-card-kicker">Visit the showroom</span>
               <p>8695 Martin Way E #101<br />Lacey, WA 98516</p>

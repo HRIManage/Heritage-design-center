@@ -20,7 +20,6 @@ const ROOMS = [
   { src: "/showroom-showers.jpg", label: "Shower Displays", alt: "Two glass walk-in shower displays, one with gold fixtures and one with matte black", pos: "center 62%" },
 ];
 
-const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function ShowroomExp() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -64,6 +63,18 @@ export default function ShowroomExp() {
           { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none",
             scrollTrigger: { trigger: first, start: "top 95%", end: "top 10%", scrub: true } });
       }
+
+      // As each photo slides up over the one before, the one underneath eases back:
+      // a slow zoom and a gentle fade to dark, so the hand-off feels seamless.
+      const rooms = Array.from(el.querySelectorAll<HTMLElement>(".ss-room"));
+      rooms.slice(0, -1).forEach((room, i) => {
+        const img = room.querySelector("img");
+        if (!img) return;
+        gsap.fromTo(img,
+          { scale: 1, filter: "brightness(1)" },
+          { scale: 1.08, filter: "brightness(0.45)", ease: "none",
+            scrollTrigger: { trigger: rooms[i + 1], start: "top bottom", end: "top top", scrub: 0.6 } });
+      });
     }, el);
     return () => ctx.revert();
   }, []);
@@ -110,7 +121,6 @@ export default function ShowroomExp() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src} alt={alt} loading="lazy" decoding="async" style={{ objectPosition: pos }} />
               <div className="ss-room-label">
-                <span className="ss-room-count">{pad(i + 1)} / {pad(ROOMS.length)}</span>
                 <span className="ss-room-name">{label}</span>
               </div>
             </div>
