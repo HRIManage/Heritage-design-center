@@ -194,7 +194,6 @@ export default function ShowroomWalkthrough() {
             ))}
 
             <div className="wt-caption" aria-live="polite">
-              <span className="wt-count">Stop {pad(current + 1)} <span>/ {pad(STOPS.length)}</span></span>
               <span className="wt-name" key={`n${current}`}>{stop.name}</span>
               <span className="wt-note" key={`t${current}`}>{stop.note}</span>
             </div>

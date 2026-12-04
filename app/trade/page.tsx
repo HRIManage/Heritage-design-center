@@ -146,12 +146,12 @@ export default function TradePage() {
               </p>
             </div>
             <div className="pg-cards is-three">
-              {roles.map(({ who, photo, title, body }, i) => (
+              {roles.map(({ who, photo, title, body }) => (
                 <article key={title} className={`pg-card${who === "Heritage" ? " is-dark" : ""}`}>
                   <div className="pg-card-photo">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={photo} alt="" loading="lazy" decoding="async" style={{ objectPosition: "center 55%" }} />
-                    <span className="pg-card-tag">{String(i + 1).padStart(2, "0")} · {who}</span>
+                    <span className="pg-card-tag">{who}</span>
                   </div>
                   <div className="pg-card-body">
                     <h3>{title}</h3>
