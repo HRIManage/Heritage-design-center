@@ -116,7 +116,7 @@ export default function AudienceSplit() {
           padding: 9px 16px;
           border-radius: 999px;
           background: rgba(15, 14, 13, 0.88);
-          border: 1px solid rgba(201, 168, 76, 0.7);
+          border: 1px solid rgba(184, 153, 106, 0.7);
           box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
           color: var(--white);
           font-size: 13px;

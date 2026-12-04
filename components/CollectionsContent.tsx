@@ -253,7 +253,7 @@ export default function CollectionsContent() {
                 {/* Brand links */}
                 {brands.length > 0 && (
                   <div className="coll-item" style={{ opacity: 0, marginBottom: "28px" }}>
-                    <p style={{ fontSize: "11.5px", letterSpacing: "0.22em", textTransform: "uppercase", color: "#7a5c1a", marginBottom: "12px", fontWeight: 500 }}>
+                    <p style={{ fontSize: "11.5px", letterSpacing: "0.22em", textTransform: "uppercase", color: "#6b5434", marginBottom: "12px", fontWeight: 500 }}>
                       Browse Their Websites
                     </p>
                     <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>

@@ -194,8 +194,8 @@ export default function CollectionsScroll() {
         }
         .cscroll-desc { background: linear-gradient(135deg, rgba(20,18,15,0.42) 0%, rgba(20,18,15,0.22) 100%), linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04)); }
         .cscroll-label { border-radius: 999px; }
-        .cscroll-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgba(201,168,76,0.9); }
-        .cscroll-card:hover .cscroll-label { border-color: rgba(216,182,90,0.75); }
+        .cscroll-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgba(184, 153, 106,0.9); }
+        .cscroll-card:hover .cscroll-label { border-color: rgba(212, 186, 140,0.75); }
         .cscroll-sheen {
           background:
             linear-gradient(125deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.04) 28%, rgba(255,255,255,0) 45%),
@@ -206,7 +206,7 @@ export default function CollectionsScroll() {
         @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
           .cscroll-glass { background: rgba(20,18,15,0.62); }
         }
-        .cx-card { border-radius: 6px; border: 1px solid rgba(201,168,76,0.22); isolation: isolate; }
+        .cx-card { border-radius: 6px; border: 1px solid rgba(184, 153, 106,0.22); isolation: isolate; }
         .cx-img {
           position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
           filter: blur(1.6px) saturate(0.75) brightness(0.92);
@@ -242,7 +242,7 @@ export default function CollectionsScroll() {
         .cx-card:hover .cx-rule, .cx-card:focus-visible .cx-rule { width: 64px; }
         .cx-card:hover .cx-desc, .cx-card:focus-visible .cx-desc { max-height: 140px; opacity: 1; transform: none; margin-top: 14px; transition-delay: 0.12s; }
         .cx-card:hover .cx-more, .cx-card:focus-visible .cx-more { max-height: 30px; opacity: 1; transform: none; margin-top: 14px; transition-delay: 0.2s; }
-        .cx-card:hover { border-color: rgba(201,168,76,0.6); }
+        .cx-card:hover { border-color: rgba(184, 153, 106,0.6); }
         @media (hover: hover) {
           .cscroll-track:hover .cx-card:not(:hover) .cx-body { padding: 16px; }
           .cscroll-track:hover .cx-card:not(:hover) .cx-title { font-size: 14px; letter-spacing: 0.02em; }

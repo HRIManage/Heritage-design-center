@@ -12,7 +12,7 @@ export default function NotFound() {
         position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
         background: "rgba(15,14,13,0.95)", backdropFilter: "blur(12px)",
         WebkitBackdropFilter: "blur(12px)",
-        borderBottom: "1px solid rgba(201,168,76,0.25)",
+        borderBottom: "1px solid rgba(184, 153, 106,0.25)",
         padding: "14px clamp(24px,6vw,120px)",
         display: "flex", alignItems: "center", justifyContent: "space-between",
       }}>

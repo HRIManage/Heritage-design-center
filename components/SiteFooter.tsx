@@ -50,7 +50,7 @@ export default function SiteFooter() {
               src="/assets/logo.png"
               alt="Heritage Design Center"
               className="w-auto h-[90px] object-contain object-left mb-6"
-              style={{ filter: "drop-shadow(0 2px 12px rgba(201,168,76,0.25))" }}
+              style={{ filter: "drop-shadow(0 2px 12px rgba(184, 153, 106,0.25))" }}
             />
             <p className="text-[var(--text-dim)] font-normal text-[17px] leading-relaxed max-w-sm">
               Heritage is a kitchen and bath design house serving all of Western Washington, from Olympia to Seattle and everywhere in between. We handle detailed specifications, supply luxury cabinetry and stone, and coordinate direct job-site deliveries.

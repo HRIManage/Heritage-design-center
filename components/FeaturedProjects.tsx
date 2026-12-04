@@ -100,7 +100,7 @@ export default function FeaturedProjects() {
           color: var(--white); font-family: var(--font-body); font-size: 14px; font-weight: 500; letter-spacing: 0.04em;
           transition: background 300ms var(--ease), border-color 300ms var(--ease), color 300ms var(--ease);
         }
-        .fpx-chip:hover { border-color: rgba(201,168,76,0.6); }
+        .fpx-chip:hover { border-color: rgba(184, 153, 106,0.6); }
         .fpx-chip.is-on { background: var(--gold); border-color: var(--gold); color: #0f0e0d; }
         .fpx-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
         .fpx-grid {
@@ -155,7 +155,7 @@ export default function FeaturedProjects() {
         .fpx-more-row { display: flex; justify-content: center; margin-top: clamp(18px, 2vw, 26px); }
         .fpx-more {
           padding: 12px 26px; border-radius: 999px; cursor: pointer; background: transparent;
-          border: 1px solid rgba(201,168,76,0.6); color: var(--gold);
+          border: 1px solid rgba(184, 153, 106,0.6); color: var(--gold);
           font-family: var(--font-body); font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
           transition: background 300ms var(--ease), color 300ms var(--ease);
         }
@@ -164,7 +164,7 @@ export default function FeaturedProjects() {
         .fpx-cta {
           margin-top: clamp(20px, 2.4vw, 32px);
           padding-top: clamp(18px, 2.2vw, 28px);
-          border-top: 1px solid rgba(201,168,76,0.3);
+          border-top: 1px solid rgba(184, 153, 106,0.3);
           display: flex;
           flex-wrap: wrap;
           align-items: center;

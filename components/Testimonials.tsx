@@ -75,7 +75,7 @@ export default function Testimonials() {
           position: relative;
           overflow: hidden;
           background:
-            radial-gradient(ellipse 55% 60% at 85% 10%, rgba(201, 168, 76, 0.12), rgba(201, 168, 76, 0) 70%),
+            radial-gradient(ellipse 55% 60% at 85% 10%, rgba(184, 153, 106, 0.12), rgba(184, 153, 106, 0) 70%),
             linear-gradient(180deg, #14110e 0%, #0f0d0b 100%);
           color: var(--white);
           padding: clamp(72px, 8vw, 112px) var(--pad);
@@ -146,7 +146,7 @@ export default function Testimonials() {
           width: 48px;
           height: 48px;
           border-radius: 999px;
-          border: 1px solid rgba(201, 168, 76, 0.55);
+          border: 1px solid rgba(184, 153, 106, 0.55);
           background: transparent;
           color: var(--white);
           display: inline-flex;
