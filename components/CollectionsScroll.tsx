@@ -12,7 +12,7 @@ const cards = [
   {
     category: "Cabinetry",
     description: "From stock to fully custom: plywood construction, soft-close hardware, and hundreds of door styles.",
-    image: "/showroom-door-samples.jpg",
+    image: "/showroom-rustic-oak-tall.jpg",
     bg: "#1c1812",
     light: true,
     href: "/showroom#cabinetry",
@@ -28,7 +28,7 @@ const cards = [
   {
     category: "Tile & Stone",
     description: "Floor, wall, backsplash, and shower tile in every style from classic subway to bold statement.",
-    image: "/showroom-tile-flooring.jpg",
+    image: "/tile-blue.jpg",
     bg: "#0d1a2e",
     light: true,
     href: "/showroom#tile",
@@ -36,7 +36,7 @@ const cards = [
   {
     category: "Bath Collection",
     description: "Vanities, tubs, showers, and fixtures for a complete bathroom renovation.",
-    image: "/showroom-showers.jpg",
+    image: "/showroom-vanity.jpg",
     bg: "#2c1f16",
     light: true,
     href: "/showroom#bath",
@@ -44,7 +44,7 @@ const cards = [
   {
     category: "Hardware & Fixtures",
     description: "Pulls, knobs, faucets, and lighting. The finishing details that define the design.",
-    image: "/showroom-hardware-wall.jpg",
+    image: "/showroom-walnut-detail.jpg",
     bg: "#2a1f14",
     light: true,
     href: "/showroom#hardware",
@@ -52,7 +52,7 @@ const cards = [
   {
     category: "Design Services",
     description: "Expert guidance from concept to installation. Our designers handle every detail.",
-    image: "/design.jpg",
+    image: "/design-review.jpg",
     bg: "#1a1f18",
     light: true,
     href: "/showroom",
@@ -231,40 +231,73 @@ export default function CollectionsScroll() {
           position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
           padding: clamp(18px, 1.8vw, 26px); color: #fff;
           display: flex; flex-direction: column; align-items: flex-start;
+          transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.16,1,0.3,1);
         }
         .cx-title {
           font-family: var(--font-display); font-weight: 500; font-size: clamp(17px, 1.35vw, 21px);
           letter-spacing: 0.06em; line-height: 1.2; margin: 0; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.4);
         }
-        .cx-rule { display: block; width: 28px; height: 1px; background: var(--gold); margin: 12px 0 0; transition: width 0.7s cubic-bezier(0.16,1,0.3,1); }
-        .cx-desc, .cx-more {
-          max-height: 0; opacity: 0; overflow: hidden; transform: translateY(10px);
-          transition: max-height 0.7s cubic-bezier(0.16,1,0.3,1), opacity 0.5s ease, transform 0.6s cubic-bezier(0.16,1,0.3,1), margin 0.6s ease;
+        .cx-rule { display: block; width: 28px; height: 1px; background: var(--gold); margin: 12px 0 0; }
+
+        /* Solid panel: hidden below the card, slides up on hover */
+        .cx-panel {
+          position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 4;
+          background: #f7f3ec; color: var(--text); border-radius: 12px; overflow: hidden;
+          box-shadow: 0 -1px 0 rgba(255,255,255,0.6) inset, 0 18px 40px -16px rgba(0,0,0,0.55);
+          transform: translateY(calc(100% + 16px));
+          transition: transform 0.75s cubic-bezier(0.16,1,0.3,1);
         }
-        .cx-desc { font-size: 15px; line-height: 1.6; color: rgba(250,250,248,0.92); max-width: 34ch; margin: 0; }
-        .cx-more { font-size: 12.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+        .cx-panel::before {
+          content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+          background: linear-gradient(90deg, var(--gold-deep), var(--gold), #d4ba8c);
+        }
+        .cx-panel-inner { padding: clamp(20px, 1.9vw, 28px); }
+        /* Text keeps its width while the card widens, so it never reflows mid-slide */
+        @media (min-width: 1200px) { .cx-panel-inner { width: 380px; max-width: none; } }
+        .cx-ptitle {
+          font-family: var(--font-display); font-weight: 500; font-size: clamp(19px, 1.5vw, 24px);
+          letter-spacing: 0.04em; line-height: 1.2; margin: 0; color: var(--text);
+        }
+        .cx-prule { display: block; width: 0; height: 1px; background: var(--gold); margin: 14px 0 0; transition: width 0.8s 0.25s cubic-bezier(0.16,1,0.3,1); }
+        .cx-desc, .cx-more {
+          opacity: 0; transform: translateY(14px);
+          transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.16,1,0.3,1);
+        }
+        .cx-desc { font-size: 15.5px; line-height: 1.65; color: var(--text-mid); max-width: 36ch; margin: 14px 0 0; }
+        .cx-more { display: inline-flex; gap: 8px; margin-top: 16px; font-size: 12.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-deep); font-weight: 600; }
+        .cx-more span { transition: transform 0.4s ease; }
+
         .cx-card:hover .cx-img, .cx-card:focus-visible .cx-img { transform: scale(1.06); }
         .cx-card:hover .cx-shade, .cx-card:focus-visible .cx-shade {
-          background: linear-gradient(to top, rgba(10,9,8,0.86) 0%, rgba(10,9,8,0.55) 50%, rgba(10,9,8,0.35) 100%);
+          background: linear-gradient(to top, rgba(10,9,8,0.35) 0%, rgba(10,9,8,0.08) 55%, rgba(10,9,8,0) 100%);
         }
-        .cx-card:hover .cx-rule, .cx-card:focus-visible .cx-rule { width: 64px; }
-        .cx-card:hover .cx-desc, .cx-card:focus-visible .cx-desc { max-height: 140px; opacity: 1; transform: none; margin-top: 14px; transition-delay: 0.12s; }
-        .cx-card:hover .cx-more, .cx-card:focus-visible .cx-more { max-height: 30px; opacity: 1; transform: none; margin-top: 14px; transition-delay: 0.2s; }
-        .cx-card:hover { border-color: rgba(184, 153, 106,0.6); }
+        .cx-card:hover .cx-body, .cx-card:focus-visible .cx-body { opacity: 0; transform: translateY(-10px); }
+        .cx-card:hover .cx-panel, .cx-card:focus-visible .cx-panel { transform: none; transition-delay: 0.08s; }
+        .cx-card:hover .cx-prule, .cx-card:focus-visible .cx-prule { width: 56px; }
+        .cx-card:hover .cx-desc, .cx-card:focus-visible .cx-desc { opacity: 1; transform: none; transition-delay: 0.28s; }
+        .cx-card:hover .cx-more, .cx-card:focus-visible .cx-more { opacity: 1; transform: none; transition-delay: 0.36s; }
+        .cx-card:hover .cx-more span { transform: translateX(4px); }
         @media (hover: hover) {
           .cscroll-track:hover .cx-card:not(:hover) .cx-body { padding: 16px; }
           .cscroll-track:hover .cx-card:not(:hover) .cx-title { font-size: 14px; letter-spacing: 0.02em; }
         }
         .cx-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+        /* Phones and tablets: no hover, so the panel simply sits at the bottom */
         @media (hover: none) {
           .cx-img { transform: none; }
-          .cx-desc { max-height: none; opacity: 1; transform: none; margin-top: 10px; font-size: 14px; }
+          .cx-body { display: none; }
+          .cx-shade { background: linear-gradient(to top, rgba(10,9,8,0.3) 0%, rgba(10,9,8,0) 60%); }
+          .cx-panel { transform: none; }
+          .cx-prule { width: 40px; }
+          .cx-desc { opacity: 1; transform: none; font-size: 14.5px; margin-top: 10px; }
+          .cx-more { display: none; }
+          .cx-panel-inner { padding: 16px 18px; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .cx-img, .cx-desc, .cx-more, .cx-rule { transition: none; }
+          .cx-img, .cx-desc, .cx-more, .cx-prule, .cx-panel, .cx-body { transition: none; }
         }
         @media (max-width: 767px) {
-          .cscroll-track .cscroll-card { flex: none !important; height: 260px !important; }
+          .cscroll-track .cscroll-card { flex: none !important; height: 320px !important; }
         }
         @media (min-width: 768px) {
           .cscroll-track .cscroll-card {
@@ -298,11 +331,20 @@ export default function CollectionsScroll() {
             <img src={card.image} alt="" draggable={false} loading="lazy" decoding="async" className="cx-img" />
             <div className="cx-shade" aria-hidden="true" />
 
-            <div className="cx-body">
-              <h3 className="cx-title">{card.category}</h3>
-              <span className="cx-rule" aria-hidden="true" />
-              <p className="cx-desc">{card.description}</p>
-              <span className="cx-more">Explore <span aria-hidden="true">→</span></span>
+            {/* At rest: the name over the photo */}
+            <div className="cx-body" aria-hidden="true">
+              <span className="cx-title">{card.category}</span>
+              <span className="cx-rule" />
+            </div>
+
+            {/* On hover: a solid panel slides up from the bottom */}
+            <div className="cx-panel">
+              <div className="cx-panel-inner">
+                <h3 className="cx-ptitle">{card.category}</h3>
+                <span className="cx-prule" aria-hidden="true" />
+                <p className="cx-desc">{card.description}</p>
+                <span className="cx-more">Explore <span aria-hidden="true">→</span></span>
+              </div>
             </div>
           </div>
         ))}

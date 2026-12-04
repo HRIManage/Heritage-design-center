@@ -3630,7 +3630,7 @@ html { -webkit-overflow-scrolling: touch; }
   clip-path: inset(24% 34% 18% 34% round 10px);
   z-index: 2;
 }
-.zg-center img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; display: block; }
+.zg-center img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%; display: block; }
 .zg-center::after {
   content: '';
   position: absolute;
@@ -4511,3 +4511,17 @@ html body .ct-way:focus-visible, html body .cc-brand:focus-visible { translate: 
 @media (min-width: 641px) and (max-width: 1100px) {
   .btn { padding-left: 22px; padding-right: 22px; }
 }
+
+/* Solid nav bar: a tighter 3D edge so no shadow spills below the bar */
+.nav.scrolled .nav-logo img,
+.nav.scrolled .nav-logo:hover img {
+  filter:
+    drop-shadow(0 -1px 0 rgba(255, 238, 205, 0.4))
+    drop-shadow(0 1px 0 #6b5434)
+    drop-shadow(0 1px 0 #3b2d19)
+    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+}
+
+/* Showroom hero: the building front, framed on the sign and door */
+.sr-hero-img img { object-position: 62% 55%; }
+@media (max-width: 640px) { .sr-hero-img img { object-position: 74% 55%; } }

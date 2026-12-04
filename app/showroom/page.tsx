@@ -96,7 +96,7 @@ export default function ShowroomPage() {
   const heroSubtitle = cmsLanding?.bodyText
     ? portableTextToPlainText(cmsLanding.bodyText).slice(0, 240)
     : "";
-  const heroImage = cmsLanding?.hero?.image?.src || "/hero-showroom-floor.jpg";
+  const heroImage = cmsLanding?.hero?.image?.src || "/showroom-exterior.jpg";
 
   return (
     <>
@@ -128,7 +128,7 @@ export default function ShowroomPage() {
         </div>
         <div className="sr-hero-img" ref={heroImgRef}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={heroImage} alt="Lectus and Showplace kitchen displays on the Heritage Design Center showroom floor" fetchPriority="high" />
+          <img src={heroImage} alt="Front of the Heritage Design Center kitchen and bath showroom at 8695 Martin Way E, Suite 101, Lacey, WA" fetchPriority="high" />
         </div>
       </section>
 
