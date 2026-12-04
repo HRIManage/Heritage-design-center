@@ -46,7 +46,6 @@ const categories = [
     brands: [
       { label: "MSI Surfaces", href: "https://www.msisurfaces.com/", note: "Quartz, marble, quartzite, granite" },
       { label: "Cambria", href: "https://www.cambriausa.com/", note: "American-made quartz, lifetime warranty" },
-      { label: "Caesarstone", href: "https://www.caesarstoneus.com", note: "Premium quartz, 40+ colors" },
       { label: "Vicostone", href: "https://us.vicostone.com/", note: "Engineered quartz, natural aesthetics" },
       { label: "Jaaron Wood Countertops", href: "https://www.jaaronwoodcountertops.com/", note: "Custom butcher block & hardwood" },
     ],

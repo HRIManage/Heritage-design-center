@@ -89,7 +89,7 @@ export const faqs: { q: string; a: string; group: FaqGroup }[] = [
   {
     group: "Products & Brands",
     q: "What countertop materials and brands do you offer?",
-    a: "We offer quartz, marble, quartzite, granite and butcher block from MSI Surfaces, Cambria, Caesarstone, Vicostone and Jaaron Wood Countertops. Samples are in the showroom so you can see each material in real light.",
+    a: "We offer quartz, marble, quartzite, granite and butcher block from MSI Surfaces, Cambria, Vicostone and Jaaron Wood Countertops. Samples are in the showroom so you can see each material in real light.",
   },
   {
     group: "Products & Brands",

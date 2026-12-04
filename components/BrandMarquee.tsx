@@ -5,7 +5,6 @@ const brands = [
   { label: "Showplace Cabinetry", href: "https://showplacecabinetry.com/", imgSrc: "/showplce logo.jpg" },
   { label: "MSI Surfaces", href: "https://www.msisurfaces.com/", imgSrc: "/MSI logo.png" },
   { label: "Cambria", href: "https://www.cambriausa.com/", imgSrc: "/CAMBRIA logo.png" },
-  { label: "Caesarstone", href: "https://www.caesarstoneus.com", imgSrc: "/CAESARSTONE logo.png" },
   { label: "Vicostone", href: "https://us.vicostone.com/", imgSrc: "/VICOSTONE logo.png" },
   { label: "Jaaron Wood Countertops", href: "https://www.jaaronwoodcountertops.com/", imgSrc: "/J-Aaron-Logo1.png" },
   { label: "Jeffrey Alexander", href: "https://www.hardwareresources.com/", imgSrc: "/JEFFREY ALEXANDER logo.png" },

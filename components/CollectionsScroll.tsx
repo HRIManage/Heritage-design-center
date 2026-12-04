@@ -70,7 +70,6 @@ const brands: { label: string; logo: string | null }[] = [
   { label: "Showplace Cabinetry",               logo: "/showplce logo.jpg" },
   { label: "MSI Surfaces",                      logo: "/MSI logo.png" },
   { label: "Cambria",                           logo: "/CAMBRIA logo.png" },
-  { label: "Caesarstone",                       logo: "/CAESARSTONE logo.png" },
   { label: "Vicostone",                         logo: "/VICOSTONE logo.png" },
   { label: "Jaaron Wood Countertops",           logo: "/J-Aaron-Logo1.png" },
   { label: "Top Knobs",                         logo: null },
