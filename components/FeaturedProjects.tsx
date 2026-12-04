@@ -11,12 +11,14 @@ const SCHEDULE_URL = "https://10daykitchens.hbportal.co/public/69f4fca66910ddf27
 
 // Short lines under each title: please confirm.
 const projects = [
-  { src: "/project-university-place.jpg", title: "Transitional Kitchen", line: "Warm wood, white quartz and an open plan", cat: "Kitchen" },
-  { src: "/gallery-luxury-bath.jpg", title: "Dark Marble Bath", line: "Moody stone with brass accents", cat: "Bath" },
-  { src: "/project-forest-kitchen.jpg", title: "Contemporary Island", line: "A long island built for gathering", cat: "Kitchen" },
-  { src: "/gallery-essential-white-bath.jpg", title: "Spa Master Bath", line: "Bright, calm and easy to clean", cat: "Bath" },
-  { src: "/gallery-quartz-backsplash.jpg", title: "Slab Backsplash Kitchen", line: "One quartz slab from counter to ceiling", cat: "Kitchen" },
-  { src: "/gallery-oslo-white-bath.jpg", title: "Wet Room Suite", line: "Freestanding tub and a double vanity", cat: "Bath" },
+  { src: "/project-navy-island-kitchen.jpg", title: "Navy & Quartz Island Kitchen", line: "Navy cabinets around a white quartz island", cat: "Kitchen" },
+  { src: "/project-hex-tile-bath.jpg", title: "Hex Tile Bath", line: "Black-and-white mosaic floor with black fixtures", cat: "Bath" },
+  { src: "/project-honey-oak-waterfall.jpg", title: "Honey Oak Kitchen", line: "Warm oak with a waterfall quartz island", cat: "Kitchen" },
+  { src: "/project-cherry-slab-kitchen.jpg", title: "Cherry Shaker Kitchen", line: "Rich wood cabinets and a marble slab backsplash", cat: "Kitchen" },
+  { src: "/project-greige-peninsula.jpg", title: "Skylight Kitchen", line: "Greige shaker cabinets and a waterfall peninsula", cat: "Kitchen" },
+  { src: "/project-white-black-granite.jpg", title: "Classic White Kitchen", line: "Raised-panel cabinets with black granite", cat: "Kitchen" },
+  { src: "/project-grey-shaker-island.jpg", title: "Soft Grey Kitchen", line: "A long white island under crystal pendants", cat: "Kitchen" },
+  { src: "/project-white-dark-island.jpg", title: "White & Charcoal Kitchen", line: "White shaker cabinets around a dark quartz island", cat: "Kitchen" },
   // Displays we designed and built in our Lacey showroom.
   { src: "/showroom-showplace-full.jpg", title: "Showplace Kitchen", line: "Light oak shaker cabinets and a waterfall island", cat: "Showroom" },
   { src: "/showroom-lectus-kitchen.jpg", title: "Lectus Kitchen", line: "Sage slab doors over dark wood-grain bases", cat: "Showroom" },
@@ -122,6 +124,7 @@ export default function FeaturedProjects() {
           width: 100%; height: 100%; object-fit: cover; display: block;
           transition: transform 1.1s var(--ease), filter 0.6s ease;
         }
+        .fpx-card img[src="/project-hex-tile-bath.jpg"] { object-position: 50% 70%; }
         .fpx-card:hover img { transform: scale(1.05); }
         .fpx-card::after {
           content: ""; position: absolute; inset: 0; pointer-events: none;
