@@ -67,29 +67,71 @@ export default function AudienceSplit() {
           font-weight: 300;
         }
         .aud-grid {
+          position: relative;
+          isolation: isolate;
           display: grid;
           grid-template-columns: 1fr 1fr;
           gap: clamp(16px, 2vw, 24px);
         }
+        /* Soft champagne glow behind the cards, so the glass has something to catch */
+        .aud-grid::before {
+          content: ""; position: absolute; inset: -40px -24px; z-index: -1; pointer-events: none;
+          background:
+            radial-gradient(40% 55% at 22% 40%, rgba(184, 153, 106, 0.22), transparent 70%),
+            radial-gradient(38% 50% at 80% 65%, rgba(184, 153, 106, 0.16), transparent 70%);
+          filter: blur(20px);
+        }
         .aud-card {
+          position: relative;
           display: flex;
           flex-direction: column;
-          border-radius: 12px;
+          border-radius: 20px;
           overflow: hidden;
-          border: 1px solid var(--gold-border);
-          box-shadow: 0 18px 50px rgba(15, 14, 13, 0.10);
-          transition: transform 420ms var(--ease), box-shadow 420ms var(--ease), border-color 420ms var(--ease);
+          border: 0;
+          -webkit-backdrop-filter: blur(22px) saturate(1.4);
+          backdrop-filter: blur(22px) saturate(1.4);
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.7),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+            0 2px 6px rgba(15, 14, 13, 0.06),
+            0 22px 44px -14px rgba(15, 14, 13, 0.26),
+            0 48px 90px -36px rgba(15, 14, 13, 0.30);
+          transition: transform 420ms var(--ease), box-shadow 420ms var(--ease);
+        }
+        /* Glass sheen across the top of each card */
+        .aud-card::after {
+          content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
+          background: linear-gradient(160deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.06) 22%, rgba(255, 255, 255, 0) 40%);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
         }
         .aud-card:hover {
           transform: translateY(-6px);
-          border-color: var(--gold-border-strong);
-          box-shadow: 0 28px 70px rgba(15, 14, 13, 0.18);
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.7),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+            0 4px 10px rgba(15, 14, 13, 0.08),
+            0 32px 60px -16px rgba(15, 14, 13, 0.32),
+            0 60px 110px -40px rgba(15, 14, 13, 0.34);
         }
-        .aud-card.is-home { background: #f3eee5; color: var(--text); }
-        .aud-card.is-trade { background: #171411; color: var(--white); }
+        .aud-card.is-home {
+          background: linear-gradient(160deg, rgba(255, 255, 255, 0.78) 0%, rgba(246, 241, 232, 0.62) 100%);
+          color: var(--text);
+        }
+        .aud-card.is-trade {
+          background: linear-gradient(160deg, rgba(42, 37, 31, 0.94) 0%, rgba(20, 18, 15, 0.97) 100%);
+          color: var(--white);
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.16),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+            0 2px 6px rgba(15, 14, 13, 0.08),
+            0 22px 44px -14px rgba(15, 14, 13, 0.34),
+            0 48px 90px -36px rgba(15, 14, 13, 0.36);
+        }
+        .aud-card.is-trade::after { background: linear-gradient(160deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 22%, rgba(255, 255, 255, 0) 40%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+        .aud-card > * { position: relative; z-index: 1; }
         .aud-photo {
           position: relative;
-          aspect-ratio: 3 / 1;
+          aspect-ratio: 2.1 / 1;
           overflow: hidden;
           background: #2a2520;
         }
@@ -227,7 +269,6 @@ export default function AudienceSplit() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/homeowner-consultation.jpg" alt="A Heritage designer showing cabinet door samples to a couple" loading="lazy" decoding="async" style={{ objectPosition: "center 40%" }} />
             <span className="aud-kicker">Residential</span>
-            <span className="aud-num" aria-hidden="true">01</span>
           </div>
           <div className="aud-body">
             <h3>Homeowners &amp; Renovators</h3>
@@ -251,7 +292,6 @@ export default function AudienceSplit() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/trade-walkthrough.jpg" alt="A Heritage team member walking a contractor through the showroom" loading="lazy" decoding="async" style={{ objectPosition: "center 30%" }} />
             <span className="aud-kicker">Trade Partner</span>
-            <span className="aud-num" aria-hidden="true">02</span>
           </div>
           <div className="aud-body">
             <h3>Builders &amp; Contractors</h3>

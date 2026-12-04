@@ -206,16 +206,26 @@ export default function CollectionsScroll() {
         @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
           .cscroll-glass { background: rgba(20,18,15,0.62); }
         }
-        .cx-card { border-radius: 6px; border: 1px solid rgba(184, 153, 106,0.22); isolation: isolate; }
+        .cx-card {
+          border-radius: 16px; isolation: isolate;
+          box-shadow: 0 2px 4px rgba(15,14,13,0.06), 0 16px 32px -10px rgba(15,14,13,0.30), 0 34px 60px -24px rgba(15,14,13,0.28);
+          transition: box-shadow 0.6s ease, flex-grow 0.7s cubic-bezier(0.16,1,0.3,1);
+        }
+        /* Liquid-glass rim and sheen over the photo */
+        .cx-card::after {
+          content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+          background: linear-gradient(155deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.07) 26%, rgba(255,255,255,0) 46%);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 0 0 1px rgba(255,255,255,0.16), inset 0 -24px 40px -24px rgba(0,0,0,0.35);
+        }
+        .cx-card:hover { box-shadow: 0 4px 8px rgba(15,14,13,0.08), 0 24px 44px -12px rgba(15,14,13,0.38), 0 44px 80px -28px rgba(15,14,13,0.32); }
         .cx-img {
           position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
-          filter: blur(1.6px) saturate(0.75) brightness(0.92);
-          transform: scale(1.08);
+          transform: scale(1.02);
           transition: filter 0.9s cubic-bezier(0.16,1,0.3,1), transform 1.2s cubic-bezier(0.16,1,0.3,1);
         }
         .cx-shade {
           position: absolute; inset: 0; z-index: 1; pointer-events: none;
-          background: linear-gradient(to top, rgba(10,9,8,0.78) 0%, rgba(10,9,8,0.28) 42%, rgba(10,9,8,0.08) 100%);
+          background: linear-gradient(to top, rgba(10,9,8,0.72) 0%, rgba(10,9,8,0.26) 44%, rgba(10,9,8,0.12) 100%);
           transition: background 0.7s ease;
         }
         .cx-body {
@@ -223,7 +233,6 @@ export default function CollectionsScroll() {
           padding: clamp(18px, 1.8vw, 26px); color: #fff;
           display: flex; flex-direction: column; align-items: flex-start;
         }
-        .cx-num { font-family: var(--font-accent); font-style: italic; font-size: 20px; color: var(--gold); line-height: 1; margin-bottom: 8px; }
         .cx-title {
           font-family: var(--font-display); font-weight: 500; font-size: clamp(17px, 1.35vw, 21px);
           letter-spacing: 0.06em; line-height: 1.2; margin: 0; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.4);
@@ -235,7 +244,7 @@ export default function CollectionsScroll() {
         }
         .cx-desc { font-size: 15px; line-height: 1.6; color: rgba(250,250,248,0.92); max-width: 34ch; margin: 0; }
         .cx-more { font-size: 12.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
-        .cx-card:hover .cx-img, .cx-card:focus-visible .cx-img { filter: none; transform: scale(1.02); }
+        .cx-card:hover .cx-img, .cx-card:focus-visible .cx-img { transform: scale(1.06); }
         .cx-card:hover .cx-shade, .cx-card:focus-visible .cx-shade {
           background: linear-gradient(to top, rgba(10,9,8,0.86) 0%, rgba(10,9,8,0.55) 50%, rgba(10,9,8,0.35) 100%);
         }
@@ -249,18 +258,18 @@ export default function CollectionsScroll() {
         }
         .cx-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
         @media (hover: none) {
-          .cx-img { filter: saturate(0.9); transform: none; }
+          .cx-img { transform: none; }
           .cx-desc { max-height: none; opacity: 1; transform: none; margin-top: 10px; font-size: 14px; }
         }
         @media (prefers-reduced-motion: reduce) {
           .cx-img, .cx-desc, .cx-more, .cx-rule { transition: none; }
         }
         @media (max-width: 767px) {
-          .cscroll-track .cscroll-card { flex: none !important; height: 220px !important; }
+          .cscroll-track .cscroll-card { flex: none !important; height: 260px !important; }
         }
         @media (min-width: 768px) {
           .cscroll-track .cscroll-card {
-            height: 380px !important;
+            height: 440px !important;
           }
           .cscroll-track .cscroll-card:hover {
             flex-grow: 3.5 !important;
@@ -271,13 +280,13 @@ export default function CollectionsScroll() {
       {/* Scrollable cards transformed to accordion */}
       <div
         ref={trackRef}
-        className="cscroll-track flex flex-col md:flex-row gap-3 w-full max-w-[var(--max)] mx-auto px-[var(--pad)] pb-14 select-none"
+        className="cscroll-track flex flex-col md:flex-row gap-3 w-full max-w-[var(--max)] mx-auto px-[var(--pad)] pb-16 pt-2 select-none"
         style={{ cursor: "default" }}
       >
         {cards.map((card, i) => (
           <div
             key={card.category}
-            className="cscroll-card cx-card relative overflow-hidden group h-[240px] md:h-[380px]"
+            className="cscroll-card cx-card relative overflow-hidden group h-[260px] md:h-[440px]"
             style={{ background: card.bg, cursor: "pointer" }}
             onClick={() => { window.location.href = card.href; }}
             role="link"
@@ -291,7 +300,6 @@ export default function CollectionsScroll() {
             <div className="cx-shade" aria-hidden="true" />
 
             <div className="cx-body">
-              <span className="cx-num">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="cx-title">{card.category}</h3>
               <span className="cx-rule" aria-hidden="true" />
               <p className="cx-desc">{card.description}</p>
