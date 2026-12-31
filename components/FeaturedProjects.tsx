@@ -19,13 +19,13 @@ const projects = [
   { src: "/project-white-black-granite.jpg", title: "Classic White Kitchen", line: "Raised-panel cabinets with black granite", cat: "Kitchen" },
   { src: "/project-grey-shaker-island.jpg", title: "Soft Grey Kitchen", line: "A long white island under crystal pendants", cat: "Kitchen" },
   { src: "/project-white-dark-island.jpg", title: "White & Charcoal Kitchen", line: "White shaker cabinets around a dark quartz island", cat: "Kitchen" },
-  // Displays we designed and built in our Lacey showroom.
+  // Displays we designed and built in our Lacey showroom, between more project photos.
   { src: "/showroom-showplace-full.jpg", title: "Showplace Kitchen", line: "Light oak shaker cabinets and a waterfall island", cat: "Showroom" },
+  { src: "/project-pullout-drawers.jpg", title: "Pull-Out Pot Drawers", line: "Roll-out storage built into oak base cabinets", cat: "Kitchen" },
   { src: "/showroom-lectus-kitchen.jpg", title: "Lectus Kitchen", line: "Sage slab doors over dark wood-grain bases", cat: "Showroom" },
+  { src: "/project-skylight-kitchen-wide.jpg", title: "Skylight Peninsula", line: "A waterfall peninsula with seating for three", cat: "Kitchen" },
   { src: "/showroom-walnut-bar.jpg", title: "KCD Walnut Bar", line: "Walnut cabinetry with wine storage and brass", cat: "Showroom" },
-  { src: "/showroom-rustic-oak.jpg", title: "Rustic Oak Kitchen", line: "Character oak with warm under-cabinet lighting", cat: "Showroom" },
-  { src: "/showroom-bath-vanity.jpg", title: "Double Vanity", line: "A tall center tower and brass faucets", cat: "Showroom" },
-  { src: "/showroom-showers.jpg", title: "Shower Displays", line: "Brushed gold and matte black, side by side", cat: "Showroom" },
+  { src: "/project-white-granite-island.jpg", title: "White & Granite Island", line: "Bright white cabinets around a dark granite island", cat: "Kitchen" },
 ];
 
 // Photo wall: two staggered rows, portrait and landscape mixed, like prints hung on a wall.
